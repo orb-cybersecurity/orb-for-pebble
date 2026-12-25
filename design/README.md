@@ -6,20 +6,21 @@ GrapheneOS logo, hexagon or wordmark, and Orb is not affiliated with GrapheneOS.
 
 ## Launcher icon
 
-- A black glyph (`#000000`) on white (`#FFFFFF`), like GrapheneOS's app icons.
-- The glyph: a sphere with a cyan-to-pink highlight (`#00D8FF` to `#FF4FC8`, along the
-  arc). The colour is the one accent; it keeps the icon from reading as a camera lens.
-- For Android's themed icons, a separate monochrome drawable has the highlight cut out of
-  the sphere (even-odd fill), since the system tints that layer a single colour.
-- Rounded, Material-style geometry; no shadows or other effects.
+- The mark is a watch in teal (`#3dd9c1`) on a near-black tile
+  (`#07090c`). A ring is broken at 12 and 6 o'clock, with two strap lugs and a crown.
+- The geometry and the colours are those of the Orb brand. The tile makes the icon a sibling
+  of Orb's other product icons.
+- Android's themed icons use a separate monochrome drawable with the same glyph, since the
+  system tints that layer a single colour.
+- The store icon is the rounded tile with a `#43515b` rim and transparent corners.
 
 ![Icon in a round mask, a squircle mask, and as a themed icon](icon-preview.png)
 
 `make_icon.py` generates every icon asset from one geometry: the launcher foreground and
-background, the status-bar icon and the 512x512 store icon (plus `orb-icon.svg`). Edit the
-script, not the generated files, and run `python3 design/make_icon.py`.
-`icon_candidates.py` and `render.sh` produced the three directions considered
-(`candidates.png`: orb, orbit, watch); the orb was chosen.
+background, the status-bar icon and the 512x512 store icon (plus `orb-icon.svg` and the
+preview above). Edit the script, not the generated files, and run
+`python3 design/make_icon.py`. `icon_candidates.py` and `render.sh` produced the directions
+considered for the first icon (`candidates.png`), a black sphere that this mark replaces.
 
 ## Colour, type and theme (reference)
 
