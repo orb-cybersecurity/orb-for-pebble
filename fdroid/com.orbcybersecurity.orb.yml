@@ -54,6 +54,19 @@ Builds:
       - third_party/kotlin-speex/library/test-data
     ndk: r28b
 
+  - versionName: 2.0.0-orb2
+    versionCode: 200000002
+    commit: 2.0.0-orb2
+    subdir: mobileapp/androidApp
+    submodules: true
+    gradle:
+      - yes
+    prebuild: python3 ../../apply.py
+    scandelete:
+      - third_party/kotlin-speex/library/build.gradle.kts
+      - third_party/kotlin-speex/library/test-data
+    ndk: r28b
+
 MaintainerNotes: |-
   The repository holds no copy of Core's source. mobileapp/ is Core's repository as a
   submodule, pinned to a release tag, and apply.py turns it into Orb: it copies overlay/ over
@@ -84,5 +97,5 @@ MaintainerNotes: |-
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^[0-9.]+-orb[0-9]+$
 UpdateCheckData: version.properties|versionCode=(\d+)|.|versionName=(.+)
-CurrentVersion: 2.0.0-orb1
-CurrentVersionCode: 200000001
+CurrentVersion: 2.0.0-orb2
+CurrentVersionCode: 200000002

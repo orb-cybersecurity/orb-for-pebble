@@ -23,7 +23,7 @@ comes first when the two pull in different directions.
 
 Orb is early in development and currently based on Core's 2.0.0 release.
 The earlier 1.18.0.1 release was tested on GrapheneOS with a real watch.
-2.0.0-orb1 builds and passes Orb’s checks. Releases are published on
+2.0.0-orb2 builds and passes Orb’s checks. Releases are published on
 GitHub as signed APKs, installed and updated with Obtainium.
 
 System/offline dictation is not yet available on GrapheneOS. Rebble dictation

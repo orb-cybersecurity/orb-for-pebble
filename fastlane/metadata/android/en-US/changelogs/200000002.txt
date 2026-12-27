@@ -1,0 +1,2 @@
+- New app icon: a teal watch on a dark tile. It is used for the launcher, themed icons, notifications and the store listing.
+- Nothing else changes from 2.0.0-orb1.
