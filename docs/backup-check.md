@@ -3,7 +3,8 @@
 Android's backup is how Orb's data reaches a new phone. On GrapheneOS that
 backup is Seedvault. Host tests (`BackupRulesTest`) and `tools/check_apk.py`
 check the rules, and `RestoredDataTest` checks on a device how Orb reads
-restored data. Neither of them runs a real backup. Run this procedure by hand
+restored data. Neither of them runs a real backup. `tools/emulator/run.py` does, with
+fewer kinds of data ([emulator-run.md](emulator-run.md)). Run this procedure by hand
 before a release that changes what Orb stores or how it backs up.
 
 It uses the Android emulator's local backup transport. That transport can
@@ -86,6 +87,8 @@ drops them. `RestoredDataTest` checks that, not this procedure.
 
 ## Last run
 
-2026-11-13, emulator with Android 16 (API 36): pass. The backup held 14 locker
-entries, both store sources, one sideloaded `.pbw` and the Rebble sign-in. All of
-them came back. Cloud backup without real encryption copied nothing, as intended.
+2026-12-24, 2.2.0.5-orb1 on an emulator with Android 16 (API 36) without Google
+services: pass. The backup held 13 locker entries, both store sources, one sideloaded
+`.pbw` and one Chat contact. All of them came back, and Orb opened to Devices without
+onboarding. Cloud backup without real encryption copied nothing, as intended. This run
+had no Rebble sign-in. The run of 2026-11-13 did, and it came back then.

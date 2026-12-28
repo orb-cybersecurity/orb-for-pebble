@@ -1,3 +1,6 @@
+// libpebble3 keeps its database classes internal.
+@file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
+
 package coredevices.coreapp
 
 import android.content.Context

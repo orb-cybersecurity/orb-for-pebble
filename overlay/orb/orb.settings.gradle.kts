@@ -1,7 +1,7 @@
-// Orb for Pebble: wires the modules Orb builds from source, under orb/, into Core's build.
+// Orb for Pebble: wires Orb's own modules, under orb/, into Core's build.
 // Applied from the end of settings.gradle.kts by apply.py.
 
-listOf("speex", "speex-native").forEach { name ->
+listOf("speex").forEach { name ->
     include(":$name")
     project(":$name").projectDir = rootDir.resolve("orb/$name")
 }
@@ -11,7 +11,7 @@ listOf("speex", "speex-native").forEach { name ->
 gradle.lifecycle.beforeProject {
     configurations.configureEach {
         resolutionStrategy.dependencySubstitution {
-            // Built from source; see orb/speex.
+            // Orb's own decoder; see orb/speex.
             substitute(module("io.github.coredevices.speex:speex")).using(project(":speex"))
         }
         // Nothing may bring these back transitively.

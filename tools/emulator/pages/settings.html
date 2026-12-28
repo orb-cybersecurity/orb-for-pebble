@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Settings</title>
+<h1>Test settings</h1>
+<button id="save">Save settings</button>
+<p id="state">loading</p>
+<script>
+  // Orb keeps localStorage for the next visit of the same watchapp. All else lasts for one visit.
+  var visits = Number(localStorage.getItem('visits') || 0) + 1, cookie = document.cookie ? 'left' : 'none';
+  localStorage.setItem('visits', visits);
+  document.cookie = 'visit=1; Max-Age=99999; Secure';
+  var database = 'left', open = indexedDB.open('orb-test', 1);
+  open.onupgradeneeded = function () { database = 'none'; };
+  open.onsuccess = function () {
+    document.getElementById('state').textContent =
+      'Visit ' + visits + ', cookie ' + cookie + ', database ' + database + ', set ' + (document.cookie ? 'yes' : 'no');
+  };
+  document.getElementById('save').onclick = function () {
+    location.href = 'pebblejs://close#' + encodeURIComponent(JSON.stringify({ colour: 'canary-blue', visits: visits }));
+  };
+</script>

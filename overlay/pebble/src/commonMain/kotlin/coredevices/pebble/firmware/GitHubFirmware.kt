@@ -1,6 +1,7 @@
 package coredevices.pebble.firmware
 
 import io.rebble.libpebblecommon.web.firmwareDownloadUrlAllowed
+import io.rebble.libpebblecommon.web.firmwareManifestProblem
 import co.touchlab.kermit.Logger
 import com.russhwolf.settings.Settings
 import coredevices.api.EngDashArtifact
@@ -18,13 +19,9 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.isSuccess
 import io.ktor.utils.io.readRemaining
-import io.rebble.libpebblecommon.disk.pbz.DiskUtil
-import io.rebble.libpebblecommon.metadata.pbz.manifest.PbzManifestWrapper
-import io.rebble.libpebblecommon.util.crc32
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.io.RawSource
 import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
@@ -244,33 +241,8 @@ fun bundleProblem(bytes: ByteArray, candidate: FirmwareCandidate, board: String)
     val path = Path(SystemTemporaryDirectory, "orb-firmware-${Uuid.random()}.pbz")
     return try {
         SystemFileSystem.sink(path).buffered().use { it.write(bytes) }
-        val manifests = try {
-            DiskUtil.requirePbzManifests(path)
-        } catch (e: Exception) {
-            return "unreadable bundle: ${e.message}"
-        }
-        manifests.firstNotNullOfOrNull { manifestProblem(it, candidate, board) }
+        firmwareManifestProblem(path, board, candidate.tag)
     } finally {
         runCatching { SystemFileSystem.delete(path) }
     }
 }
-
-private fun manifestProblem(wrapper: PbzManifestWrapper, candidate: FirmwareCandidate, board: String): String? {
-    val firmware = wrapper.manifest.firmware
-    val resources = wrapper.manifest.resources
-    return when {
-        firmware.type != "normal" -> "firmware type ${firmware.type}"
-        firmware.hwRev.revision != board -> "built for ${firmware.hwRev.revision}"
-        firmware.versionTag?.removePrefix("v") != candidate.tag.removePrefix("v") ->
-            "bundle says ${firmware.versionTag}"
-        firmware.size <= 0 || firmware.crc <= 0 -> "firmware size or CRC missing"
-        resources != null && (resources.size <= 0 || resources.crc <= 0) -> "resources size or CRC missing"
-        !crcMatches(wrapper.getFirmware(), firmware.size, firmware.crc) -> "firmware CRC mismatch"
-        resources != null && !crcMatches(wrapper.getResources()!!, resources.size, resources.crc) ->
-            "resources CRC mismatch"
-        else -> null
-    }
-}
-
-private fun crcMatches(source: RawSource, size: Long, crc: Long): Boolean =
-    source.buffered().use { it.crc32(size) } == crc.toUInt()

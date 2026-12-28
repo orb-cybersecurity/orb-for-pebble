@@ -34,16 +34,22 @@ APP_LABEL = "Orb"
 # Upstream files the overlay replaces outright, with the sha256 of the upstream version each
 # replacement was written against.
 REPLACED = {
+    "pebble/src/commonMain/kotlin/coredevices/pebble/ui/WeatherScreen.kt":
+        "13e674f5a1ae4a63a11bc629c2b0ac13b83f91a4159097dab2d76dcb95003a2f",
+    "pebble/src/commonMain/kotlin/coredevices/pebble/weather/OpenWeather25Interceptor.kt":
+        "c2240a3088469100b7e4e6e5996958a6301a8585a610ad5b681adfdca2f95d3a",
+    "pebble/src/commonMain/kotlin/coredevices/pebble/weather/YahooWeatherInterceptor.kt":
+        "b2bf0c0384aceda7de49ba05b3b75d0ce6ce02c22c0db935a64cba28f31e04b1",
     "util/src/commonMain/kotlin/coredevices/util/transcription/PlatformSpeechRecognizer.kt":
         "34e5738df81313cfe342cf74abea14241993a6c667fb4e2f20a8f6d774babae2",
     "util/src/commonMain/kotlin/coredevices/util/transcription/SpeechModelAvailability.kt":
         "eb27d582a32869f2bd415c3934ca0efef12de314d0943d55e4c46da39d4aefac",
     'pebble/src/androidMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.android.kt': '0feeaeb7072ca4bd3856a3febf3547af9a53340889666ede463497ad1fd2df87',
-    'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/web/FirmwareDownloader.kt': '44fba7bd14972ed37e170b1456b1435235cc99b9383d3560fe2257585594455b',
+    'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/web/FirmwareDownloader.kt': '6587322cb93bebe717c931502f9b3098465f51309796f2b70fb41216d00a2626',
     "util/src/androidMain/kotlin/coredevices/util/transcription/PlatformSpeechRecognizer.android.kt":
         "4b95f649c8dd2a5e2e3c6e3a19f9c05836d64315d0a75f8aa096201ff5819d36",
     "util/src/commonMain/kotlin/theme/Theme.kt":
-        "76f3cfc7ce8722c581eec20a7638b03a92bc666481a41c052c337b5ffe668ceb",
+        "5415eb2adbdd228ace4d8be86578ff50c7e7ab3468bcd041cb229a09a932e914",
     "util/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml":
         "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c",
     "util/src/androidMain/res/values/ic_launcher_background.xml":
@@ -53,25 +59,28 @@ REPLACED = {
     # Rewritten without Core's Index 01 ring (see remove_index_ring()); the replacements also
     # carry Orb's other changes to these files.
     "composeApp/src/androidMain/kotlin/coredevices/coreapp/PebbleService.kt":
-        "5b92fcfea72d91cfde43c67a5ff99284824b767091f2b139ca30134f1ed86376",
+        "23e588702e6b0a6e1598fb77bb6e13763db4d52f3c57c7bce5142fbc1e1a43cd",
     "composeApp/src/androidMain/kotlin/coredevices/coreapp/PebbleBackgroundManager.kt":
-        "3e99e6895ed9efd054313a1dffabbbdceb781f6aceb19b7a057b881868c35534",
+        "2a80e8e7742cd228ea693866f2a0a19b3304f7c0657758ac738343a82488a480",
     "composeApp/src/commonMain/kotlin/coredevices/coreapp/ui/screens/BugReportProcessor.kt":
-        "0e66a2604b8c9e08d5f6970d23743dfee771e8b03b143485854cd3d74581a532",
+        "67178be1d6d286a5fc3a2dff24cce042c0cab4d10b66a93ead9963c69d3ec431",
     "composeApp/src/commonMain/kotlin/coredevices/coreapp/ui/screens/OnboardingScreen.kt":
-        "751898c0160d2604f7e598356bd61245f637a0f65c179b8147146d8af6d6951f",
+        "ab4ea0af03a1d2f5a6d1fbf4a07ffa4e177a63d5b20ecfd02a7cbd8d9e69872f",
     "pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchHomeScreen.kt":
-        "9f809f82a8a7f34275ff9960fef49d15df5913cb33e83c3b51dd5907e9c180d7",
+        "ed123f69f9017cb771943f3285cc9e1561a077c8d68deb9983104113fd2f7e09",
     "pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchesScreen.kt":
-        "75b3647760614324f93f6005e1dad7d32d56f3dfbdf2a7202c5f1d5ded66dada",
+        "0be7633dab412890d7a561163579215bb7fde4693d55b59c6269b10650849ce6",
     "pebble/src/commonTest/kotlin/coredevices/pebble/ui/WatchHomeNavTabTest.kt":
         "4e443ba4a8d95781ba58cec133208c521b0d63363fc3346c80373671a3574dae",
+    # Checks the sizes a watch sends before the Speex decoder sees them (see check_voice_sizes()).
+    "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/voice/SpeexAudioFrameDecoder.kt":
+        "87b784af236e49e64214af9577695bc6c7389d26ba7c6542c0b571b89af2fad0",
     # Rewritten without Core's cloud speech recognition and on-device engine (see
     # remove_core_speech()).
     "util/src/commonMain/kotlin/coredevices/util/transcription/HybridTranscriptionService.kt":
         "7294e5f0a3835d72c0e7746b477fa6c3d3aec2d3c25cf929c4e7cda88d955ff8",
     "pebble/src/commonMain/kotlin/coredevices/pebble/services/STTRouter.kt":
-        "f66c6c31a4e0900c0c6f039f47db4deef3c5b616c3d075cb0f830ec600d1be78",
+        "674549acfffccf97c791f67b47c46ba8ed4be50cddc0628efd8480d862af3d11",
     # Orb's on-phone list of store apps in place of Core's cloud locker (see remove_cloud_locker()).
     "pebble/src/commonMain/kotlin/coredevices/pebble/account/FirestoreLocker.kt":
         "c23f89a47c3da5e07aa942979ca59bcc7b74ec92338ff48a47986fe4a933d749",
@@ -85,6 +94,11 @@ REPLACED = {
 
 # Prebuilt binaries and files only they need, and Core's launcher artwork.
 REMOVED = [
+    # Only the lookup of places by Core's weather service used the phone's geocoder.
+    "pebble/src/commonMain/kotlin/coredevices/pebble/weather/TimeoutPlatformGeocoder.kt",
+    "pebble/src/commonTest/kotlin/coredevices/pebble/weather/TimeoutPlatformGeocoderTest.kt",
+    "pebble/src/commonTest/kotlin/coredevices/pebble/weather/UsefulNameTest.kt",
+    "pebble/src/commonTest/kotlin/coredevices/pebble/ui/ParseCoordinateTest.kt",
     # The original companion-app API, including its provider notifier and dictionaries.
     "libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/pebblekit/classic",
     "cactus-native",
@@ -294,20 +308,20 @@ DROPPED_ACCESSORS = (
 )
 
 
-# Settings Orb removes (by title): they need a Core account, Google services, the removed
-# on-device speech engine, or Core's telemetry backends. Each must still exist upstream, so a
-# rename fails the apply instead of the setting coming back.
+# Settings Orb removes (by the string resource of their title): they need a Core account, Google
+# services, the removed on-device speech engine, or Core's telemetry backends. Each must still
+# exist upstream, so a rename fails the apply instead of the setting coming back.
 REMOVED_SETTINGS = (
-    "App Update Available",
-    "View My Bug Reports",
-    "Open Google Fit",
-    "Manage Offline Models",
-    "Cloud Recognition Provider",
-    "Send app crashes",
-    "Send watch analytics",
-    "Send app analytics",
-    "Sign In - Pebble Account",
-    "Sign Out - Pebble Account",
+    "settings_app_update_available",
+    "settings_view_bug_reports",
+    "settings_open_google_fit",
+    "settings_manage_offline_models",
+    "settings_cloud_recognition_provider",
+    "settings_send_app_crashes",
+    "settings_send_watch_analytics",
+    "settings_send_app_analytics",
+    "settings_sign_in_pebble",
+    "settings_sign_out_pebble",
 )
 
 
@@ -440,8 +454,6 @@ def remove_index_ring(settings_screen: str) -> None:
     bug_button = "util/src/commonMain/kotlin/BugReportButton.kt"
     edit(bug_button, r"^[ \t]*recordingPath: String\? = null,\n", "")
     edit(bug_button, r"^[ \t]*recordingPath = recordingPath,\n", "")
-    edit("util/src/commonMain/kotlin/coredevices/pebble/ui/TopBarParams.kt",
-         r"^[ \t]*/\*\* Hide the chrome's TopAppBar.*\n(?:[ \t]*\*.*\n)*?[ \t]*val setHidden: \(Boolean\) -> Unit = \{\},\n", "")
     transcription_exception = "util/src/commonMain/kotlin/coredevices/util/transcription/TranscriptionException.kt"
     edit(transcription_exception, r"^import coredevices\.indexai\.data\.entity\.RecordingEntryErrorType\n\n", "")
     edit(transcription_exception,
@@ -559,12 +571,12 @@ def remove_index_ring(settings_screen: str) -> None:
     edit(bug_report, r"^[ \t]*val \((sendRecording, setSendRecording|sendRecentRecordings, setSendRecentRecordings)\) = remember \{ .*\n", "", expect=2)
     edit(bug_report, r"^[ \t]*(sendRecording = sendRecording|sendRecentRecordings = .*|expOutputPath = recordingPath|includeExperimentalDebugInfo = !isWatch),\n", "", expect=4)
     edit(bug_report,
-         r"^[ \t]*if \(coreConfig\.enableIndex\) \{\n[ \t]*Text\(\"This is a:\".*\n(?:.*\n)*?"
-         r"[ \t]*label = \{ Text\(\"Watch bug\"\) \}\n[ \t]*\)\n[ \t]*\}\n[ \t]*\}\n", "")
+         r"^[ \t]*if \(coreConfig\.enableIndex\) \{\n[ \t]*Text\(stringResource\(Res\.string\.bug_report_type_label\).*\n(?:.*\n)*?"
+         r"[ \t]*label = \{ Text\(stringResource\(Res\.string\.bug_report_type_watch\)\) \}\n[ \t]*\)\n[ \t]*\}\n[ \t]*\}\n", "")
     edit(bug_report,
-         r"^[ \t]*if \(recordingPath != null\) \{\n(?:.*\n)*?[ \t]*\"Include recording\",\n(?:.*\n)*?[ \t]*\}\n[ \t]*\}\n", "")
+         r"^[ \t]*if \(recordingPath != null\) \{\n(?:.*\n)*?[ \t]*stringResource\(Res\.string\.bug_report_include_recording\),\n(?:.*\n)*?[ \t]*\}\n[ \t]*\}\n", "")
     edit(bug_report,
-         r"^[ \t]*if \(coreConfig\.enableIndex && !isWatch\) \{\n(?:.*\n)*?[ \t]*\"Include recent recordings\",\n(?:.*\n)*?[ \t]*\}\n[ \t]*\}\n", "")
+         r"^[ \t]*if \(coreConfig\.enableIndex && !isWatch\) \{\n(?:.*\n)*?[ \t]*stringResource\(Res\.string\.bug_report_include_recent_recordings\),\n(?:.*\n)*?[ \t]*\}\n[ \t]*\}\n", "")
 
     # pebble: the Index tab and routes, deep links, the locker's ring default, previews.
     routes = "pebble/src/commonMain/kotlin/coredevices/pebble/ui/PebbleRoutes.kt"
@@ -575,7 +587,8 @@ def remove_index_ring(settings_screen: str) -> None:
          r"[ \t]*scopedCoreNav: CoreNav,\n", "")
     edit(routes,
          r"^[ \t]*composableWithAnimations<PebbleNavBarRoutes\.IndexRoute>\(viewModel\) \{\n"
-         r"[ \t]*indexScreen\(topBarParams, nav, scopedCoreNav\)\n[ \t]*\}\n", "")
+         r"[ \t]*screen\(it\) \{ topBarParams ->\n"
+         r"[ \t]*indexScreen\(topBarParams, nav, scopedCoreNav\)\n[ \t]*\}\n[ \t]*\}\n", "")
     edit(routes, r"^[ \t]*@Serializable\n[ \t]*data object IndexRoute : NavBarRoute\n\n", "")
     edit(routes,
          r"^    coreNav: CoreNav,\n    indexScreen: @Composable \(TopBarParams, NavBarNav, CoreNav\) -> Unit,\n"
@@ -610,16 +623,18 @@ def remove_index_ring(settings_screen: str) -> None:
     # Core opened the locker on plugins for people with a ring and no watch.
     edit(locker,
          r"^[ \t]*val rings by koinInject<LibIndex>\(\)\.rings\.collectAsState\(\)\n"
-         r"[ \t]*val watches by libPebble\.watches\.collectAsState\(\)\n"
+         r"[ \t]*val watches = rememberWatches\(\) \?: return@Box\n"
          r"[ \t]*val defaultType = if \(\n(?:.*\n)*?[ \t]*\) AppType\.Plugin else AppType\.Watchface\n"
          r"[ \t]*LaunchedEffect\(defaultType\) \{\n(?:.*\n)*?        \}\n", "")
     edit(locker, r"^([ \t]*)var defaultType = AppType\.Watchface\n", r"\1val defaultType = AppType.Watchface\n")
     intro = "pebble/src/commonMain/kotlin/coredevices/pebble/ui/PermissionsIntro.kt"
-    edit(intro, r"^import coredevices\.util\.CoreConfigHolder\n", "")
+    edit(intro, r"^import coredevices\.(util\.CoreConfigHolder|pebble\.rememberWatches)\n", "", expect=2)
     edit(intro, r"^import org\.koin\.compose\.koinInject\n", "")
     edit(intro,
-         r"^[ \t]*val indexEnabled = .*\n[ \t]*val askers = when \{\n(?:.*\n)*?[ \t]*else -> (\"Watchfaces, watchapps and plugins\")\n[ \t]*\}\n",
-         r"    val askers = \1" "\n")
+         r"^[ \t]*val hasWatch = .*\n[ \t]*val indexEnabled = .*\n[ \t]*val body = when \{\n(?:.*\n)*?"
+         r"[ \t]*else -> (Res\.string\.permissions_intro_body_watch)\n[ \t]*\}\n",
+         r"    val body = \1" "\n")
+    unwrap_kotlin_block(intro, "        if (hasWatch) {\n")
     edit("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt",
          r"^import coredevices\.pebble\.config\.ConfigPageClosedListener\n", "")
     edit("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt",
@@ -661,11 +676,9 @@ def remove_index_ring(settings_screen: str) -> None:
     edit(settings_screen, r"^[ \t]*experimentalDevices,\n", "")
     edit(settings_screen, r'keywords = "tabs navigation health notifications devices apps index"',
          'keywords = "tabs navigation health notifications devices apps"')
+    remove_setting(settings_screen, "settings_enable_index_feed")
     edit(settings_screen,
-         r'^[ \t]*basicSettingsToggleItem\(\n[ \t]*title = "Enable Index Feed",\n(?:.*\n)*?[ \t]*\),\n(?=[ \t]*basicSettingsToggleItem\(\n[ \t]*title = "Notify when watch fully charged")',
-         "")
-    edit(settings_screen,
-         r'^[ \t]*navBarNav\?\.let \{basicSettingsActionItem\(\n[ \t]*title = "Show Ring Onboarding",\n(?:.*\n)*?[ \t]*\) \},\n', "")
+         r'^[ \t]*navBarNav\?\.let \{basicSettingsActionItem\(\n[ \t]*title = SettingsText\("Show Ring Onboarding"\),\n(?:.*\n)*?[ \t]*\) \},\n', "")
 
     # The ring's Notion sign-in callback (voiceapp://) and its label.
     edit("androidApp/src/main/AndroidManifest.xml",
@@ -673,6 +686,10 @@ def remove_index_ring(settings_screen: str) -> None:
          r'(?:(?!</intent-filter>).*\n)*?[ \t]*<data android:scheme="voiceapp" />\n[ \t]*</intent-filter>\n', "")
     edit("androidApp/src/main/res/values/strings.xml",
          r'^[ \t]*<string name="intent_filter_notion_login">Notion Linking</string>\n', "")
+    for file in sorted(APP.glob("androidApp/src/main/res/values-*/strings.xml")):
+        edit(str(file.relative_to(APP)), r'^[ \t]*<string name="intent_filter_notion_login">.*</string>\n', "")
+        if "<string" not in file.read_text():
+            shutil.rmtree(file.parent)
 
     # These permissions belonged only to removed ring features.
 
@@ -709,9 +726,6 @@ def remove_index_ring(settings_screen: str) -> None:
 
     remove_kotlin_block(ios_permission_requester, r"^    private (?:suspend )?fun hasAlarmKitPermission\(")
     remove_kotlin_block(ios_permission_requester, r"^    private (?:suspend )?fun requestAlarmKitPermission\(")
-
-    replace_literal('pebble/src/commonMain/composeResources/values/strings.xml',
-                    '    <string name="index">Index</string>\n', '')
 
 
 def kotlin_bracket_pairs(text: str) -> dict[int, int]:
@@ -821,13 +835,16 @@ SETTING_CALL = re.compile(r"\b(?:basicSettings\w*Item|SettingsItem)\($")
 def remove_setting(path: str, title: str) -> None:
     """Remove the settings-list entry titled `title`, whole, from the settings screen.
 
-    The entry is the innermost `basicSettings…Item(` / `SettingsItem(` call around
-    `title = "<title>"`, with a `navBarNav?.let { nav -> … }` wrapper if it has one, through
+    `title` is the name of the title's string resource, or the title itself for the few entries
+    upstream does not translate. The entry is the innermost `basicSettings…Item(` /
+    `SettingsItem(` call around `title = SettingsText(<title>)`, with a `navBarNav?.let { nav -> … }` wrapper if it has one, through
     its trailing comma. Exactly one such entry must exist.
     """
     file = APP / path
     text = file.read_text()
-    hits = [m.start() for m in re.finditer(rf'^[ \t]*title = "{re.escape(title)}",$', text, re.MULTILINE)]
+    shown = f"Res.string.{title}" if re.fullmatch(r"[a-z0-9_]+", title) else f'"{title}"'
+    hits = [m.start() for m in re.finditer(rf"^[ \t]*title = SettingsText\({re.escape(shown)}\),$",
+                                           text, re.MULTILINE)]
     if len(hits) != 1:
         raise ApplyError(f"{path}: expected 1 setting titled {title!r}, found {len(hits)}")
     pairs = kotlin_bracket_pairs(text)
@@ -879,6 +896,79 @@ def unwrap_kotlin_block(path: str, head: str) -> None:
     file.write_text(text[:start] + body + text[end:])
 
 
+def string_files(module: str) -> list[Path]:
+    """The module's Compose string files, English first, then the translations."""
+    resources = APP / module / "src/commonMain/composeResources"
+    english = resources / "values/strings.xml"
+    return [english, *sorted(p for p in resources.glob("values-*/strings.xml"))]
+
+
+def string_entry(name: str) -> re.Pattern:
+    """A whole <string> or <plurals> entry, up to its line end."""
+    return re.compile(rf'^[ \t]*<(string|plurals) name="{re.escape(name)}"[^>]*>.*?</\1>[ \t]*\n',
+                      re.MULTILINE | re.DOTALL)
+
+
+def set_string(module: str, name: str, text: str, was: str) -> None:
+    """Say something else in an upstream string, in English and so in every language.
+
+    `was` is upstream's English text, so a changed one fails here and gets a look. The
+    translations of the old text go; Compose falls back to the English one.
+    """
+    english, *translations = string_files(module)
+    content = english.read_text()
+    found = string_entry(name).findall(content)
+    old = f'<string name="{name}">{was}</string>'
+    if len(found) != 1 or content.count(old) != 1:
+        raise ApplyError(f"{module}: string {name!r} is not {was!r}")
+    english.write_text(content.replace(old, f'<string name="{name}">{text}</string>'))
+    for file in translations:
+        file.write_text(string_entry(name).sub("", file.read_text()))
+
+
+def add_strings(module: str, strings: dict[str, str]) -> None:
+    """Add Orb's own English strings to a module."""
+    english = string_files(module)[0]
+    content = english.read_text()
+    for name in strings:
+        if string_entry(name).search(content):
+            raise ApplyError(f"{module}: string {name!r} already exists")
+    lines = "".join(f'    <string name="{name}">{text}</string>\n' for name, text in strings.items())
+    if content.count("</resources>") != 1:
+        raise ApplyError(f"{english}: unexpected form")
+    english.write_text(content.replace("</resources>", lines + "</resources>"))
+
+
+RESOURCE_IMPORT = re.compile(r"^import coreapp\.\w+\.generated\.resources\.(\w+)(?: as (\w+))?\n", re.MULTILINE)
+
+
+def drop_unused_strings() -> None:
+    """Drop the string imports the edits above left unused, then every string no code shows.
+
+    Upstream's text names an account, a cloud, a shop and a ring that Orb does not have. Text
+    whose screen is gone must not stay in the APK in eight languages.
+    """
+    sources = [p for p in APP.rglob("*.kt") if "build" not in p.relative_to(APP).parts]
+    used: set[str] = set()
+    for file in sources:
+        text = file.read_text()
+        code = RESOURCE_IMPORT.sub("", text)
+        words = set(re.findall(r"\w+", code))
+        kept = RESOURCE_IMPORT.sub(lambda m: m[0] if (m[2] or m[1]) in words else "", text)
+        if kept != text:
+            file.write_text(kept)
+        used.update(re.findall(r"\b(?:string|plurals)\.(\w+)", code))
+    for module in sorted({p.relative_to(APP).parts[0] for p in APP.glob("*/src/commonMain/composeResources")}):
+        for file in string_files(module):
+            if not file.exists():
+                continue
+            text = file.read_text()
+            for name in re.findall(r'<(?:string|plurals) name="(\w+)"', text):
+                if name not in used:
+                    text = string_entry(name).sub("", text)
+            file.write_text(text)
+
+
 def confirm_external_input() -> None:
     """Links and files from outside the app take effect only after the user confirms them.
 
@@ -920,16 +1010,18 @@ fun orbDisplayName(raw: String, max: Int = 64): String {
 
     override fun confirmPendingLanguagePack(expected: PendingLanguagePack) {
         if (!_pendingLanguagePack.compareAndSet(expected, null)) return
-        val connectedWatch =
-            libPebble.watches.value.filterIsInstance<ConnectedPebble.Language>().firstOrNull()
-        if (connectedWatch == null) {
-            logger.w { "handleLanguagePack: no connected watch" }
-            _snackBarMessages.tryEmit("Failed to load language pack: no connected watch")
-            SystemFileSystem.delete(expected.file, mustExist = false)
-            return
+        GlobalScope.launch {
+            val connectedWatch =
+                libPebble.watches.first().filterIsInstance<ConnectedPebble.Language>().firstOrNull()
+            if (connectedWatch == null) {
+                logger.w { "handleLanguagePack: no connected watch" }
+                _snackBarMessages.tryEmit(getString(Res.string.deeplink_langpack_no_watch))
+                SystemFileSystem.delete(expected.file, mustExist = false)
+                return@launch
+            }
+            _snackBarMessages.tryEmit(getString(Res.string.deeplink_langpack_installing))
+            connectedWatch.installLanguagePack(expected.file, expected.name)
         }
-        _snackBarMessages.tryEmit("Installing language pack...")
-        connectedWatch.installLanguagePack(expected.file, expected.name)
     }
 
     override fun dismissPendingLanguagePack() {
@@ -986,10 +1078,11 @@ fun orbDisplayName(raw: String, max: Int = 64): String {
          r"^(        val file = writeFile\(context, uri\)\n"
          r"        if \(file == null\) \{\n"
          r"            logger\.w \{ \"handleLanguagePack: couldn't write file\" \}\n"
-         r"            _snackBarMessages\.tryEmit\(\"Failed to load language pack file\"\)\n"
+         r"            GlobalScope\.launch \{ _snackBarMessages\.tryEmit\(getString\(Res\.string\.deeplink_langpack_load_failed\)\) \}\n"
          r"            return false\n"
          r"        \}\n)"
-         r"        val connectedWatch =\n(?:.*\n)*?        connectedWatch\.installLanguagePack\(file, name\)\n"
+         r"        GlobalScope\.launch \{\n            val connectedWatch =\n(?:.*\n)*?"
+         r"            connectedWatch\.installLanguagePack\(file, name\)\n        \}\n"
          r"        return true\n",
          lambda m: m.group(1) + """\
         if (_pendingLanguagePack.value != null) {
@@ -1178,9 +1271,9 @@ def remove_core_speech(settings_screen: str) -> None:
          r"^([ \t]*)val needsLocal = it == CactusSTTMode\.LocalOnly \|\|\n(?:[ \t]*it == .*\n){3}", "")
     edit(settings_screen,
          r"^[ \t]*\} else if \(it != CactusSTTMode\.RemoteOnly && !isPlatform && !cactusSupported\) \{\n"
-         r"[ \t]*snackbarDisplay\.showSnackbar\(.*\n"
+         r"[ \t]*scope\.launch \{ snackbarDisplay\.showSnackbar\(.*\n"
          r"[ \t]*\} else if \(it != CactusSTTMode\.LocalOnly && !isPlatform && !isRebble && coreUser == null\) \{\n"
-         r"[ \t]*snackbarDisplay\.showSnackbar\(.*\n"
+         r"[ \t]*scope\.launch \{ snackbarDisplay\.showSnackbar\(.*\n"
          r"[ \t]*showSignInDialog = true\n"
          r"[ \t]*\} else if \(needsLocal && !hasOfflineModels\) \{\n"
          r"[ \t]*pendingSTTModeDialog = it\n",
@@ -1206,17 +1299,17 @@ def remove_core_speech(settings_screen: str) -> None:
          r"^            val recentContacts = if \(isNotificationReply\) \{\n(?:.*\n)*?            \} else null\n", '')
     edit(hybrid_transcription,
          r"^                    (?:contentContext|dictionaryContext|encoding|totalTimeout) = .*\n", '', expect=4)
-    replace_literal(watch_module, '            lazy { get<LibPebble3>() },\n', '')
+    replace_literal(watch_module, '            lazy { get<LibPebble>() },\n', '')
 
     replace_literal('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/LibPebble.kt',
-                    '    fun mostRecentNotificationParticipants(limit: Int): Flow<List<String>>\n', '')
+                    '    public fun mostRecentNotificationParticipants(limit: Int): Flow<List<String>>\n', '')
     remove_kotlin_block('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/FakeLibPebble.kt',
                     r"^    override fun mostRecentNotificationParticipants\(")
     edit('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/notification/PlatformNotificationListener.kt',
          r"^    override fun mostRecentNotificationParticipants\(limit: Int\): Flow<List<String>> =\n        notificationsDao\.mostRecentParticipants\(limit\)\.map \{ row -> row\.flatMap \{ it\.people \} \}\n", '')
     edit(notification_dao,
          r'^    @Query\("SELECT DISTINCT people FROM NotificationEntity.*\n    fun mostRecentParticipants\(.*\n', '')
-    remove_kotlin_block(notification_dao, r"^data class PeopleList\(")
+    remove_kotlin_block(notification_dao, r"^internal data class PeopleList\(")
 
     remove_kotlin_block(transcription,
                     r"^    /\*\*\n     \* Begin initialization of transcription service in the background\.\n     \*/\n    fun earlyInit\(")
@@ -1249,8 +1342,7 @@ def remove_core_speech(settings_screen: str) -> None:
                     r"^                if \(coreConfig\.sttConfig\.mode == CactusSTTMode\.PlatformOnly\) \{")
     remove_kotlin_block(settings_screen,
                     r"^                            if \(isPlatform && platformNeedsDownload\) \{")
-    remove_kotlin_block(settings_screen,
-                    r'^                navBarNav\?\.let \{(?= nav -> basicSettingsActionItem\(\n                    title = "System Speech Model",)')
+    remove_setting(settings_screen, "settings_system_speech_model")
     edit('util/src/commonMain/kotlin/CommonRoutes.kt',
          r"^    /\*\* Dialog offering to download.*\n     \*  Routed.*\*/\n    @Serializable\n    data object SpeechModelDownloadDialog : CoreRoute\n\n    const val SPEECH_MODEL_DOWNLOAD_DEEP_LINK_PATH = .*\n    const val SPEECH_MODEL_DOWNLOAD_DEEP_LINK = .*\n", '')
     replace_literal(app_nav_host, 'import coredevices.coreapp.ui.SpeechModelDownloadDialog\n', '')
@@ -1343,7 +1435,7 @@ def remove_core_account_screens(settings_screen: str) -> None:
     edit("util/src/commonMain/kotlin/CommonRoutes.kt",
          rf"^    @Serializable\n    data object (?:{'|'.join(gone_routes)}) : CoreRoute\n\n",
          "", expect=len(gone_routes))
-    for title in ("What’s new in the app", "Show badge when app was updated", "What’s new in PebbleOS"):
+    for title in ("settings_whats_new_app", "settings_show_update_badge", "settings_whats_new_pebbleos"):
         remove_setting(settings_screen, title)
     edit(settings_screen,
          r"^    val appUpdateTracker: AppUpdateTracker = koinInject\(\)\n"
@@ -1368,7 +1460,7 @@ def remove_core_account_screens(settings_screen: str) -> None:
     edit(settings_screen, r"^[ \t]*var showSignInDialog by remember \{ mutableStateOf\(false\) \}\n", "")
     remove_kotlin_block(settings_screen, r"^[ \t]*if \(showSignInDialog\) \{")
     edit(settings_screen,
-         r'^([ \t]*snackbarDisplay\.showSnackbar\("Rebble speech recognition requires a Rebble subscription"\)\n)'
+         r'^([ \t]*scope\.launch \{ snackbarDisplay\.showSnackbar\(getString\(Res\.string\.settings_stt_rebble_requires_subscription\)\) \}\n)'
          r"[ \t]*showSignInDialog = true\n",
          r"\1")
     bug_report = "composeApp/src/commonMain/kotlin/coredevices/coreapp/ui/screens/BugReportScreen.kt"
@@ -1508,9 +1600,9 @@ def remove_core_support_chat() -> None:
 
     replace_literal(bug_report_screen, 'sendLogs(shareLocally = true)', 'sendLogs()', expect=2)
     replace_literal(bug_report_screen,
-                    '            // Check if user is signed in before proceeding\n            if (user == null && !shareLocally) {\n                setStatus("Please sign in before submitting a bug report")\n                return\n            }\n\n', '')
+                    '            // Check if user is signed in before proceeding\n            if (user == null && !shareLocally) {\n                setStatus(signInRequiredText)\n                return\n            }\n\n', '')
     replace_literal(bug_report_screen,
-                    '                // Extract Google ID token from current user\n                val currentUser = user\n                if (currentUser == null && !shareLocally) {\n                    setStatus("Please sign in before submitting a bug report")\n                    setSending(false)\n                    return@launch\n                }\n\n', '')
+                    '                // Extract Google ID token from current user\n                val currentUser = user\n                if (currentUser == null && !shareLocally) {\n                    setStatus(signInRequiredText)\n                    setSending(false)\n                    return@launch\n                }\n\n', '')
     edit(bug_report_screen,
          r"^                    (?:userName = currentUser\?\.userName,|userEmail = currentUser\?\.userEmail,|shareLocally = shareLocally,)\n", '', expect=3)
     replace_literal(bug_report_screen,
@@ -1521,7 +1613,9 @@ def remove_core_support_chat() -> None:
     edit(bug_report_screen, r"^                            setSendingProgress\(null\)\n", '', expect=2)
 
     replace_literal(bug_report_screen,
-                    '                            if (!shareLocally) {\n                                coreNav.goBack()\n                            } else {\n                                setStatus("Gathering Watch Logs")\n                            }', '                            setStatus("Gathering Watch Logs")')
+                    '        val signInRequiredText = stringResource(Res.string.bug_report_sign_in_required)\n', '')
+    replace_literal(bug_report_screen,
+                    '                            if (!shareLocally) {\n                                coreNav.goBack()\n                            } else {\n                                setStatus(gatheringWatchLogsText)\n                            }', '                            setStatus(gatheringWatchLogsText)')
     replace_literal(bug_report_screen,
                     '!sending && !showSuccess && !screenshotLoading', '!sending && !screenshotLoading')
     remove_kotlin_block(bug_report_screen, r"^                                showSuccess -> \{")
@@ -1729,6 +1823,17 @@ def remove_firebase() -> None:
     for Core's firmware server. The Firebase libraries leave the build (DROPPED_ACCESSORS), and
     Orb's stand-in module for them is gone.
     """
+    # Core changes one attribute of the push service that Firebase's own manifest declares. Without
+    # the library this entry would declare the service, with no class behind it.
+    replace_literal("androidApp/src/main/AndroidManifest.xml", """\
+        <!-- App init touches credential-encrypted storage, so the process must not start in direct boot -->
+        <service
+            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+            android:directBootAware="false"
+            tools:replace="android:directBootAware"
+            tools:ignore="MissingClass" />
+""", "")
+
     util_module = "composeApp/src/commonMain/kotlin/coredevices/coreapp/di/utilModule.kt"
     remove_kotlin_block(util_module, r"^    single<FirebaseFirestore> \{")
     edit(util_module,
@@ -1753,7 +1858,7 @@ def remove_firebase() -> None:
 
     remove_kotlin_block(
         "util/src/commonMain/kotlin/coredevices/api/EngDashOtaApi.kt",
-        r"^class EngDashOtaApiImpl\(\n    private val baseUrl: String = BASE_URL,\n"
+        r"^class EngDashOtaApiImpl\(\n    private val baseUrl: String = BASE_URL,\n    private val appVersion: String\? = null,\n"
         r"\) : ApiClient\(CommonBuildKonfig\.USER_AGENT_VERSION\), EngDashOtaApi \{")
 
     # There is only the opt-in LAN transport; disabling it cancels the active server.
@@ -1777,7 +1882,7 @@ def remove_firebase() -> None:
          r"^    (?:        )?(?:proxyTokenProvider: StateFlow<String\?>,|pluginOAuthApi: PluginOAuthApi\? = null,)\n", '', expect=2)
     replace_literal(lib_pebble, ', proxyTokenProvider, transcriptionProvider', ', transcriptionProvider')
 
-    replace_literal(lib_pebble, ', injectedPKJSHttpInterceptors, pluginOAuthApi)', ', injectedPKJSHttpInterceptors)')
+    replace_literal(lib_pebble, ', injectedPKJSHttpInterceptors, pluginOAuthApi, strings)', ', injectedPKJSHttpInterceptors, strings)')
     replace_literal(lib_pebble_module,
                     'import io.rebble.libpebblecommon.connection.devconnection.DevConnectionCloudpebbleProxy\n', '')
     remove_kotlin_block(lib_pebble_module,
@@ -1793,7 +1898,8 @@ def remove_firebase() -> None:
     replace_literal(dev_connection_manager,
                     '/** Watches with an active dev connection (value = forceLan), resumed on reconnection. */', '/** Watches with an active LAN developer connection, resumed on reconnection. */')
     replace_literal(dev_connection_manager,
-                    'MutableStateFlow<Map<PebbleIdentifier, Boolean>>(emptyMap())', 'MutableStateFlow<Set<PebbleIdentifier>>(emptySet())')
+                    'val active: MutableStateFlow<Map<PebbleIdentifier, Boolean>> = MutableStateFlow<Map<PebbleIdentifier, Boolean>>(emptyMap())',
+                    'val active: MutableStateFlow<Set<PebbleIdentifier>> = MutableStateFlow(emptySet())')
     replace_literal(dev_connection_manager,
                     '        val forceLan = resumer.active.value[identifier] ?: return\n        start(forceLan)', '        if (identifier in resumer.active.value) start()')
     replace_literal(dev_connection_manager, 'startDevConnection(forceLan: Boolean)', 'startDevConnection()')
@@ -1822,10 +1928,10 @@ def remove_firebase() -> None:
 
     replace_literal('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/FakeLibPebble.kt',
                     'startDevConnection(forceLan: Boolean)', 'startDevConnection()', expect=2)
-    remove_kotlin_block(packets, r"^class ProxyAuthenticationMessage\(\n    token: String\n\): StructMappable\(\) \{")
+    remove_kotlin_block(packets, r"^internal class ProxyAuthenticationMessage\(\n    token: String\n\): StructMappable\(\) \{")
 
     remove_kotlin_block(packets,
-                    r"^class ProxyAuthenticationMessageV2\(\n    token: String\n\): StructMappable\(\) \{")
+                    r"^internal class ProxyAuthenticationMessageV2\(\n    token: String\n\): StructMappable\(\) \{")
     edit(packets, r"^import io\.rebble\.libpebblecommon\.structmapper\.S(?:LongString|String)\n", '', expect=2)
 
     edit('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/devconnection/ServerMessageType.kt',
@@ -1852,7 +1958,7 @@ def remove_firebase() -> None:
     edit(plugin_manifest,
          r"^    /\*\*\n     \* Hosted OAuth connectors.*\n(?:     \*.*\n)*?     \*/\n    val oauth: Map<String, OAuthConnector> = emptyMap\(\),\n", '')
     edit(plugin_manifest,
-         r"^/\*\*\n \* A declared hosted-OAuth connector.*\n(?: \*.*\n)*? \*/\n@Serializable\nclass OAuthConnector\n", '')
+         r"^/\*\*\n \* A declared hosted-OAuth connector.*\n(?: \*.*\n)*? \*/\n@Serializable\npublic class OAuthConnector internal constructor\(\)\n", '')
     replace_literal(eng_dash_ota, 'import coredevices.pebble.services.Memfault.Companion.serialForMemfault\n', '')
 
     replace_literal(eng_dash_ota, '                deviceSerial = watch.serialForMemfault(),\n', '')
@@ -2041,9 +2147,11 @@ def remove_release_additions() -> None:
     replace_literal(calendar, "The account's own primary calendar (ownerAccount == accountName), preferring a Google one:\n     * Samsung's local \"My calendar\" also matches the ownership rule and has the lowest _ID.",
                     "The first account-owned primary calendar (ownerAccount == accountName).")
     edit(calendar, r"^                    val type = cursor\.getNullableColumnIndex\(CalendarContract\.Calendars\.ACCOUNT_TYPE\)\n                        \?\.let \{ cursor\.getString\(it\) \}\n                    if \(type == GOOGLE_ACCOUNT_TYPE\) return@use id\n", "")
-    replace_literal("pebble/src/commonMain/kotlin/coredevices/pebble/ui/CalendarScreen.kt",
-                    "Is sharing enabled in the Google Calendar app? See: Settings -> General -> Share Google Calendar data with other apps",
-                    "Check that your calendar app allows other apps to read its calendars.")
+    set_string("pebble", "calendar_no_calendars",
+               "Calendar permission is approved, but no calendars were found.\n\n Check that your calendar "
+               "app allows other apps to read its calendars.",
+               was="Calendar permission is approved, but no calendars were found.\n\n Is sharing enabled in the "
+                   "Google Calendar app? See: Settings -&gt; General -&gt; Share Google Calendar data with other apps")
     replace_literal('composeApp/build.gradle.kts', '            implementation(libs.androidx.credentials)\n', '')
 
     edit(catalog,
@@ -2064,7 +2172,7 @@ def remove_library_telemetry() -> None:
     base = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon"
     plugin = f"{base}/plugin/PluginClient.kt"
     edit(plugin, r"^import io\.rebble\.libpebblecommon\.LibPebbleAnalytics\n", "")
-    remove_kotlin_block(plugin, r"^object PluginHeartbeatCounters \{")
+    remove_kotlin_block(plugin, r"^public object PluginHeartbeatCounters \{")
     remove_kotlin_block(plugin, r"^    private fun count\(")
     edit(plugin, r"^    private val analytics: LibPebbleAnalytics,\n", "")
     edit(plugin, r"^        count\(caller, target\.pluginUuid, PluginHeartbeatCounters\..*\n", "", expect=2)
@@ -2072,9 +2180,9 @@ def remove_library_telemetry() -> None:
 
     module = f"{base}/di/LibPebbleModule.kt"
     edit(module, r"^import io\.rebble\.libpebblecommon\.(LibPebbleAnalytics|RealLibPebbleAnalytics|connection\.(AnalyticsEvents|ConnectionFailureHandler|RealConnectionFailureHandler))\n", "", expect=5)
-    remove_kotlin_block(module, r"^interface ConnectionAnalyticsLogger \{")
-    remove_kotlin_block(module, r"^class RealConnectionAnalyticsLogger\(")
-    remove_kotlin_block(module, r"^fun LibPebbleAnalytics\.logWatchEvent\(")
+    remove_kotlin_block(module, r"^internal interface ConnectionAnalyticsLogger \{")
+    remove_kotlin_block(module, r"^internal class RealConnectionAnalyticsLogger\(")
+    remove_kotlin_block(module, r"^internal fun LibPebbleAnalytics\.logWatchEvent\(")
     edit(module, r"^    (?:override )?val analyticsLogger: ConnectionAnalyticsLogger.*\n", "", expect=2)
     edit(module, r"^                singleOf\(::RealConnectionFailureHandler\) bind ConnectionFailureHandler::class\n", "")
     edit(module, r"^                    scopedOf\(::RealConnectionAnalyticsLogger\) bind ConnectionAnalyticsLogger::class\n", "")
@@ -2084,11 +2192,11 @@ def remove_library_telemetry() -> None:
 
     lib = f"{base}/connection/LibPebble.kt"
     replace_literal(lib, "Contacts, AnalyticsEvents, HealthApi", "Contacts, HealthApi")
-    edit(lib, r"^data class AnalyticsEvent\(\n(?:    .*\n){2}\)\n", "")
-    remove_kotlin_block(lib, r"^interface AnalyticsEvents \{")
+    edit(lib, r"^public data class AnalyticsEvent internal constructor\(\n(?:    .*\n){2}\)\n", "")
+    remove_kotlin_block(lib, r"^public interface AnalyticsEvents \{")
     edit(lib, r"^    private val analytics: AnalyticsEvents,\n", "")
     replace_literal(lib, "Contacts by contacts, AnalyticsEvents by analytics,", "Contacts by contacts,")
-    edit(lib, r"^    fun upload(?:MemfaultChunk|AnalyticsHeartbeat)\(.*\n", "", expect=2)
+    edit(lib, r"^    public fun upload(?:MemfaultChunk|AnalyticsHeartbeat)\(.*\n", "", expect=2)
     fake = f"{base}/connection/FakeLibPebble.kt"
     edit(fake, r"^    override val (?:analyticsEvents: Flow<AnalyticsEvent>|heartbeatCounterIncrements: Flow<String>)\n        get\(\) = flow \{ \}\n", "", expect=2)
     manager = f"{base}/connection/WatchManager.kt"
@@ -2102,9 +2210,52 @@ def remove_library_telemetry() -> None:
     datalogging = f"{base}/datalogging/Datalogging.kt"
     remove_kotlin_block(datalogging, r"^            // Handle system-app datalogging tags\n            when \(tag\) \{")
     remove_kotlin_block(datalogging, r"^    companion object \{")
-    remove_kotlin_block(datalogging, r"^class MemfaultChunk : StructMappable\(\) \{")
+    remove_kotlin_block(datalogging, r"^internal class MemfaultChunk : StructMappable\(\) \{")
     edit(datalogging, r"^    private val webServices: WebServices,\n", "")
     edit(datalogging, r"^import io\.rebble\.libpebblecommon\.(connection\.WebServices|structmapper\.(SBytes|SUInt|StructMappable)|util\.(DataBuffer|Endian))\n", "", expect=6)
+    # Chat counted every message, and timed the iOS shortcut.
+    edit(lib, r"^public data class HeartbeatDuration internal constructor\(\n(?:    .*\n){2}\)\n\n", "")
+    edit(fake, r"^    override val heartbeatDurations: Flow<HeartbeatDuration>\n        get\(\) = .*\n", "")
+    chat = f"{base}/chat/ChatManager.kt"
+    edit(chat, r"^import io\.rebble\.libpebblecommon\.LibPebbleAnalytics\n", "")
+    edit(chat, r"^    private val analytics: LibPebbleAnalytics,\n", "")
+    replace_literal(chat, """\
+        val sent = platform.send(number, text)
+        countSend(source, if (sent) "success" else "failed")
+        return sent
+""", "        return platform.send(number, text)\n")
+    edit(chat, r"^    private fun countSend\(.*\n\n", "")
+    edit(chat, r"^                countSend\(SEND_SOURCE_REPLY, .*\n", "")
+    replace_literal(chat, """\
+            val recipients = reply.recipients.await() ?: run {
+                return@sendForWatch false
+            }
+""", "            val recipients = reply.recipients.await() ?: return@sendForWatch false\n")
+    edit(chat, r"^        analytics\.incrementHeartbeatCounter\(\n.*\n        \)\n", "")
+    replace_literal(chat, "text: String, source: String): Boolean", "text: String): Boolean")
+    edit(chat, r"(send\(.*), SEND_SOURCE_\w+\)", r"\1)", expect=3)
+    edit(chat, r'^        private const val SEND_SOURCE_(?:WATCH|REPLY) = .*\n', "", expect=2)
+    edit(chat, r'^\n        /\*\* \[sendChatMessage\], which only Index uses\. \*/\n        private const val SEND_SOURCE_API = "api"\n', "")
+    queue = f"{base}/chat/ShortcutTaskQueue.kt"
+    edit(queue, r"^import io\.rebble\.libpebblecommon\.LibPebbleAnalytics\n", "")
+    edit(queue, r"^    private val analytics: LibPebbleAnalytics,\n", "")
+    edit(queue, r"^ *(?:if \(result != null\) )?analytics\..*\n", "", expect=4)
+    edit(queue, r"^            val pickedUpAt = .*\n", "")
+    edit(queue, r'^            val outcome = when \(result\?\.success\) \{\n(?:                .*\n){3}            \}\n', "")
+    ios_chat = "libpebble3/src/iosMain/kotlin/io/rebble/libpebblecommon/chat/IosChatPlatform.kt"
+    edit(ios_chat, r"^import io\.rebble\.libpebblecommon\.LibPebbleAnalytics\n", "")
+    edit(ios_chat, r"^    private val analytics: LibPebbleAnalytics,\n", "")
+    replace_literal(ios_chat, "ShortcutTaskQueue(::postTrigger, ::removeTrigger, analytics)", "ShortcutTaskQueue(::postTrigger, ::removeTrigger)")
+    edit(ios_chat, r"^        analytics\.logEvent\(.*\n", "")
+    tests = "libpebble3/src/commonTest/kotlin/io/rebble/libpebblecommon/chat/ShortcutTaskQueueTest.kt"
+    edit(tests, r"^import (?:io\.rebble\.libpebblecommon\.LibPebbleAnalytics|kotlin\.time\.Duration)\n", "", expect=2)
+    edit(tests, r"^    private val analytics = RecordingAnalytics\(\)\n", "")
+    replace_literal(tests, ", analytics = analytics)", ")")
+    edit(tests, r"^        assertEquals\(.*analytics\.(?:counters|durations)\)\n", "", expect=8)
+    remove_kotlin_block(tests, r"^private class RecordingAnalytics : LibPebbleAnalytics \{")
+    delegate = "pebble/src/commonMain/kotlin/coredevices/pebble/PebbleAppDelegate.kt"
+    remove_kotlin_block(delegate, r"^            GlobalScope\.launch \{(?=\n                libPebble\.heartbeatDurations\.collect)")
+
     tests = "libpebble3/src/commonTest/kotlin/io/rebble/libpebblecommon/plugin/PluginClientTest.kt"
     edit(tests, r"^import io\.rebble\.libpebblecommon\.LibPebbleAnalytics\n", "")
     remove_kotlin_block(tests, r"^private class CountingAnalytics : LibPebbleAnalytics \{")
@@ -2125,6 +2276,133 @@ def remove_library_telemetry() -> None:
     edit(tests, r"^ +(?:analyticsLogger|connectionFailureHandler|analytics) = \w+,\n", "", expect=3)
     for method in ("uploadMemfaultChunk", "uploadAnalyticsHeartbeat"):
         remove_kotlin_block(tests, rf"^        override fun {method}\(")
+
+
+def ask_before_chat() -> None:
+    """Pebble Chat sends text messages from the watch, so it waits until the user wants it.
+
+    Core asks for the SMS permission together with the others after the first connection, badges
+    the settings until it is given, and copies the phone's starred contacts to the watch at once.
+    Here Chat's own settings entry asks, and nothing is copied before that. The phone-side call
+    that let Core's ring send messages goes too, so only the watch's Chat app can send one, and
+    only to the contacts listed in Chat's settings.
+    """
+    edit("pebble/src/androidMain/kotlin/coredevices/pebble/PebbleAndroidDelegate.kt",
+         r"^            Permission\.SendSms,\n", "")
+    dialog = "pebble/src/commonMain/kotlin/coredevices/pebble/ui/ChatSetupDialog.kt"
+    edit(dialog, r"^import (coredevices\.analytics\.CoreAnalytics|org\.koin\.compose\.koinInject)\n", "", expect=2)
+    edit(dialog, r"^    val analytics: CoreAnalytics = koinInject\(\)\n    LaunchedEffect\(Unit\) \{\n"
+                 r"        analytics\.logEvent\(.*\n    \}\n", "")
+    base = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon"
+    chat = f"{base}/chat/ChatManager.kt"
+    replace_literal(chat, """\
+    /** Once, the first time the OS's starred contacts can be read. */
+    private fun seedFromStarredContacts() {
+        if (settings.getBoolean(KEY_SEEDED, false)) return
+""", """\
+    /** Once, the first time Chat is ready and the OS's starred contacts can be read. */
+    private fun seedFromStarredContacts() {
+        if (chatAvailability.value != ChatAvailability.Ready) return
+        if (settings.getBoolean(KEY_SEEDED, false)) return
+""")
+    edit(chat, r"^    override suspend fun sendChatMessage\(.*\n\n", "")
+    edit(f"{base}/chat/Chat.kt", r"^    public suspend fun sendChatMessage\(.*\n\n", "")
+    edit(f"{base}/connection/FakeLibPebble.kt", r"^    override suspend fun sendChatMessage\(.*\n", "")
+    # A message costs money, so the number has to be one the user picked.
+    replace_literal(chat, """\
+        val name = contactDao.getAll().firstOrNull { it.number == number }?.name ?: number
+""", """\
+        val name = contactDao.getAll().firstOrNull { it.number == number }?.name
+        if (name == null) {
+            logger.w { "Chat send from watch to a number that isn't a Chat contact" }
+            return failed(strings.value.resultFailed)
+        }
+""")
+    # "Rejected forever" opens Android's settings page, so it may only stand for a tap without a dialog.
+    requester = "util/src/androidMain/kotlin/coredevices/util/AndroidPermissionRequester.kt"
+    replace_literal(requester, "        return suspendCancellableCoroutine { continuation ->\n", """\
+        val refusedBefore = permissions.any { ActivityCompat.shouldShowRequestPermissionRationale(activity, it) }
+        val asked = kotlin.time.TimeSource.Monotonic.markNow()
+        return suspendCancellableCoroutine { continuation ->
+""")
+    replace_literal(requester, """\
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity, it)
+                }
+""", """\
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity, it)
+                }.unlessDialogWasShown(refusedBefore, asked.elapsedNow()) { hintAtAndroidSettings(activity) }
+""")
+    replace_literal("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt", """\
+                    action = { nav.navigateTo(PebbleNavBarRoutes.PermissionsRoute) },
+                    badge = if (coreConfig.hidePermissionWarningBadges) null else "1",
+                    show = { Permission.SendSms in missingPermissions },
+                ) },
+""", """\
+                    action = {
+                        if (uiContext != null) scope.launch {
+                            // No dialog came, as after two refusals: only Android's settings page helps.
+                            if (permissionRequester.requestPermission(Permission.SendSms, uiContext) ==
+                                coredevices.util.PermissionResult.RejectedForever) {
+                                permissionRequester.openPermissionsScreen(uiContext)
+                            }
+                            libPebble.doStuffAfterPermissionsGranted()
+                        }
+                    },
+                    show = { chatAvailability == ChatAvailability.NeedsPermission },
+                ) },
+""")
+    replace_literal("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt",
+                    "                navBarNav?.let { nav -> basicSettingsActionItem(\n"
+                    "                    title = SettingsText(Res.string.chat_sms_permission_missing),",
+                    "                navBarNav?.let { basicSettingsActionItem(\n"
+                    "                    title = SettingsText(Res.string.chat_sms_permission_missing),")
+    set_string("pebble", "chat_sms_permission_missing", "Send text messages from the watch",
+               was="SMS permission missing")
+    set_string("util", "permission_description_send_sms",
+               "Allow the Chat app on your watch to send text messages through this phone. They go to the "
+               "contacts you choose, and your mobile plan's charges apply.",
+               was="To send messages to your Chat contacts from your watch")
+
+
+def name_orb_in_strings() -> None:
+    """Texts that send the user to "the Pebble app" mean this one."""
+    for name, was in (
+        ("perm_request_wants_review", "Wants to %1$s. Review them in the Pebble app."),
+        ("perm_request_wants_one", "Wants a permission. Review it in the Pebble app."),
+        ("perm_request_wants_many", "Wants %1$d permissions. Review them in the Pebble app."),
+        ("watch_chat_not_set_up", "Set up Chat in the Pebble app"),
+    ):
+        set_string("pebble", name, was.replace("the Pebble app", "Orb"), was=was)
+    set_string("util", "permission_description_background_location",
+               "To power watchfaces using location for e.g. weather, while Orb is running in the background",
+               was="To power watchfaces using location for e.g. weather, while the Pebble app is running in the background")
+    # Shown until the string resources are loaded.
+    replace_literal("libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/LibPebbleStrings.kt",
+                    'chatNotSetUp: String = "Set up Chat in the Pebble app"', 'chatNotSetUp: String = "Set up Chat in Orb"')
+
+
+def ignore_sideloaded_image_urls() -> None:
+    """Don't load pictures from addresses in a sideloaded app's package.
+
+    Core shows them in the locker list, so an app that was never allowed online could learn when
+    and from where its user opens the list. Store apps' pictures come from the store.
+    """
+    pbw = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/disk/pbw/PbwApp.kt"
+    replace_literal(pbw, "    val images = info.images\n", "")
+    replace_literal(pbw, """\
+            screenshotImageUrl = images?.screenshot,
+            listImageUrl = images?.list,
+            listImageTintable = images?.listTintable == true,
+""", "")
+    replace_literal(pbw, "        // No binaries; the rows only carry the images, as store plugins' do.\n",
+                    "        // No binaries, only a row for each platform, as store plugins have.\n")
+    tests = "libpebble3/src/androidHostTest/kotlin/io/rebble/libpebblecommon/disk/pbw/PbwAppVariantTest.kt"
+    replace_literal(tests, "fun manifestImagesGoOnEveryBinaryPlatform()", "fun manifestImagesAreNotLoaded()")
+    replace_literal(tests, 'it.screenshotImageUrl == "https://s" && it.listImageUrl == "https://l" && it.listImageTintable',
+                    "it.screenshotImageUrl == null && it.listImageUrl == null && !it.listImageTintable")
+    replace_literal(tests, "fun pluginOnlyPbwGetsImageRowsForEveryPlatform()", "fun pluginOnlyPbwGetsRowsForEveryPlatform()")
+    replace_literal(tests, 'it.listImageUrl == "https://l" && it.screenshotImageUrl == "https://s"',
+                    "it.listImageUrl == null && it.screenshotImageUrl == null")
 
 
 def remove_dead_leftovers() -> None:
@@ -2176,7 +2454,7 @@ def remove_dead_leftovers() -> None:
 
     remove_kotlin_block(permission_request_notifier,
                     r"^    /\*\* Before the watch connects.*\*/\n    fun registerWatchActions\(")
-    replace_literal(permission_request_notifier, '                    watchNotifier.remove(watchKey(appUuid))\n', '')
+    replace_literal(permission_request_notifier, '                watchNotifier.remove(watchKey(appUuid))\n', '')
 
     replace_literal(permission_request_notifier, 'import kotlinx.serialization.json.Json\n', '')
 
@@ -2194,7 +2472,7 @@ def remove_dead_leftovers() -> None:
     edit(pebble_app_delegate,
          r"^import (?:coredevices\.pebble\.firmware\.FIRMWARE_UPDATE_NOW_WATCH_ACTION|coredevices\.util\.setWatchNotificationActionHandler)\n", '', expect=2)
     remove_kotlin_block(pebble_app_delegate,
-                    r"^        libPebble\.setWatchNotificationActionHandler\(FIRMWARE_UPDATE_NOW_WATCH_ACTION\) \{")
+                    r"^        libPebble\.setWatchNotificationActionHandler\(")
     replace_literal(pebble_app_delegate, '        permissionRequestNotifier.registerWatchActions()\n', '')
 
     edit(android_module, r"^import coredevices\.util\.(?:NoOpWatchNotifier|WatchNotifier)\n", '', expect=2)
@@ -2208,24 +2486,24 @@ def remove_dead_leftovers() -> None:
     remove_kotlin_block(platform, r"^    companion object \{")
     replace_literal(platform, 'import kotlinx.coroutines.channels.Channel\n', '')
 
-    remove_kotlin_block(health_records, r"^data class StepsRecord\(")
-    remove_kotlin_block(health_records, r"^data class OverlayRecord\(")
+    remove_kotlin_block(health_records, r"^internal data class StepsRecord\(")
+    remove_kotlin_block(health_records, r"^internal data class OverlayRecord\(")
 
-    remove_kotlin_block(health_records, r"^class RawStepsRecord : StructMappable\(\) \{")
-    remove_kotlin_block(health_records, r"^class RawOverlayRecord : StructMappable\(\) \{")
+    remove_kotlin_block(health_records, r"^internal class RawStepsRecord : StructMappable\(\) \{")
+    remove_kotlin_block(health_records, r"^internal class RawOverlayRecord : StructMappable\(\) \{")
 
     edit(health_records,
          r"^import io\.rebble\.libpebblecommon\.(?:structmapper\.(?:SUByte|SUInt|SUShort|StructMappable)|util\.Endian)\n", '', expect=5)
-    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ndata class StackedSleepData\(")
+    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ninternal data class StackedSleepData\(")
 
-    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ndata class WeeklyAggregatedData\(")
-    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ndata class SleepSegment\(")
+    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ninternal data class WeeklyAggregatedData\(")
+    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ninternal data class SleepSegment\(")
 
-    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ndata class DailySleepData\(")
+    remove_kotlin_block(health, r"^/\*\* [^\n]* \*/\ninternal data class DailySleepData\(")
     remove_kotlin_block('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/js/XMLHTTPRequestManager.kt',
-                    r"^@Serializable\ndata class CompleteXHRResponse\(")
+                    r"^@Serializable\ninternal data class CompleteXHRResponse\(")
     remove_kotlin_block('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/calendar/CalendarEvent.kt',
-                    r"^data class EventRecurrenceRule\(")
+                    r"^internal data class EventRecurrenceRule\(")
     replace_literal(common_app_delegate, '    private val pebbleAccountProvider: PebbleAccountProvider,\n', '')
 
     replace_literal(common_app_delegate, 'import coredevices.pebble.services.PebbleAccountProvider\n', '')
@@ -2271,7 +2549,7 @@ def remove_help_page() -> None:
     use and goes too.
     """
     remove_setting("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt",
-                   "Getting Started & Troubleshooting")
+                   "settings_getting_started")
     nav_host = "composeApp/src/commonMain/kotlin/coredevices/coreapp/ui/navigation/AppNavHost.kt"
     remove_kotlin_block(nav_host, r"^[ \t]*composable<CommonRoutes\.TroubleshootingRoute> \{")
     edit(nav_host, r"^import coredevices\.ui\.GenericWebViewScreen\n", "")
@@ -2338,6 +2616,21 @@ def block_cleartext() -> None:
          '    <!-- HTTPS only, for Orb and for watchapps. -->\n'
          '    <base-config cleartextTrafficPermitted="false">\n')
     edit("androidApp/src/main/AndroidManifest.xml", r'^        android:usesCleartextTraffic="true"\n', "")
+
+
+def opt_in_memory_protections() -> None:
+    """Opt in to hardware memory tagging and to zeroed native heap allocations.
+
+    memtagMode has Android run Orb with memory tagging on phones that have it switched on. In sync
+    mode an access to the native heap with the wrong tag stops the process where it happens. With
+    nativeHeapZeroInitialized Android's allocator zeroes the memory that native code asks for.
+    Android 12 and newer read both from <application>. tools/check_apk.py looks for both in the
+    release APK, and tools/accrescent_rules.py in the APK set for Accrescent.
+    """
+    edit("androidApp/src/main/AndroidManifest.xml", r'^(        android:name="\.MainApplication"\n)',
+         r"\1"
+         '        android:memtagMode="sync"\n'
+         '        android:nativeHeapZeroInitialized="true"\n')
 
 
 def set_backup_rules() -> None:
@@ -2421,7 +2714,9 @@ def harden_orb_release() -> None:
         'pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt',
         """\
         if (path != null) {
-            firmwareUpdateUiTracker.updateWatchNow(libPebble, path.removePrefix("/").removeSuffix("/"))
+            GlobalScope.launch {
+                firmwareUpdateUiTracker.updateWatchNow(libPebble, path.removePrefix("/").removeSuffix("/"))
+            }
         }
 """,
         '',
@@ -2688,16 +2983,11 @@ import kotlinx.serialization.SerialName\
         config.permissionPolicy == PermissionPolicy.NeverAsk &&\
 """,
     )
-    replace_literal(
-        'pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt',
-        'title = "Ask before older apps use permissions"',
-        'title = "Ask before older apps use other permissions"',
-    )
-    replace_literal(
-        'pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt',
-        'description = "Otherwise apps built before permissions keep the access they\'ve always had. They can never get more access without updating. Some older apps may break, particularly ones that use health data"',
-        'description = "Network and location always require approval. Also ask older apps before other access, including health data. Some older apps may break"',
-    )
+    set_string('pebble', 'settings_ask_legacy_apps', 'Ask before older apps use other permissions',
+               was='Ask before older apps use permissions')
+    set_string('pebble', 'settings_ask_legacy_apps_desc',
+               'Network and location always require approval. Also ask older apps before other access, including health data. Some older apps may break',
+               was="Otherwise apps built before permissions keep the access they've always had. They can never get more access without updating. Some older apps may break, particularly ones that use health data")
     replace_literal(
         'androidApp/src/main/res/xml/network_security_config.xml',
         """\
@@ -2855,7 +3145,7 @@ import io.rebble.libpebblecommon.connection.ConnectedPebbleDevice\
         """\
     private val externalConfig = ExternalConfigRequest()
 
-    fun closeExternalConfig(state: String?, data: String): Boolean {
+    public fun closeExternalConfig(state: String?, data: String): Boolean {
         if (!externalConfig.consume(state)) return false
         triggerOnWebviewClosed(data)
         return true
@@ -2866,9 +3156,9 @@ import io.rebble.libpebblecommon.connection.ConnectedPebbleDevice\
     )
     replace_literal(
         'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/js/PKJSApp.kt',
-        '    suspend fun requestConfigurationUrl(): String? {',
+        '    public suspend fun requestConfigurationUrl(): String? {',
         """\
-    suspend fun requestConfigurationUrl(): String? {
+    public suspend fun requestConfigurationUrl(): String? {
         externalConfig.clear()\
 """,
     )
@@ -2896,31 +3186,33 @@ import io.rebble.libpebblecommon.connection.ConnectedPebbleDevice\
     )
     replace_literal(
         'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/js/PKJSApp.kt',
-        '    fun triggerOnWebviewClosed(data: String) {',
+        '    public fun triggerOnWebviewClosed(data: String) {',
         """\
-    fun triggerOnWebviewClosed(data: String) {
+    public fun triggerOnWebviewClosed(data: String) {
         externalConfig.clear()\
 """,
     )
     replace_literal(
         'pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt',
         """\
-                libPebble.watches.value
-                    .filterIsInstance<ConnectedPebbleDevice>()
-                    .firstOrNull { it.currentPKJSSession.value != null }
-                    ?.currentPKJSSession
-                    ?.value
-                    ?.triggerOnWebviewClosed(data) ?: run {
-                        logger.w { "No PKJS session found, cannot handle webview close" }
-                        return false
-                    }\
+                GlobalScope.launch {
+                    libPebble.watches.first()
+                        .filterIsInstance<ConnectedPebbleDevice>()
+                        .firstOrNull { it.currentPKJSSession.value != null }
+                        ?.currentPKJSSession
+                        ?.value
+                        ?.triggerOnWebviewClosed(data)
+                        ?: logger.w { "No PKJS session found, cannot handle webview close" }
+                }\
 """,
         """\
                 val state = uri.getQueryParameter("orb_state") ?: return false
-                val accepted = libPebble.watches.value.filterIsInstance<ConnectedPebbleDevice>().any {
-                    it.currentPKJSSession.value?.closeExternalConfig(state, data) == true
-                }
-                if (!accepted) return false\
+                GlobalScope.launch {
+                    val accepted = libPebble.watches.first().filterIsInstance<ConnectedPebbleDevice>().any {
+                        it.currentPKJSSession.value?.closeExternalConfig(state, data) == true
+                    }
+                    if (!accepted) logger.w { "No matching config request, ignoring webview close" }
+                }\
 """,
     )
     replace_literal(
@@ -3379,12 +3671,45 @@ import kotlinx.atomicfu.locks.synchronized\
     )
     replace_literal(
         'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
-        '    addJavascriptInterface(localStorageInterface, "_localStorage")',
         """\
-    configStorage[this] = localStorageInterface
-    WebViewCompat.addWebMessageListener(this, "_OrbConfigStorage", origins) { _, message, origin, main, _ ->
-        if (accepts(origin, main)) message.data?.let { localStorageInterface.saveState(it) }
-    }\
+    val localStorageInterface = WebViewJSLocalStorageInterface("$uuid-config", AppContext(context))
+    addJavascriptInterface(localStorageInterface, "_localStorage")
+""",
+        """\
+    // Only the page the app asked for gets the saved settings, through a listener that checks
+    // the origin and the frame (ConfigPageStore).
+    val configStore = coredevices.pebble.config.ConfigPageStore(
+        WebViewJSLocalStorageInterface("$uuid-config", AppContext(context)), document, profile,
+    )
+    configStorage[this] = configStore
+    WebViewCompat.addWebMessageListener(this, coredevices.pebble.config.CONFIG_STORAGE_NAMESPACE, origins) { _, message, origin, main, _ ->
+        if (accepts(origin, main) && message.type == androidx.webkit.WebMessageCompat.TYPE_STRING)
+            message.data?.let(configStore::write)
+    }
+    configStore.install(this)
+""",
+    )
+    replace_literal(
+        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
+        '        WebViewCompat.addDocumentStartJavaScript(this, WebViewJSLocalStorageInterface.INSTALL_JS, setOf("*"))\n',
+        '',
+    )
+    replace_literal(
+        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
+        """\
+/** Only needed where [webViewFactory] couldn't install it at document start. */
+internal actual suspend fun installLocalStorage(webView: NativeWebView) {
+    if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return
+    withContext(Dispatchers.Main) {
+        webView.evaluateJavascript(WebViewJSLocalStorageInterface.INSTALL_JS, null)
+    }
+}
+""",
+        """\
+/** Only needed for a page that redirected to another origin before it loaded. */
+internal actual suspend fun installLocalStorage(webView: NativeWebView) {
+    withContext(Dispatchers.Main) { configStorage[webView]?.installNow(webView) }
+}
 """,
     )
     replace_literal(
@@ -3417,7 +3742,7 @@ private class NativeConfigBridge(private val bridge: ConfigPageBridge) {
 
 """,
         """\
-private val configStorage = java.util.WeakHashMap<WebView, WebViewJSLocalStorageInterface>()
+private val configStorage = java.util.WeakHashMap<WebView, coredevices.pebble.config.ConfigPageStore>()
 
 private fun configNetworkJs(context: Context, csp: String?) =
     context.assets.open("realm_guard.js").bufferedReader().use { it.readText() } + \"""
@@ -3441,30 +3766,6 @@ private fun configNetworkJs(context: Context, csp: String?) =
     \""".trimIndent()
 
 """,
-    )
-    replace_literal(
-        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
-        """\
-        webView.evaluateJavascript(\"""
-            (function() {
-                // Storage is disabled\
-""",
-        """\
-        val saved = configStorage[webView]?.restoreState() ?: "{}"
-        webView.evaluateJavascript(\"""
-            (function() {
-                // Storage is disabled\
-""",
-    )
-    replace_literal(
-        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
-        'const localStorageData = JSON.parse(window._localStorage.restoreState());',
-        'const localStorageData = JSON.parse(${Json.encodeToString(saved)});',
-    )
-    replace_literal(
-        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
-        'window._localStorage.saveState(JSON.stringify(data));',
-        'window._OrbConfigStorage.postMessage(JSON.stringify(data));',
     )
     replace_literal(
         'pebble/src/iosMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.ios.kt',
@@ -3652,7 +3953,7 @@ private fun configNetworkJs(context: Context, csp: String?) =
         'pebble/src/commonMain/kotlin/coredevices/pebble/ui/LockerScreen.kt',
         """\
                 SystemFileSystem.sink(tempAppPath).use { sink ->
-                    file.source.use { source ->
+                    file.source().use { source ->
                         source.transferTo(sink)
                     }
                 }
@@ -3662,7 +3963,7 @@ private fun configNetworkJs(context: Context, csp: String?) =
                 scope.launch {
                     val copied = withContext(Dispatchers.IO) {
                         try {
-                            file.source.use { source ->
+                            file.source().use { source ->
                                 SystemFileSystem.sink(tempAppPath).buffered().use { sink ->
                                     var total = 0L
                                     val buffer = ByteArray(8192)
@@ -3790,31 +4091,27 @@ import kotlinx.io.files.Path\
             val path = reusableDownloadedPbz(update)\
 """,
     )
-    replace_literal(
-        'pebble/src/commonMain/kotlin/coredevices/pebble/ui/InstallReview.kt',
-        """\
-"Apps built before permissions existed can use these by default. To be asked first, turn on " +
-                    "\\"Ask before older apps use permissions\\" in Settings."\
-""",
-        """\
-"Network and location always require approval. For other access, turn on " +
-                    "\\"Ask before older apps use other permissions\\" in Settings."\
-""",
-    )
+    set_string('pebble', 'plugin_permissions_legacy_explanation',
+               'Network and location always require approval. For other access, turn on '
+               '"Ask before older apps use other permissions" in Settings.',
+               was='Apps built before permissions existed can use these by default. To be asked first, turn on '
+                   '"Ask before older apps use permissions" in Settings.')
     replace_literal(
         'pebble/src/commonMain/kotlin/coredevices/pebble/ui/InstallReview.kt',
         """\
             val text = if (config.watchConfig.askLegacyAppsForPermissions) {
-                "Built before permissions: asks before using $access"
+                stringResource(Res.string.plugin_permissions_legacy_asks, access)
             } else {
-                "Built before permissions: has access to $access"
+                stringResource(Res.string.plugin_permissions_legacy_has_access, access)
             }\
 """,
         """\
-            val text = "Built before permissions: $access. Network and location require approval; " +
-                "other access follows Settings."\
+            val text = stringResource(Res.string.plugin_permissions_legacy_asks, access)\
 """,
     )
+    set_string('pebble', 'plugin_permissions_legacy_asks',
+               'Built before permissions: %1$s. Network and location require approval; other access follows Settings.',
+               was='Built before permissions: asks before using %1$s')
     replace_literal(
         'libpebble3/src/commonTest/kotlin/io/rebble/libpebblecommon/permissions/AppPermissionsTest.kt',
         'fun aLegacyAppIsOnlyReviewedWhenTheUserAsksForThat()',
@@ -3865,7 +4162,7 @@ import kotlinx.io.files.Path\
         '        if (expectedOrigin?.let { coredevices.pebble.config.configPageOrigin(url.orEmpty()) == it } ?: (url == expectedUrl))',
     )
 
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt', '                _snackBarMessages.tryEmit("Failed to sideload firmware: no connected watch")\n                return@launch', '                _snackBarMessages.tryEmit("Failed to sideload firmware: no connected watch")\n                SystemFileSystem.delete(file, mustExist = false)\n                return@launch')
+    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt', '                _snackBarMessages.tryEmit(getString(Res.string.deeplink_firmware_no_watch))\n                return@launch', '                _snackBarMessages.tryEmit(getString(Res.string.deeplink_firmware_no_watch))\n                SystemFileSystem.delete(file, mustExist = false)\n                return@launch')
 
     replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt', 'import kotlinx.coroutines.sync.Semaphore\nimport kotlinx.coroutines.sync.withPermit\n', '')
     replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt', '    private val importLock = Semaphore(1)\n', '')
@@ -3887,10 +4184,6 @@ import kotlinx.io.files.Path\
     replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/services/AppstoreService.kt', 'logger.v { "get ${url} with parameters $parameters" }', 'logger.v { "Store request host=${safeLogHost(url)}" }', expect=1)
     replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/services/AppstoreService.kt', 'logger.w { "Failed to fetch home of type ${type.code}, status: ${it.status}, source = ${source.url}" }', 'logger.w { "Store home request failed host=${safeLogHost(source.url)}" }', expect=1)
     replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/services/AppstoreService.kt', 'logger.w(e)', 'logger.w', expect=12)
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/weather/YahooWeatherInterceptor.kt', 'import co.touchlab.kermit.Logger', 'import io.rebble.libpebblecommon.util.safeLogHost\nimport co.touchlab.kermit.Logger', expect=1)
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/weather/YahooWeatherInterceptor.kt', 'logger.w { "Unknown request: $url" }', 'logger.w { "Weather request refused host=${safeLogHost(url)}" }', expect=1)
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/weather/OpenWeather25Interceptor.kt', 'import co.touchlab.kermit.Logger', 'import io.rebble.libpebblecommon.util.safeLogHost\nimport co.touchlab.kermit.Logger', expect=1)
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/weather/OpenWeather25Interceptor.kt', 'logger.w { "Unknown request: $url" }', 'logger.w { "Weather request refused host=${safeLogHost(url)}" }', expect=1)
     replace_literal('pebble/src/iosMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.ios.kt', 'logger.i { "Failed to get security-scoped access for file URI: $uri. Will attempt direct access." }', 'logger.i { "File import: scoped access unavailable" }', expect=1)
     replace_literal('pebble/src/iosMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.ios.kt', 'logger.w { "NSURL path is null for URI: $uri after attempting security scope access." }', 'logger.w { "File import: path unavailable" }', expect=1)
     replace_literal('pebble/src/iosMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.ios.kt', 'logger.w { "File does not exist at security-scoped path: $sourcePath for URI: $uri" }', 'logger.w { "File import: file unavailable" }', expect=1)
@@ -3904,47 +4197,15 @@ def harden_config_pages_and_archives() -> None:
     pkjs = 'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/js/PKJSApp.kt'
     runner = 'libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/js/WebViewJsRunner.kt'
 
-    # The message listener saves a snapshot on Main. Updating native Storage.length is unnecessary.
-    replace_literal(android, """\
-    val localStorageInterface = WebViewJSLocalStorageInterface("$uuid-config", AppContext(context)) {
-        runBlocking(Dispatchers.Main) {
-            evaluateJavascript(
-                it,
-                null
-            )
-        }
-    }""", """\
-    val localStorageInterface = WebViewJSLocalStorageInterface(
-        "$uuid-config", AppContext(context), coredevices.pebble.config.configStorageLengthChanged,
-    )""", expect=1)
-    for path in (screen, android, ios):
-        replace_literal(path, 'fun persistLocalStorage(webView: NativeWebView)',
-                        'suspend fun persistLocalStorage(webView: NativeWebView)', expect=1)
-    replace_literal(screen, "        // Leaves the page for the linked app's page in the locker. Called on the main thread, which\n        // persistLocalStorage blocks on.",
-                    "        // Save storage before leaving for the linked app's page in the locker.", expect=1)
-    replace_literal(android, '    runBlocking(Dispatchers.Main) {', '    withContext(Dispatchers.Main) {', expect=1)
-    replace_literal(android, 'import kotlinx.coroutines.runBlocking\n', '', expect=1)
-    # PKJS still uses the Java bridge thread, but neither length updates nor restore need to block it.
-    replace_literal(runner, """\
-    private val localStorageInterface = WebViewJSLocalStorageInterface(appInfo.uuid, appContext) {
-        runBlocking(Dispatchers.Main) {
-            webView?.evaluateJavascript(
-                it,
-                null
-            )
-        }
-    }""", """\
-    private val localStorageInterface = WebViewJSLocalStorageInterface(appInfo.uuid, appContext) { js ->
-        nativeEvals.trySend(js)
-    }""", expect=1)
-    replace_literal(runner, '    private fun restoreLocalStorage() {\n        runBlocking(Dispatchers.Main) {',
-                    '    private suspend fun restoreLocalStorage() {\n        withContext(Dispatchers.Main) {', expect=1)
+    # The PKJS runner installs its storage without blocking the bridge thread.
+    replace_literal(runner, '    private fun installLocalStorage() {\n        runBlocking(Dispatchers.Main) {',
+                    '    private suspend fun installLocalStorage() {\n        withContext(Dispatchers.Main) {', expect=1)
 
     # End return_to with the separator used by pages that append encodeURIComponent(settings).
     replace_literal(pkjs, '"pebblejs://close?orb_state=$state"', '"pebblejs://close?orb_state=$state#"', expect=1)
-    replace_literal(pkjs, '    fun closeExternalConfig(state: String?, data: String): Boolean {',
-                    '    fun consumeConfigState(state: String): Boolean = externalConfig.consume(state, external = false)\n\n'
-                    '    fun closeExternalConfig(state: String?, data: String): Boolean {', expect=1)
+    replace_literal(pkjs, '    public fun closeExternalConfig(state: String?, data: String): Boolean {',
+                    '    public fun consumeConfigState(state: String): Boolean = externalConfig.consume(state, external = false)\n\n'
+                    '    public fun closeExternalConfig(state: String?, data: String): Boolean {', expect=1)
     replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/config/ConfigPageSession.kt',
                     '    /** Whatever the page put in its close URL. */',
                     '    fun consumeConfigState(state: String): Boolean = pkjs?.consumeConfigState(state) == true\n\n'
@@ -3983,41 +4244,6 @@ def harden_config_pages_and_archives() -> None:
                     '                val callback = io.rebble.libpebblecommon.js.parseConfigCloseUrl(uri.toString()) ?: return false\n'
                     '                val data = callback.data\n'
                     '                val state = callback.state ?: return false', expect=1)
-
-    # Keep the storage's origin with it, and guard both sides of the asynchronous JS injection.
-    replace_literal(android, 'configStorage[this] = localStorageInterface',
-                    'configStorage[this] = localStorageInterface to expectedOrigin', expect=1)
-    replace_literal(android, 'java.util.WeakHashMap<WebView, WebViewJSLocalStorageInterface>()',
-                    'java.util.WeakHashMap<WebView, Pair<WebViewJSLocalStorageInterface, String?>>()', expect=1)
-    replace_literal(android, '''        val saved = configStorage[webView]?.restoreState() ?: "{}"
-        webView.evaluateJavascript("""
-            (function() {
-                // Storage is disabled inside data: URLs, which a plugin's config page is.
-                try { window.localStorage.clear(); } catch (e) { return; }
-                const localStorageData = JSON.parse(${Json.encodeToString(saved)});
-                for (const [key, value] of Object.entries(localStorageData)) {
-                    window.localStorage.setItem(key, value);
-                }
-            })();
-                """.trimIndent(), null
-        )''', '''        val (storage, origin) = configStorage[webView] ?: return@withContext
-        // evaluateJavascript targets only the main frame; data: documents have no storage origin.
-        if (!coredevices.pebble.config.configPageMayRestoreStorage(origin, webView.url, true)) return@withContext
-        webView.evaluateJavascript(
-            coredevices.pebble.config.configStorageRestoreScript(origin!!, storage.restoreState()), null,
-        )''', expect=1)
-    replace_literal(android, '''internal actual suspend fun persistLocalStorage(webView: NativeWebView) {
-    withContext(Dispatchers.Main) {
-        webView.evaluateJavascript("""
-            (function() {
-                const data = {};''', '''internal actual suspend fun persistLocalStorage(webView: NativeWebView) {
-    withContext(Dispatchers.Main) {
-        val (_, origin) = configStorage[webView] ?: return@withContext
-        if (!coredevices.pebble.config.configPageMayRestoreStorage(origin, webView.url, true)) return@withContext
-        webView.evaluateJavascript("""
-            (function() {
-                if (window !== window.top || location.origin !== ${Json.encodeToString(origin)}) return;
-                const data = {};''', expect=1)
 
     # Bound inflated bytes before allocating strings or invoking a JSON decoder.
     pbw = 'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/disk/pbw/DiskUtil.kt'
@@ -4086,7 +4312,8 @@ def fix_live_watchapp_network() -> None:
     edit(android, r'(?s)internal actual class ConfigPageNetwork\(val csp: String\?\) \{.*?\n\}\n\ninternal actual suspend fun configPageNetwork\(uuid: Uuid, domains: List<String>\?\) = ConfigPageNetwork\(.*?\n\)\n',
          '''internal actual class ConfigPageNetwork(val domains: List<String>?) {
     actual val enforced = WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) &&
-        WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
+        WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT) &&
+        coredevices.pebble.config.ConfigPageProfile.supported
 }
 
 internal actual suspend fun configPageNetwork(uuid: Uuid, domains: List<String>?) = ConfigPageNetwork(domains)
@@ -4098,11 +4325,11 @@ internal actual suspend fun configPageNetwork(uuid: Uuid, domains: List<String>?
         "__pebbleGuardRealms(globalThis, null, false);"
 ''', expect=1)
     replace_literal(android, 'private const val CONFIG_NETWORK_NAMESPACE = "_PebbleConfigNet"\n\n', '', expect=1)
-    replace_literal(bridge, '    private val logger = Logger.withTag("ConfigPageBridge")', '''    private var networkSockets: ConfigPageSockets? = null
+    replace_literal(bridge, '    private val logger = Logger.withTag("ConfigPageBridge")', '''    private var networkSockets: io.rebble.libpebblecommon.js.ConfigPageSockets? = null
 
     internal fun attachNetworkSockets(uuid: kotlin.uuid.Uuid) {
         closeNetworkSockets()
-        networkSockets = ConfigPageSockets.create(scope, uuid, ::evaluate)
+        networkSockets = io.rebble.libpebblecommon.js.ConfigPageSockets.create(scope, uuid, ::evaluate)
     }
 
     internal fun closeNetworkSockets() {
@@ -4157,18 +4384,71 @@ internal actual suspend fun configPageNetwork(uuid: Uuid, domains: List<String>?
                 coreNav.goBack()
             }
         }''', expect=1)
-    replace_literal(screen, 'internal expect suspend fun persistLocalStorage(webView: NativeWebView)',
-                    'internal expect suspend fun persistLocalStorage(webView: NativeWebView)\n'
+    # Without this the closed page goes on running until it is garbage collected.
+    replace_literal(screen, '                        factory = { webViewFactory(',
+                    '                        onDispose = { closeConfigPageNetwork(it) },\n'
+                    '                        factory = { webViewFactory(', expect=1)
+    # The host tests need SQLite for the JVM.
+    replace_literal('util/build.gradle.kts', '        androidMain {\n            dependencies {\n',
+                    '        getByName("androidHostTest").dependencies {\n'
+                    '            implementation("androidx.sqlite:sqlite-bundled-jvm:${libs.versions.sqlite.get()}")\n'
+                    '        }\n\n        androidMain {\n            dependencies {\n', expect=1)
+    # Before anything can load WebView, which would hold the files open.
+    replace_literal('composeApp/src/androidMain/kotlin/coredevices/coreapp/MainApplication.kt',
+                    '    override fun onCreate() {\n        super.onCreate()\n',
+                    '    override fun onCreate() {\n        super.onCreate()\n'
+                    '        coredevices.util.deleteWebPageLeftovers(this)\n', expect=1)
+    # The profile has to be set before anything else is done with the WebView.
+    replace_literal(android, '): NativeWebView = defaultWebViewFactory(params).apply {\n',
+                    '): NativeWebView = defaultWebViewFactory(params).apply {\n'
+                    '    val profile = coredevices.pebble.config.ConfigPageProfile.openFor(this, uuid)\n', expect=1)
+    # Orb deletes this profile's folder at every start, so WebView has to forget the old one first.
+    sign_in = 'pebble/src/androidMain/kotlin/coredevices/pebble/config/WebSignIn.android.kt'
+    replace_literal(sign_in, 'ProfileStore.getInstance().getOrCreateProfile(PROFILE)', 'signInProfile(PROFILE)', expect=1)
+    replace_literal(sign_in, 'import androidx.webkit.ProfileStore\n', '', expect=1)
+    # A profile that couldn't be deleted may hold another page's data, so nothing opens in one.
+    replace_literal(sign_in, '    WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)\n',
+                    '    ConfigPageProfile.supported\n', expect=1)
+    replace_literal(sign_in, 'import androidx.webkit.WebViewFeature\n', '', expect=1)
+    replace_literal(android, '        coredevices.pebble.config.ConfigPageProfile.supported\n',
+                    '        coredevices.pebble.config.ConfigPageProfile.supported\n'
+                    '    actual val oldPageLeft get() = !coredevices.util.webPageProfilesDeleted\n', expect=1)
+    replace_literal('pebble/src/iosMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.ios.kt',
+                    'actual val enforced: Boolean = true)\n',
+                    'actual val enforced: Boolean = true) {\n    actual val oldPageLeft = false\n}\n', expect=1)
+    replace_literal(screen, '    val enforced: Boolean\n',
+                    '    val enforced: Boolean\n\n'
+                    "    /** The reason is data of an earlier page that couldn't be deleted. */\n"
+                    '    val oldPageLeft: Boolean\n', expect=1)
+    replace_literal(screen, """\
+                        stringResource(Res.string.watchapp_settings_cant_open_safely),
+""", """\
+                        stringResource(
+                            if (pageNetwork.oldPageLeft) Res.string.orb_settings_page_left
+                            else Res.string.watchapp_settings_cant_open_safely
+                        ),
+""", expect=1)
+    replace_literal(screen, 'import coreapp.pebble.generated.resources.watchapp_settings_cant_open_safely\n',
+                    'import coreapp.pebble.generated.resources.orb_settings_page_left\n'
+                    'import coreapp.pebble.generated.resources.watchapp_settings_cant_open_safely\n', expect=1)
+    add_strings("pebble", {
+        "orb_settings_page_left":
+            "Orb couldn't delete the data an earlier settings page left on this phone. So that no other app "
+            "gets it, Orb opens no settings page now. Restart the phone and try again.",
+    })
+    replace_literal(screen, 'internal expect suspend fun installLocalStorage(webView: NativeWebView)',
+                    'internal expect suspend fun installLocalStorage(webView: NativeWebView)\n'
                     'internal expect fun closeConfigPageNetwork(webView: NativeWebView)', expect=1)
     replace_literal(screen, '/** [domains] each cover their subdomains; null leaves the page unrestricted. */',
                     '/** [domains] bound redirects; native requests still check permissions when null. */', expect=1)
     replace_literal(screen, '        // Fixed when the page opens: a domain approved later applies from the next visit.',
                     '        // Redirect policy is fixed for this visit; losing a network grant closes the page.', expect=1)
     replace_literal(android, 'private fun parseFileChooserResult(', '''internal actual fun closeConfigPageNetwork(webView: NativeWebView) {
+    val store = configStorage.remove(webView) ?: return
     webView.settings.javaScriptEnabled = false
     webView.stopLoading()
     webView.loadUrl("about:blank")
-    webView.destroy()
+    store.profile.destroy(webView)
 }
 
 private fun parseFileChooserResult(''', expect=1)
@@ -4195,9 +4475,8 @@ internal actual class ConfigPageNetwork(''', expect=1)
             json.decodeFromJsonElement(LibPebbleConfig.serializer(), migrated).also {
                 if (migrated != stored) saveToStorage(it)
             }''', expect=1)
-    edit('pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt',
-         r'(?s)                basicSettingsToggleItem\(\n                    title = "PKJS requests through app instead of Webview",.*?\n                \),\n',
-         '', expect=1)
+    remove_setting('pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt',
+                   'PKJS requests through app instead of Webview')
 
 
 def apply(extra_abis: list[str]) -> None:
@@ -4232,6 +4511,18 @@ def apply(extra_abis: list[str]) -> None:
         "",
     )
     edit("settings.gradle.kts", r"^[ \t]*mavenLocal\(\)\n", "")
+    # Core's own Maven server is left out too. Orb has its own Speex decoder, has no haversine
+    # (the ring), and takes Kable from its authors: Core's fork changes only the Apple transport.
+    edit(
+        "settings.gradle.kts",
+        r'^[ \t]*exclusiveContent \{\n[ \t]*forRepository \{ maven\("https://maven\.repebble\.com"\) \}\n'
+        r'[ \t]*filter \{\n(?:[ \t]*includeGroup\("io\.github\.coredevices\.(?:kable|haversine|speex)"\)\n){3}'
+        r'[ \t]*\}\n[ \t]*\}\n',
+        "",
+    )
+    edit("gradle/libs.versions.toml", r'^kable = "0\.46\.1-core\.1"$', 'kable = "0.46.1"')
+    edit("gradle/libs.versions.toml", r'^kable = \{ group = "io\.github\.coredevices\.kable",',
+         'kable = { group = "com.juul.kable",')
     delete_lines(gradle_files(), DROPPED_ACCESSORS, at_least=10)
     edit(
         "libpebble3/build.gradle.kts",
@@ -4325,8 +4616,8 @@ def apply(extra_abis: list[str]) -> None:
     )
     edit(
         "androidApp/src/main/res/values/strings.xml",
-        r'<string name="app_name">Pebble</string>',
-        f'<string name="app_name">{APP_LABEL}</string>',
+        r'<string name="app_name" translatable="false">Pebble</string>',
+        f'<string name="app_name" translatable="false">{APP_LABEL}</string>',
     )
     # A checkout without a keystore packages the release unsigned, for stores that sign.
     # F-Droid's tooling deletes the signing lines itself before this script runs.
@@ -4465,8 +4756,9 @@ def apply(extra_abis: list[str]) -> None:
         "val mode: CactusSTTMode = CactusSTTMode.PlatformOnly,",
     )
 
-    # Core stamps the build with `git describe`, which reports a modified checkout here and
-    # goes out in the User-Agent. Use the Orb version, so servers can tell the builds apart.
+    # Core stamps the build with `git describe`, which reports a modified checkout here. Core's API
+    # clients sent it as their user agent, but none of them is left: Orb's requests all say
+    # "ktor-client". A fixed value keeps the build reproducible.
     edit(
         "util/build.gradle.kts",
         r"^val headSha by lazy \{\n"
@@ -4501,23 +4793,18 @@ def apply(extra_abis: list[str]) -> None:
         r"\2CactusSTTMode.PlatformOnly -> platformSttAvailable\n"
         r"\2else -> false\n",
     )
-    edit(
-        settings_screen,
-        r'(title = "New Bug Report",\n\s*description = )"Please report a bug if anything went wrong!"',
-        r'\1"Share the app and watch logs, e.g. with an issue report"',
-    )
-    edit(
-        settings_screen,
-        r'title = "New Bug Report"',
-        'title = "Share Logs"',
-    )
+    set_string("pebble", "settings_new_bug_report", "Share Logs", was="New Bug Report")
+    set_string("pebble", "settings_new_bug_report_desc",
+               "Share the app and watch logs, e.g. with an issue report",
+               was="Please report a bug if anything went wrong!")
 
     # Core's update server answers only signed-in accounts; take Core's watches' firmware from
     # Core's GitHub releases instead (overlay: pebble/.../firmware/GitHubFirmware.kt).
     util_module = "composeApp/src/commonMain/kotlin/coredevices/coreapp/di/utilModule.kt"
     edit(util_module, r"^import coredevices\.api\.EngDashOtaApiImpl\n",
          "import coredevices.pebble.firmware.GitHubFirmwareApi\n")
-    edit(util_module, r"single \{ EngDashOtaApiImpl\(\) \} bind EngDashOtaApi::class",
+    edit(util_module,
+         r"single \{ EngDashOtaApiImpl\(appVersion = get<CoreAppVersion>\(\)\.version\) \} bind EngDashOtaApi::class",
          "single { GitHubFirmwareApi(get(), get()) } bind EngDashOtaApi::class")
     edit(settings_screen, r"^(\s*)\) \+ watchPrefs\n", r"\1) + watchPrefs + orbPinnedFirmwareSetting()\n")
     # A pinned version is the user's explicit choice, possibly a downgrade: offer it, never
@@ -4546,12 +4833,12 @@ def apply(extra_abis: list[str]) -> None:
         "enabled = !sending && !showSuccess && !screenshotLoading,",
     )
     edit(bug_report, r"sendLogs\(shareLocally = false\)", "sendLogs(shareLocally = true)")
-    edit(bug_report, r'Text\("Send Report"\)', 'Text("Share Logs")')
+    set_string("composeApp", "bug_report_send", "Share Logs", was="Send Report")
     edit(
         bug_report,
         r"^[ \t]*if \(user == null\) \{\n"
         r"[ \t]*Text\(\n"
-        r'[ \t]*"You must sign in to submit a bug report",\n'
+        r"[ \t]*stringResource\(Res\.string\.bug_report_must_sign_in\),\n"
         r"(?:.*\n)*?"
         r"[ \t]*Spacer\(Modifier\.height\(8\.dp\)\)\n"
         r"[ \t]*\}\n",
@@ -4571,18 +4858,16 @@ def apply(extra_abis: list[str]) -> None:
         r"[ \t]*\)\n",
         "",
     )
-    edit(
-        bug_report,
-        r'"Please note that logs \+ device info will be sent with this report"',
-        '"The file holds logs and device info. Check what is in it before posting it publicly."',
-    )
+    set_string("composeApp", "bug_report_logs_note",
+               "The file holds logs and device info. Check what is in it before posting it publicly.",
+               was="Please note that logs + device info will be sent with this report")
     edit(
         bug_report,
         r"^[ \t]*ElevatedCard\(\n"
         r"(?:(?![ \t]*ElevatedCard\().*\n)*?"
         r"[ \t]*coreNav\.navigateTo\(CommonRoutes\.ViewMyBugReportsRoute\)\n"
         r"(?:.*\n)*?"
-        r'[ \t]*text = "My Bug Reports",\n'
+        r"[ \t]*text = stringResource\(Res\.string\.bug_report_my_reports\),\n"
         r"[ \t]*fontSize = 14\.sp,\n"
         r"[ \t]*\)\n"
         r"[ \t]*\}\n"
@@ -4590,11 +4875,8 @@ def apply(extra_abis: list[str]) -> None:
         r"[ \t]*\}\n",
         "",
     )
-    edit(
-        bug_report,
-        r'label = \{ Text\("Please describe the bug"\) \}',
-        'label = { Text("Describe the problem (goes into the file)") }',
-    )
+    set_string("composeApp", "bug_report_describe", "Describe the problem (goes into the file)",
+               was="Please describe the bug")
 
     remove_index_ring(settings_screen)
     remove_core_speech(settings_screen)
@@ -4609,12 +4891,16 @@ def apply(extra_abis: list[str]) -> None:
     remove_sync_manager()
     remove_release_additions()
     remove_library_telemetry()
+    ask_before_chat()
+    ignore_sideloaded_image_urls()
+    name_orb_in_strings()
     remove_dead_leftovers()
     harden_release_manifest()
     remove_help_page()
     remove_debug_receivers()
     remove_qa_flag()
     block_cleartext()
+    opt_in_memory_protections()
     set_backup_rules()
     drop_core_telemetry_tables()
     remove_google_fit()
@@ -4627,7 +4913,19 @@ def apply(extra_abis: list[str]) -> None:
     fix_runtime_release_findings()
     fix_round6_findings()
     remove_classic_pebblekit()
+    check_voice_sizes()
+    refuse_malformed_input()
     match_permission_setting_label()
+    keep_language_packs_from_files()
+    ask_services_for_less()
+    see_only_launcher_apps()
+    ask_only_for_used_permissions()
+    keep_languages_together()
+    set_webview_settings()
+    take_weather_from_the_phone()
+    bound_js_bridge()
+    sign_in_in_own_process()
+    drop_unused_strings()
 
     if extra_abis:
         edit(
@@ -4652,10 +4950,10 @@ def fix_recovery_pebblekit_and_release_checks() -> None:
                     'if (!pinned && !fwupProps.runningFwVersion.isRecovery && update.version < fwupProps.runningFwVersion)')
     replace_literal(fw, 'import io.rebble.libpebblecommon.web.FirmwareDownloader',
                     'import io.rebble.libpebblecommon.web.discardFirmwareDownload\nimport io.rebble.libpebblecommon.web.FirmwareDownloader')
-    replace_literal(fw, '''    fun record(identifier: PebbleIdentifier, install: FirmwareInstall, reason: Reason = Reason.Interrupted) =
+    replace_literal(fw, '''    fun record(identifier: PebbleIdentifier, install: FirmwareInstall, reason: Reason = Reason.Interrupted): Unit =
         pending.update { it + (identifier to Pending(install, reason)) }
 
-    fun clear(identifier: PebbleIdentifier) = pending.update { it - identifier }''', '''    fun record(identifier: PebbleIdentifier, install: FirmwareInstall, reason: Reason = Reason.Interrupted) {
+    fun clear(identifier: PebbleIdentifier): Unit = pending.update { it - identifier }''', '''    fun record(identifier: PebbleIdentifier, install: FirmwareInstall, reason: Reason = Reason.Interrupted) {
         val previous = pending.value[identifier]?.install
         pending.update { it + (identifier to Pending(install, reason)) }
         if (previous != null && previous.path != install.path && previous.update.url.isNotEmpty()) {
@@ -4762,11 +5060,12 @@ def fix_recovery_pebblekit_and_release_checks() -> None:
         }''', '''        return emptyMap()''', expect=2)
 
     replace_literal('util/src/androidMain/kotlin/PlatformShareLauncher.android.kt', 'type = "audio/wav"', 'type = "application/zip"')
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/ui/PluginsHelpCard.kt',
-                    'data to watchfaces, apps, and the Index Agent. ', 'data to watchfaces and apps. ')
+    set_string('pebble', 'plugin_help_intro',
+               'Plugins integrate with online services and your phone to provide shortcuts and live data to watchfaces and apps.',
+               was='Plugins integrate with online services and your phone to provide shortcuts and live data to watchfaces, apps, and the Index Agent.')
     removed_permissions = r'(?:SET_INDEX_ALARMS|SEND_MESSAGES_BEEPER|WRITE_INDEX_NOTES|WRITE_INDEX_REMINDERS)'
     edit('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/plugin/PluginPermissions.kt',
-         r'^    const val ' + removed_permissions + r' = .*\n', '', expect=4)
+         r'^    public const val ' + removed_permissions + r': String = .*\n', '', expect=4)
     edit('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/permissions/PermissionRegistry.kt',
          r'^        PermissionDefinition\(PluginPermissions\.' + removed_permissions + r', .*\n', '', expect=4)
     edit('pebble/src/commonMain/kotlin/coredevices/pebble/ui/InstallReview.kt',
@@ -4798,7 +5097,7 @@ def fix_recovery_pebblekit_and_release_checks() -> None:
     source_ui = 'pebble/src/commonMain/kotlin/coredevices/pebble/ui/AppstoreSettingsScreen.kt'
     replace_literal(source_ui, '''parsedUrl.protocolOrNull in setOf(URLProtocol.HTTP, URLProtocol.HTTPS)''',
                     '''parsedUrl.protocolOrNull == URLProtocol.HTTPS''')
-    replace_literal(source_ui, 'label = { Text("Source URL") }', 'label = { Text("Source URL (HTTPS)") }')
+    set_string('pebble', 'appstore_source_url', 'Source URL (HTTPS)', was='Source URL')
     deep = 'pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt'
     replace_literal(deep, '''            if (name.isBlank() || url.isBlank()) return null''',
                     '''            if (name.isBlank() || !coredevices.pebble.services.validNewSourceUrl(url)) return null''')
@@ -4807,25 +5106,25 @@ def fix_recovery_pebblekit_and_release_checks() -> None:
 
 
     tracker = 'pebble/src/commonMain/kotlin/coredevices/pebble/firmware/FirmwareUpdateUiTracker.kt'
-    replace_literal(tracker, '    fun updateWatchNow(libPebble: LibPebble, identifier: String)',
-                    '    fun updateWatchNow(libPebble: LibPebble, identifier: String, expectedVersion: String? = null)')
-    replace_literal(tracker, 'override fun updateWatchNow(libPebble: LibPebble, identifier: String)',
-                    'override fun updateWatchNow(libPebble: LibPebble, identifier: String, expectedVersion: String?)')
+    replace_literal(tracker, '    suspend fun updateWatchNow(libPebble: LibPebble, identifier: String)',
+                    '    suspend fun updateWatchNow(libPebble: LibPebble, identifier: String, expectedVersion: String? = null)')
+    replace_literal(tracker, 'override suspend fun updateWatchNow(libPebble: LibPebble, identifier: String)',
+                    'override suspend fun updateWatchNow(libPebble: LibPebble, identifier: String, expectedVersion: String?)')
     replace_literal(tracker, 'if (update !is FirmwareUpdateCheckResult.FoundUpdate) {',
                     'if (update !is FirmwareUpdateCheckResult.FoundUpdate ||\n            (expectedVersion != null && update.version.stringVersion != expectedVersion)) {')
     replace_literal(tracker, '''            showUpdateAction = true,
 ''', '''            showUpdateAction = true,
             version = update.version.stringVersion,
 ''')
-    replace_literal(tracker, 'private fun notify(title: String, body: String, key: Int, identifier: PebbleIdentifier, showUpdateAction: Boolean)',
-                    'private fun notify(title: String, body: String, key: Int, identifier: PebbleIdentifier, showUpdateAction: Boolean, version: String? = null)')
-    replace_literal(tracker, 'notifyFirmwareUpdate(appContext, title, body, key, identifier, showUpdateAction)',
-                    'notifyFirmwareUpdate(appContext, title, body, key, identifier, showUpdateAction, version)')
+    replace_literal(tracker, 'private suspend fun notify(title: String, body: String, key: Int, identifier: PebbleIdentifier, showUpdateAction: Boolean)',
+                    'private suspend fun notify(title: String, body: String, key: Int, identifier: PebbleIdentifier, showUpdateAction: Boolean, version: String? = null)')
+    replace_literal(tracker, 'notifyFirmwareUpdate(appContext, title, body, key, identifier, showUpdateAction, updateResultTitle)',
+                    'notifyFirmwareUpdate(appContext, title, body, key, identifier, showUpdateAction, updateResultTitle, version)')
     # All expect/actual declarations carry the advertised version to the Android PendingIntent.
     for path in (tracker,
                  'pebble/src/androidMain/kotlin/coredevices/pebble/firmware/FirmwareUpdateUiTracker.android.kt',
                  'pebble/src/iosMain/kotlin/coredevices/pebble/firmware/FirmwareUpdateUiTracker.ios.kt'):
-        replace_literal(path, '    showUpdateAction: Boolean,\n)', '    showUpdateAction: Boolean,\n    version: String?,\n)')
+        replace_literal(path, '    updateResultTitle: String,\n)', '    updateResultTitle: String,\n    version: String?,\n)')
     android_tracker = 'pebble/src/androidMain/kotlin/coredevices/pebble/firmware/FirmwareUpdateUiTracker.android.kt'
     edit(android_tracker, r'^import coredevices.pebble.RealPebbleDeepLinkHandler.Companion.updateNowUri\n', '')
     edit(android_tracker, r'^import android.app.PendingIntent.FLAG_MUTABLE\n', '')
@@ -4871,7 +5170,7 @@ def fix_recovery_pebblekit_and_release_checks() -> None:
     # Staged catalog language downloads use the same owned-temp-file lifecycle as URL installs.
     repository = 'pebble/src/commonMain/kotlin/coredevices/pebble/services/LanguagePackRepository.kt'
     replace_literal(repository, 'val directory = getLockerPBWCacheDirectory(appContext)',
-                    'val directory = io.rebble.libpebblecommon.web.getFirmwareDownloadDirectory(appContext)')
+                    'val directory = io.rebble.libpebblecommon.web.firmwareDownloadDirectory(appContext)')
     replace_literal(repository, 'val path = Path(directory, "language.pbl")',
                     'val path = Path(directory, "download-${kotlin.uuid.Uuid.random()}.pbl")')
     replace_literal(lang, 'if (sideloadPath == null) io.rebble.libpebblecommon.web.discardFirmwareDownload(path)',
@@ -5136,14 +5435,15 @@ import co.touchlab.kermit.Logger""",
     )
     (APP / 'util/src/commonMain/kotlin/BugReportButton.kt').unlink()
     (APP / 'util/src/commonMain/kotlin/coredevices/util/BugReportContext.kt').unlink()
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/ui/PluginCapabilitiesSection.kt', 'plugins and Index can ask it to do them', 'plugins can ask it to do them')
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/ui/PluginCapabilitiesSection.kt', 'Watchfaces, apps, other ', 'Watchfaces, apps and other ')
+    set_string('pebble', 'plugin_capabilities_actions_info',
+               'The things this plugin can do, like turning on a light. Watchfaces, apps and other plugins can ask it to do them; apps need your permission first. What apps have done is listed in Settings › Apps › App activity.',
+               was='The things this plugin can do, like turning on a light. Watchfaces, apps, other plugins and Index can ask it to do them; apps need your permission first. What apps have done is listed in Settings › Apps › App activity.')
     remove_kotlin_block('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/Scanning.kt', r"override fun addQemuWatch\(")
     remove_kotlin_block('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/FakeLibPebble.kt', r"override fun addQemuWatch\(")
     remove_kotlin_block('libpebble3/src/androidHostTest/kotlin/io/rebble/libpebblecommon/connection/WatchManagerTest.kt', r"override fun addQemuWatch\(")
     replace_literal(
         'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/LibPebble.kt',
-        """    fun addQemuWatch(address: String, connect: Boolean = false)
+        """    public fun addQemuWatch(address: String, connect: Boolean = false)
 """,
         '',
     )
@@ -5362,14 +5662,6 @@ import android.database.Cursor""",
     sources: List<AppstoreSource>,""",
     )
     replace_literal(
-        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
-        '        if (accepts(origin, main)) message.data?.let { localStorageInterface.saveState(it) }',
-        """        if (accepts(origin, main)) message.data?.let {
-            try { localStorageInterface.saveState(it) }
-            catch (_: Exception) { Logger.withTag("ConfigStorage").w("Malformed storage snapshot ignored") }
-        }""",
-    )
-    replace_literal(
         'pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt',
         '        val interceptor = remember(url) {',
         """        val document = remember(url) { coredevices.pebble.config.ConfigPageDocument(url) }
@@ -5404,33 +5696,23 @@ import android.database.Cursor""",
         """        val expectedOrigin = coredevices.pebble.config.configPageOrigin(document.expectedUrl)
         if (expectedOrigin?.let { coredevices.pebble.config.configPageOrigin(url.orEmpty()) == it } ?: (url == document.expectedUrl))""",
     )
-    replace_literal('pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt', 'configStorage[this] = localStorageInterface to expectedOrigin', 'configStorage[this] = localStorageInterface to document')
-    replace_literal('pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt', 'Pair<WebViewJSLocalStorageInterface, String?>', 'Pair<WebViewJSLocalStorageInterface, coredevices.pebble.config.ConfigPageDocument>')
-    replace_literal(
-        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
-        '        val (storage, origin) = configStorage[webView] ?: return@withContext',
-        """        val (storage, document) = configStorage[webView] ?: return@withContext
-        val origin = coredevices.pebble.config.configPageOrigin(document.expectedUrl)""",
-    )
-    replace_literal(
-        'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
-        '        val (_, origin) = configStorage[webView] ?: return@withContext',
-        """        val (_, document) = configStorage[webView] ?: return@withContext
-        val origin = coredevices.pebble.config.configPageOrigin(document.expectedUrl)""",
-    )
     replace_literal(
         'pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt',
         '            client = object : AccompanistWebViewClient() {',
         """            client = object : AccompanistWebViewClient() {
                 override fun onPageCommitVisible(view: WebView?, url: String?) {
-                    configStorage[view]?.second?.recordInitialLoad(url)
+                    // The first page may have redirected: only now is it known which origin the settings are for.
+                    configStorage[view]?.let {
+                        it.document.recordInitialLoad(url)
+                        if (view != null) it.installNow(view)
+                    }
                     super.onPageCommitVisible(view, url)
                 }
 
                 override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                     if (request != null && io.rebble.libpebblecommon.js.isConfigCloseUrl(request.url.toString())) {
                         val callback = io.rebble.libpebblecommon.js.parseConfigCloseUrl(request.url.toString()) ?: return true
-                        val document = configStorage[view]?.second ?: return true
+                        val document = configStorage[view]?.document ?: return true
                         if (!coredevices.pebble.config.configPageMayNavigateClose(
                             document.expectedUrl, view?.url, request.isForMainFrame,
                             request.isRedirect, callback.state != null,
@@ -5504,7 +5786,7 @@ import android.database.Cursor""",
     replace_literal(
         'libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/Transport.kt',
         """
-fun PebbleSocketIdentifier.displayName(): String =
+internal fun PebbleSocketIdentifier.displayName(): String =
     "QEMU ${address.substringBefore(':').substringAfterLast('.')}"
 """,
         """
@@ -5574,7 +5856,7 @@ def fix_runtime_release_findings() -> None:
         'if (!pkjsResourceUrlAllowed(request?.url?.toString()))')
     replace_literal('composeApp/build.gradle.kts',
         '            implementation(libs.ktor.client.okhttp)\n        }\n        iosMain.dependencies',
-        '            implementation(libs.ktor.client.okhttp)\n            implementation("org.mockito:mockito-core:5.24.0")\n            implementation(libs.coroutines.test)\n            implementation(libs.compass.geocoder)\n        }\n        iosMain.dependencies')
+        '            implementation(libs.ktor.client.okhttp)\n            implementation("org.mockito:mockito-core:5.24.0")\n            implementation(libs.coroutines.test)\n        }\n        iosMain.dependencies')
     replace_literal(
         'pebble/src/commonMain/kotlin/coredevices/pebble/ui/LockerScreen.kt',
         'storeSourceDao.getAllEnabledSources().map { it.id }',
@@ -5593,15 +5875,6 @@ def fix_runtime_release_findings() -> None:
         '        if (accepts(origin, main)) message.data?.let(bridge::onCall)',
         '''        if (accepts(origin, main) && message.type == androidx.webkit.WebMessageCompat.TYPE_STRING)
             message.data?.let(bridge::onCall)''')
-    replace_literal(settings,
-        '''        if (accepts(origin, main)) message.data?.let {
-            try { localStorageInterface.saveState(it) }
-            catch (_: Exception) { Logger.withTag("ConfigStorage").w("Malformed storage snapshot ignored") }
-        }''',
-        '''        if (accepts(origin, main)) {
-            try { message.data?.let(localStorageInterface::saveState) }
-            catch (_: Exception) { Logger.withTag("ConfigStorage").w("Malformed storage snapshot ignored") }
-        }''')
     replace_literal('libpebble3/src/androidMain/assets/webview_startup.html',
         '    <!-- No frames, workers or inline scripts: each would be a fresh realm with ungated network APIs. -->',
         '''    <!-- Chromium rejects file:///android_asset/ as a CSP source (empty host), and 'self'
@@ -5610,14 +5883,14 @@ def fix_runtime_release_findings() -> None:
          Keep Core's eval and hashed onload support; images may also decode checked downloads
          through local data/blob URLs. Frames/workers stay blocked; XHR/fetch use the proxy. -->''')
     replace_literal('libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/WatchManager.kt',
-        '            knownWatchDao.knownWatches().associate {',
-        '''            // QEMU transport was removed; discard persisted sockets before any connection state exists.
-            knownWatchDao.knownWatches().filter { watch ->
-                if (watch.transportType == io.rebble.libpebblecommon.database.entity.TransportType.Socket) {
-                    knownWatchDao.remove(watch.transportIdentifier)
-                    false
-                } else true
-            }.associate {''')
+        '        val known = knownWatchDao.knownWatches().associate {',
+        '''        // QEMU transport was removed; discard persisted sockets before any connection state exists.
+        val known = knownWatchDao.knownWatches().filter { watch ->
+            if (watch.transportType == io.rebble.libpebblecommon.database.entity.TransportType.Socket) {
+                knownWatchDao.remove(watch.transportIdentifier)
+                false
+            } else true
+        }.associate {''')
     replace_literal('libpebble3/src/androidHostTest/kotlin/io/rebble/libpebblecommon/connection/WatchManagerTest.kt',
         'import kotlinx.coroutines.test.runTest', 'import kotlinx.coroutines.test.runCurrent\nimport kotlinx.coroutines.test.runTest')
     replace_literal('libpebble3/src/androidHostTest/kotlin/io/rebble/libpebblecommon/connection/WatchManagerTest.kt',
@@ -5629,10 +5902,10 @@ def fix_runtime_release_findings() -> None:
                 transportIdentifier = "qemu-$connect", connectGoal = connect)
         }
         val manager = create(backgroundScope)
-        assertEquals(setOf("qemu-true", "qemu-false"), removedKnownWatches.toSet())
-        assertEquals(emptyList<PebbleDevice>(), manager.watches.value)
         manager.init()
         runCurrent()
+        assertEquals(setOf("qemu-true", "qemu-false"), removedKnownWatches.toSet())
+        assertEquals(emptyList<PebbleDevice>(), manager.watches.first())
         assertEquals(0, totalConnections)
     }
 
@@ -5798,6 +6071,560 @@ import kotlinx.coroutines.flow.Flow''')
         'io.rebble.libpebblecommon.imaging.readImageWithTimeout { resources ->\n                io.rebble.libpebblecommon.imaging.boundedImage(context, source.uri, resources)\n            }')
 
 
+def refuse_malformed_input() -> None:
+    """End malformed input from a watch, a file or the air in a clean refusal.
+
+    The fuzz tests in overlay/libpebble3/src/androidHostTest/.../fuzz and in :pebble look for
+    input that ends in anything else (see tools/fuzz.sh).
+    """
+    # Both modules use the same fuzzer.
+    replace_literal(
+        "libpebble3/build.gradle.kts",
+        '        getByName("androidHostTest").dependencies {\n',
+        '        getByName("androidHostTest").kotlin.srcDir("src/fuzzSupport/kotlin")\n'
+        '        getByName("androidHostTest").dependencies {\n',
+    )
+    with (APP / "libpebble3/build.gradle.kts").open("a") as build:
+        build.write(
+            "\n// A timed run of the fuzz tests has one process for each class.\n"
+            'if (System.getenv("ORB_FUZZ_SECONDS") != null) tasks.withType<Test>().configureEach { maxParallelForks = 5 }\n'
+        )
+    replace_literal(
+        "pebble/build.gradle.kts",
+        "    sourceSets {\n        all {\n",
+        '    sourceSets {\n        getByName("androidHostTest").kotlin.srcDir("../libpebble3/src/fuzzSupport/kotlin")\n        all {\n',
+    )
+
+    lib = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon"
+
+    # Bluetooth packets.
+    path = f"{lib}/connection/bt/ble/ppog/PPoGPacket.kt"
+    replace_literal(
+        path,
+        "internal fun ByteArray.asPPoGPacket(): PPoGPacket {\n  val firstByte = get(0).toInt()\n",
+        "/** Orb: null for a packet that is malformed, which the connection ignores. */\n"
+        "internal fun ByteArray.asPPoGPacket(): PPoGPacket? {\n  val firstByte = firstOrNull()?.toInt() ?: return null\n",
+    )
+    replace_literal(
+        path,
+        "RESET_REQUEST_MASK -> PPoGPacket.ResetRequest(sequence, get(1).asPPoGVersion())",
+        "RESET_REQUEST_MASK -> getOrNull(1)?.asPPoGVersion()?.let { PPoGPacket.ResetRequest(sequence, it) }",
+    )
+    replace_literal(
+        path,
+        """          rxWindow = get(1).toInt(),
+          txWindow = get(2).toInt()
+        )
+""",
+        """          rxWindow = get(1).toUByte().toInt(),
+          txWindow = get(2).toUByte().toInt()
+        ).takeIf { it.rxWindow > 0 && it.txWindow > 0 }
+""",
+    )
+    replace_literal(path, 'else -> throw IllegalArgumentException("Uknown packet type: $packetType")', "else -> null")
+    replace_literal(
+        path,
+        "private fun Byte.asPPoGVersion(): PPoGVersion = PPoGVersion.entries.first {",
+        "private fun Byte.asPPoGVersion(): PPoGVersion? = PPoGVersion.entries.firstOrNull {",
+    )
+    replace_literal(
+        f"{lib}/connection/bt/ble/ppog/PPoG.kt",
+        """                    when (packet) {
+                        is PPoGPacket.Ack -> {
+""",
+        """                    when (packet) {
+                        null -> logger.w("ignoring a malformed packet of ${bytes.size} bytes")
+
+                        is PPoGPacket.Ack -> {
+""",
+    )
+    replace_literal(
+        "libpebble3/src/androidHostTest/kotlin/io/rebble/libpebblecommon/connection/bt/ble/ppog/PPoGTest.kt",
+        "outboundPPoGPackets.receive().asPPoGPacket()",
+        "outboundPPoGPackets.receive().asPPoGPacket()!!",
+    )
+
+    # Advertisements.
+    path = f"{lib}/connection/bt/ble/pebble/PebbleLeScanRecord.kt"
+    replace_literal(
+        path,
+        """        internal fun ByteArray.decodePebbleScanRecord(): PebbleLeScanRecord {
+""",
+        """        /** Orb: the first part and, since v3.0, the second one. Null when either is cut short. */
+        internal fun ByteArray.decodePebbleScanRecord(): PebbleLeScanRecord? {
+            if (size != 13 && size < 13 + 6) return null
+""",
+    )
+    replace_literal(
+        f"{lib}/connection/Scanning.kt",
+        "it.manufacturerData.data.decodePebbleScanRecord()\n",
+        "it.manufacturerData.data.decodePebbleScanRecord() ?: return@collect\n",
+    )
+
+    # Packets.
+    replace_literal(
+        "libpebble3/src/androidMain/kotlin/util/DataBuffer.kt",
+        "        val tBuf = ByteArray(count)\n",
+        "        if (count !in 0..actualBuf.remaining()) throw java.nio.BufferUnderflowException()\n"
+        "        val tBuf = ByteArray(count)\n",
+    )
+    replace_literal(
+        f"{lib}/protocolhelpers/PacketRegistry.kt",
+        "        val decoder = epdecoders[packet[typeOffset]]\n",
+        "        if (typeOffset >= packet.size) throw PacketDecodeException(\"Packet of $endpoint has no type\")\n"
+        "        val decoder = epdecoders[packet[typeOffset]]\n",
+    )
+
+    # The answers a watch gives when it connects.
+    path = f"{lib}/services/SystemService.kt"
+    replace_literal(
+        path,
+        "        val color = SInt(StructMapper()).also {",
+        "        if (modelBytes.size < Int.SIZE_BYTES) return WatchColor.Unknown\n        val color = SInt(StructMapper()).also {",
+    )
+    for name, group in (("major", 1), ("minor", 2)):
+        replace_literal(
+            path,
+            f"            val {name} = match.groupValues.get({group}).toInt()\n",
+            f"            val {name} = match.groupValues.get({group}).toIntOrNull() ?: return null\n",
+        )
+    path = f"{lib}/connection/Negotiator.kt"
+    replace_literal(path, "import kotlinx.coroutines.TimeoutCancellationException\n",
+                    "import kotlinx.coroutines.CancellationException\nimport kotlinx.coroutines.TimeoutCancellationException\n")
+    replace_literal(
+        path,
+        """        logger.w("negotiation timed out")
+        null
+    }
+""",
+        """        logger.w("negotiation timed out")
+        null
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        // Orb: for example a firmware version that cannot be read.
+        logger.w(e) { "negotiation failed" }
+        null
+    }
+""",
+    )
+
+    # Messages of watchapps.
+    path = f"{lib}/services/appmessage/AppMessageService.kt"
+    replace_literal(
+        path,
+        "                    getReceivedMessagesChannel(it.uuid.get()).trySend(it.appMessageData())\n",
+        """                    val message = try {
+                        it.appMessageData()
+                    } catch (e: Exception) {
+                        logger.w { "Refusing a malformed AppMessage: ${e.message}" }
+                        protocolHandler.send(AppMessage.AppMessageNACK(it.transactionId.get()))
+                        return@onEach
+                    }
+                    getReceivedMessagesChannel(it.uuid.get(), wanted = false).trySend(message)
+""",
+    )
+    replace_literal(
+        path,
+        "    private val receivedMessages = HashMap<Uuid, Channel<AppMessageData>>()\n",
+        """    private val receivedMessages = LinkedHashMap<Uuid, Channel<AppMessageData>>()
+
+    /** Orb: the apps whose messages something on the phone has asked for. */
+    private val wantedMessages = HashSet<Uuid>()
+""",
+    )
+    replace_literal(
+        path,
+        "return suspend { getReceivedMessagesChannel(appUuid) }",
+        "return suspend { getReceivedMessagesChannel(appUuid, wanted = true) }",
+    )
+    replace_literal(
+        path,
+        """    private suspend fun getReceivedMessagesChannel(appUuid: Uuid): Channel<AppMessageData> {
+        receivedMessages[appUuid]?.let { return it }
+
+        return mapAccessMutex.withLock {
+            receivedMessages.getOrPut(appUuid) { Channel(APPMESSAGE_BUFFER_SIZE) }
+        }
+    }
+""",
+        """    private suspend fun getReceivedMessagesChannel(appUuid: Uuid, wanted: Boolean): Channel<AppMessageData> =
+        mapAccessMutex.withLock {
+            if (wanted) wantedMessages += appUuid
+            receivedMessages.getOrPut(appUuid) { Channel(APPMESSAGE_BUFFER_SIZE) }.also {
+                // Orb: messages that arrive before the phone asks for them are kept, but only
+                // those of the last apps. The watch picks the app id.
+                val waiting = receivedMessages.keys.filter { it !in wantedMessages }
+                if (waiting.size > MAX_WAITING_APPS) receivedMessages.remove(waiting.first())
+            }
+        }
+""",
+    )
+    replace_literal(
+        path,
+        "private const val APPMESSAGE_BUFFER_SIZE = 16\n",
+        """private const val APPMESSAGE_BUFFER_SIZE = 16
+private const val MAX_WAITING_APPS = 32
+
+/** Orb: how many messages may wait for an answer of the watch. */
+internal const val MAX_UNANSWERED_MESSAGES = 32
+""",
+    )
+    # Messages beyond that number wait here.
+    replace_literal(path, "import kotlinx.coroutines.sync.Mutex\n", "import kotlinx.coroutines.sync.Mutex\nimport kotlinx.coroutines.sync.Semaphore\n")
+    replace_literal(path, "import kotlinx.coroutines.sync.withLock\n", "import kotlinx.coroutines.sync.withLock\nimport kotlinx.coroutines.sync.withPermit\n")
+    replace_literal(
+        path,
+        "    private val mapAccessMutex = Mutex()\n",
+        "    private val mapAccessMutex = Mutex()\n    private val unanswered = Semaphore(MAX_UNANSWERED_MESSAGES)\n",
+    )
+    replace_literal(
+        path,
+        "    override suspend fun sendAppMessage(appMessageData: AppMessageData): AppMessageResult {\n",
+        """    override suspend fun sendAppMessage(appMessageData: AppMessageData): AppMessageResult =
+        unanswered.withPermit { sendAndWait(appMessageData) }
+
+    private suspend fun sendAndWait(appMessageData: AppMessageData): AppMessageResult {
+""",
+    )
+
+    # Voice sessions of a kind Orb does not know. The watch gives up on them by itself.
+    path = f"{lib}/services/VoiceService.kt"
+    replace_literal(path, "import kotlinx.coroutines.flow.map\n", "import kotlinx.coroutines.flow.mapNotNull\n")
+    replace_literal(path, "        .map {\n            val uuidData", """        .mapNotNull {
+            val sessionType = SessionType.entries.firstOrNull { type -> type.value == it.sessionType.get() }
+                ?: return@mapNotNull null
+            val uuidData""")
+    replace_literal(
+        path,
+        """                sessionType = SessionType.entries.first {
+                        type -> type.value == it.sessionType.get()
+                },
+""",
+        "                sessionType = sessionType,\n",
+    )
+
+    # Health data.
+    path = f"{lib}/health/parsers/HealthDataParser.kt"
+    replace_literal(
+        path,
+        """    if (payload.isEmpty() || itemSize.toInt() == 0) {
+        logger.w { "Cannot parse steps data: empty payload or zero item size" }
+""",
+        """    if (payload.isEmpty() || itemSize.toInt() < STEPS_HEADER_SIZE) {
+        logger.w { "Cannot parse steps data: empty payload or item size $itemSize" }
+""",
+    )
+    replace_literal(
+        path,
+        "if ((!SUPPORTED_STEP_VERSIONS.contains(version) && !isNewerVersion) || !fitsInItem) {",
+        "if ((!SUPPORTED_STEP_VERSIONS.contains(version) && !isNewerVersion) || !fitsInItem ||\n"
+        "            (recordNum > 0u && sampleSize < sampleSizeOf(version))) {",
+    )
+    replace_literal(
+        path,
+        """    if (payload.isEmpty() || itemSize.toInt() == 0) {
+        logger.w { "Cannot parse overlay data: empty payload or zero item size" }
+""",
+        """    if (payload.isEmpty() || itemSize.toInt() < OVERLAY_HEADER_SIZE) {
+        logger.w { "Cannot parse overlay data: empty payload or item size $itemSize" }
+""",
+    )
+    replace_literal(
+        path,
+        "        if (type == null || !compatibleVersion) {\n",
+        """        val hasActivity = version == 3.toUShort() || (version > 3.toUShort() && (type == OverlayType.Walk || type == OverlayType.Run))
+        val fitsInItem = itemSize.toInt() >= OVERLAY_HEADER_SIZE + 12 + (if (hasActivity) 8 else 0)
+        if (type == null || !compatibleVersion || !fitsInItem) {
+""",
+    )
+    replace_literal(
+        path,
+        "private const val VERSION_FW_4_3_SAMPLE_SIZE = 16\n",
+        """private const val VERSION_FW_4_3_SAMPLE_SIZE = 16
+private const val STEPS_HEADER_SIZE = 9
+private const val OVERLAY_HEADER_SIZE = 6
+
+/** Orb: the bytes that are read of each sample. */
+private fun sampleSizeOf(version: UShort): Int = when {
+    version >= VERSION_FW_4_3 -> VERSION_FW_4_3_SAMPLE_SIZE
+    version >= VERSION_FW_4_1 -> 15
+    version >= VERSION_FW_4_0 -> 13
+    version >= VERSION_FW_3_11 -> 12
+    else -> 6
+}
+""",
+    )
+
+    # Health data for a session that is not open waits for it to open, up to a limit.
+    path = f"{lib}/datalogging/HealthDataProcessor.kt"
+    replace_literal(
+        path,
+        "            pendingData.getOrPut(sessionId) { mutableListOf() }\n",
+        """            val waiting = pendingData.values.sumOf { items -> items.sumOf { it.payload.size + PENDING_ITEM_BYTES } }
+            if (waiting + payload.size > MAX_PENDING_BYTES) {
+                logger.w { "HEALTH_DATA: Discarding $waiting bytes for sessions that did not open" }
+                pendingData.clear()
+            }
+            pendingData.getOrPut(sessionId) { mutableListOf() }
+""",
+    )
+    replace_literal(
+        path,
+        "        private const val HEALTH_STEPS_TAG: UInt = 81u\n",
+        """        /** Orb: what may wait for its session to open, with something for the list entry of each. */
+        private const val MAX_PENDING_BYTES = 1024 * 1024
+        private const val PENDING_ITEM_BYTES = 64
+
+        private const val HEALTH_STEPS_TAG: UInt = 81u
+""",
+    )
+
+    # Screenshots. The watch states the size, and Orb allocated it.
+    path = f"{lib}/services/ScreenshotService.kt"
+    replace_literal(
+        path,
+        '                            logger.v { "header: $header" }\n',
+        """                            logger.v { "header: $header" }
+                            check(parsedHeader.width in 1..MAX_SCREEN_SIDE && parsedHeader.height in 1..MAX_SCREEN_SIDE) {
+                                "Screenshot of ${parsedHeader.width}x${parsedHeader.height}"
+                            }
+""",
+    )
+    replace_literal(
+        path,
+        "private const val BLACK = ",
+        "/** Orb: the largest screen of a Pebble has 260 pixels on a side. */\nprivate const val MAX_SCREEN_SIDE = 1024\nprivate const val BLACK = ",
+    )
+
+    # Core dumps.
+    path = f"{lib}/services/GetBytesService.kt"
+    replace_literal(
+        path,
+        "            val imageInfo = messages.receive()\n",
+        "            val imageInfo = withTimeoutOrNull(TIMEOUT) { messages.receive() }\n",
+    )
+    replace_literal(
+        path,
+        "            var bytesRemaining = numBytes\n",
+        """            if (numBytes > MAX_BYTES) {
+                logger.w("core dump of $numBytes bytes")
+                return null
+            }
+            var bytesRemaining = numBytes
+""",
+    )
+    replace_literal(
+        path,
+        """                    sink.write(bytes.asByteArray())
+""",
+        """                    if (bytes.size.toUInt() > bytesRemaining) {
+                        logger.w("more bytes than expected")
+                        return null
+                    }
+                    sink.write(bytes.asByteArray())
+""",
+    )
+    replace_literal(
+        path,
+        "        private val TIMEOUT = 5.seconds\n",
+        "        private val TIMEOUT = 5.seconds\n\n        /** Orb: far more than the memory of a watch. */\n"
+        "        private const val MAX_BYTES = 32u * 1024u * 1024u\n",
+    )
+
+    # Logs.
+    path = f"{lib}/services/LogDumpService.kt"
+    replace_literal(
+        path,
+        "    private var successiveGenerationTimeouts = 0\n",
+        "    private var successiveGenerationTimeouts = 0\n    private var logBytes = 0L\n",
+    )
+    replace_literal(
+        path,
+        "        SystemFileSystem.sink(tempLogFile).use { sink ->\n",
+        "        logBytes = 0\n        SystemFileSystem.sink(tempLogFile).use { sink ->\n",
+    )
+    replace_literal(path, "} while (success)\n", "} while (success && generation < MAX_GENERATIONS && logBytes < MAX_LOG_BYTES)\n")
+    replace_literal(path, "is LogDump.LogLine -> true\n", "is LogDump.LogLine -> logBytes < MAX_LOG_BYTES\n")
+    replace_literal(
+        path,
+        "                        writeChannel.writeLine(logString)\n",
+        "                        writeChannel.writeLine(logString)\n                        logBytes += logString.encodeToByteArray().size + 1\n",
+    )
+    replace_literal(
+        path,
+        "        private const val NUM_GENERATIONS_LEGACY = 4\n",
+        """        private const val NUM_GENERATIONS_LEGACY = 4
+
+        /** Orb: the number of a generation is one byte, and a watch keeps less than 1 MiB of logs. */
+        private const val MAX_GENERATIONS = 256
+        private const val MAX_LOG_BYTES = 8L * 1024 * 1024
+""",
+    )
+
+    # Watchapps.
+    replace_literal(
+        f"{lib}/connection/endpointmanager/AppFetchProvider.kt",
+        """                        } catch (e: IllegalArgumentException) {
+                            logger.e(e) { "App install failed: ${e.message}" }
+                        } catch (e: PutBytesService.PutBytesException) {
+                            logger.e(e) { "App install failed: ${e.message}" }
+                        } catch (e: IllegalStateException) {
+                            logger.e(e) { "App install failed: ${e.message}" }
+                        }
+""",
+        """                        } catch (e: Exception) {
+                            // Orb: only the end of the connection ends this. A watch that stops
+                            // answering is a CancellationException too.
+                            currentCoroutineContext().ensureActive()
+                            logger.e(e) { "App install failed: ${e.message}" }
+                        }
+""",
+    )
+    replace_literal(f"{lib}/connection/endpointmanager/AppFetchProvider.kt",
+                    "import io.rebble.libpebblecommon.services.PutBytesService\n", "")
+    replace_literal(f"{lib}/connection/endpointmanager/AppFetchProvider.kt",
+                    "import kotlinx.coroutines.channels.consumeEach\n",
+                    "import kotlinx.coroutines.channels.consumeEach\nimport kotlinx.coroutines.currentCoroutineContext\nimport kotlinx.coroutines.ensureActive\n")
+    path = f"{lib}/locker/Locker.kt"
+    replace_literal(path, "return pbwFor(uuid)?.getTextFile(page)?.let {", "return getAppFile(uuid, page)?.let {")
+    replace_literal(
+        path,
+        "    override suspend fun getAppFile(uuid: Uuid, name: String): String? = pbwFor(uuid)?.getTextFile(name)\n",
+        """    override suspend fun getAppFile(uuid: Uuid, name: String): String? = pbwFor(uuid)?.let { pbw ->
+        try {
+            pbw.getTextFile(name)
+        } catch (e: IllegalStateException) {
+            logger.w(e) { "$name of $uuid is too large" }
+            null
+        }
+    }
+"""
+    )
+
+    # The JSON decoder ends with an index out of bounds for some texts that are cut off in a
+    # number. Every reader refuses such a file like other bad JSON.
+    path = f"{lib}/disk/pbw/DiskUtil.kt"
+    replace_literal(path, "import io.rebble.libpebblecommon.disk.readStringBounded\n",
+                    "import io.rebble.libpebblecommon.disk.readStringBounded\nimport io.rebble.libpebblecommon.disk.refusingBadJson\n")
+    replace_literal(path, "{ pbwJson.decodeFromString(source.readStringBounded(MAX_ZIP_JSON_BYTES)) }",
+                    "{ refusingBadJson { pbwJson.decodeFromString(source.readStringBounded(MAX_ZIP_JSON_BYTES)) } }")
+    replace_literal(path, "return pbwJson.decodeFromString(source.use { it.readStringBounded(MAX_ZIP_JSON_BYTES) })",
+                    "return refusingBadJson { pbwJson.decodeFromString(source.use { it.readStringBounded(MAX_ZIP_JSON_BYTES) }) }")
+    path = f"{lib}/disk/pbz/DiskUtil.kt"
+    replace_literal(path, "import io.rebble.libpebblecommon.disk.readStringBounded\n",
+                    "import io.rebble.libpebblecommon.disk.readStringBounded\nimport io.rebble.libpebblecommon.disk.refusingBadJson\n")
+    replace_literal(path, "{pbzJson.decodeFromString(it.readStringBounded(MAX_ZIP_JSON_BYTES))}",
+                    "{ refusingBadJson { pbzJson.decodeFromString(it.readStringBounded(MAX_ZIP_JSON_BYTES)) } }")
+    replace_literal(
+        "pebble/src/commonMain/kotlin/coredevices/pebble/services/PublishedLanguagePack.kt",
+        "    val manifest = json.decodeFromString<LanguageManifest>(text)\n",
+        """    val manifest = try {
+        json.decodeFromString<LanguageManifest>(text)
+    } catch (e: IndexOutOfBoundsException) {
+        throw IllegalArgumentException("The catalog is cut off", e)
+    }
+""",
+    )
+
+
+def check_voice_sizes() -> None:
+    """Take from a watch only the audio settings the Speex decoder is built for.
+
+    The decoder itself and the frames are checked in the replaced SpeexAudioFrameDecoder.kt and
+    in orb/speex. These edits refuse the session when it is set up: settings that are cut short
+    or that the decoder does not support count as no settings, which both kinds of voice
+    session already answer with a failure. An app UUID that is cut short does the same. The
+    frames of a dictation are checked before either recognizer collects them.
+    """
+    path = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/voice/VoiceEncoderInfo.kt"
+    replace_literal(
+        path,
+        """            val speexInfo = VoiceAttribute.SpeexEncoderInfo()
+""",
+        """            // Orb: the settings are 29 bytes. A shorter attribute is refused here.
+            if (speexInfoData.size < VoiceLimits.SPEEX_INFO_BYTES) {
+                Logger.withTag("VoiceEncoderInfo").w { "Voice session refused: Speex settings of ${speexInfoData.size} bytes" }
+                return null
+            }
+            val speexInfo = VoiceAttribute.SpeexEncoderInfo()
+""",
+    )
+    replace_literal(
+        path,
+        """            return Speex(
+                sampleRate = speexInfo.sampleRate.get().toLong(),
+                version = speexInfo.version.get(),
+                bitRate = speexInfo.bitRate.get().toInt(),
+                bitstreamVersion = speexInfo.bitstreamVersion.get().toInt(),
+                frameSize = speexInfo.frameSize.get().toInt()
+            )
+""",
+        """            val info = Speex(
+                sampleRate = speexInfo.sampleRate.get().toLong(),
+                version = speexInfo.version.get(),
+                bitRate = speexInfo.bitRate.get().toInt(),
+                bitstreamVersion = speexInfo.bitstreamVersion.get().toInt(),
+                frameSize = speexInfo.frameSize.get().toInt()
+            )
+            // Orb: only the settings the decoder is built for.
+            VoiceLimits.refusal(info)?.let {
+                Logger.withTag("VoiceEncoderInfo").w { "Voice session refused: unsupported Speex $it" }
+                return null
+            }
+            return info
+""",
+    )
+    replace_literal(
+        path,
+        "import io.rebble.libpebblecommon.packets.VoiceAttribute\n",
+        "import co.touchlab.kermit.Logger\nimport io.rebble.libpebblecommon.packets.VoiceAttribute\n",
+    )
+
+    path = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/services/VoiceService.kt"
+    replace_literal(
+        path,
+        """            val uuid = if (uuidData != null) {
+""",
+        """            // Orb: a UUID that is cut short is not read, and its session gets no settings.
+            val uuidCutShort = uuidData != null && uuidData.size < VoiceLimits.UUID_BYTES
+            val uuid = if (uuidData != null && !uuidCutShort) {
+""",
+    )
+    replace_literal(
+        path,
+        """                encoderInfo = VoiceEncoderInfo.fromProtocol(it.attributes)
+""",
+        """                encoderInfo = if (uuidCutShort) null else VoiceEncoderInfo.fromProtocol(it.attributes)
+""",
+    )
+    replace_literal(
+        path,
+        "import io.rebble.libpebblecommon.voice.VoiceEncoderInfo\n",
+        "import io.rebble.libpebblecommon.voice.VoiceEncoderInfo\nimport io.rebble.libpebblecommon.voice.VoiceLimits\n",
+    )
+
+    path = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/endpointmanager/audio/VoiceSessionManager.kt"
+    replace_literal(
+        path,
+        """                            .forEach { emit(it) }
+                    }
+                    .onStart {
+""",
+        """                            .forEach { emit(it) }
+                    }
+                    // Orb: checks each frame's length and the length of the recording.
+                    .let(VoiceLimits::recording)
+                    .onStart {
+""",
+    )
+    replace_literal(
+        path,
+        "import io.rebble.libpebblecommon.voice.TranscriptionWord\n",
+        "import io.rebble.libpebblecommon.voice.TranscriptionWord\nimport io.rebble.libpebblecommon.voice.VoiceLimits\n",
+    )
+
+
 def remove_classic_pebblekit() -> None:
     """Remove Classic PebbleKit and retire its saved setting and permission."""
     base = "libpebble3/src"
@@ -5844,9 +6671,9 @@ def remove_classic_pebblekit() -> None:
 
     replace_literal(f"{base}/commonMain/{package}/LibPebbleConfig.kt",
                     "    val enableLegacyPebbleKit: Boolean = true,\n", "")
-    remove_setting("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt", "Legacy PebbleKit")
+    remove_setting("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt", "settings_legacy_pebblekit")
     replace_literal(f"{base}/commonMain/{package}/plugin/PluginPermissions.kt",
-                    '    const val LEGACY_PEBBLEKIT = "LegacyPebbleKit"\n', "")
+                    '    public const val LEGACY_PEBBLEKIT: String = "LegacyPebbleKit"\n', "")
     registry = f"{base}/commonMain/{package}/permissions/PermissionRegistry.kt"
     replace_literal(registry, "        PermissionDefinition(PluginPermissions.LEGACY_PEBBLEKIT, PermissionKind.Exfiltrating),\n", "")
     replace_literal(registry, "internal fun isLegacyImplicit(key: String, hasAndroidCompanion: Boolean): Boolean =\n"
@@ -5888,8 +6715,6 @@ def remove_classic_pebblekit() -> None:
 
     @Query("DELETE FROM AppPermission WHERE appUuid = :appUuid")''')
     locker = f"{base}/commonMain/{package}/locker/Locker.kt"
-    replace_literal(locker, "import com.russhwolf.settings.Settings\n",
-                    "import com.russhwolf.settings.Settings\nimport io.rebble.libpebblecommon.database.dao.LockerAppPermissionDao\n")
     flag = "PREF_KEY_HAVE_REMOVED_CLASSIC_PERMISSIONS"
     replace_literal(locker, '        private const val PREF_KEY_HAVE_BACKFILLED_DECLARED_PERMISSIONS',
                     f'        private const val {flag} = "have_removed_classic_permissions"\n'
@@ -5970,16 +6795,1996 @@ def remove_classic_pebblekit() -> None:
 
 def match_permission_setting_label() -> None:
     """The policy help names the older-apps toggle by the label Orb gives it."""
-    replace_literal('pebble/src/commonMain/kotlin/coredevices/pebble/ui/PermissionsIntro.kt',
-                    '\\"Ask before older apps use permissions\\"',
-                    '\\"Ask before older apps use other permissions\\"')
+    set_string('pebble', 'permissions_intro_older_apps',
+               'Older apps, which weren\'t built for the Permissions system, ask before going online and '
+               'before using your location. They can be made to ask for everything else too in Settings -&gt; Apps.',
+               was='Older apps which weren\'t built for the Permissions system are not affected, unless you '
+                   'choose to enforce permissions for them in Settings -&gt; Apps.')
+    set_string('pebble', 'permissions_policy_details_intro',
+               "Whichever you choose, you can review and change each app's permissions on its page. Apps built "
+               'before permissions existed have their own setting, "Ask before older apps use other permissions".',
+               was="Whichever you choose, you can review and change each app's permissions on its page. Apps built "
+                   'before permissions existed have their own setting, "Ask before older apps use permissions".')
+
+
+def keep_language_packs_from_files() -> None:
+    """Core updates every language pack by itself. Orb leaves a pack from a file alone and has a switch.
+
+    A watch says which locale and version a pack has, not where it came from. Orb therefore notes the
+    packs it installs from its list, and LanguagePackUpdates replaces no other pack.
+    """
+    connection = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection"
+    replace_literal(f"{connection}/PebbleDevice.kt",
+                    "        public fun installLanguagePack(path: Path, name: String, activate: Boolean = true)\n", """\
+        /** [onInstalled] runs after the watch has confirmed the install, and not at all if it fails or never starts. */
+        public fun installLanguagePack(path: Path, name: String, activate: Boolean = true, onInstalled: suspend () -> Unit = {})
+""")
+    replace_literal(f"{connection}/FakeLibPebble.kt",
+                    "    override fun installLanguagePack(path: Path, name: String, activate: Boolean) {",
+                    "    override fun installLanguagePack(path: Path, name: String, activate: Boolean, "
+                    "onInstalled: suspend () -> Unit) {")
+    installer = f"{connection}/endpointmanager/LanguagePackInstaller.kt"
+    replace_literal(installer, """\
+        installLanguagePackInternal(null, url, name, activate)
+    }
+
+    override fun installLanguagePack(path: Path, name: String, activate: Boolean) {
+        installLanguagePackInternal(path, null, name, activate)
+""", """\
+        installLanguagePackInternal(null, url, name, activate) {}
+    }
+
+    override fun installLanguagePack(path: Path, name: String, activate: Boolean, onInstalled: suspend () -> Unit) {
+        installLanguagePackInternal(path, null, name, activate, onInstalled)
+""")
+    replace_literal(installer, """\
+        name: String,
+        activate: Boolean,
+    ) {
+""", """\
+        name: String,
+        activate: Boolean,
+        onInstalled: suspend () -> Unit,
+    ) {
+""")
+    # The state is still "installing" here, so no other install can start before this has run.
+    replace_literal(installer, "                    addToExisting && activate && activateAddedPack(occupiedSlots)\n",
+                    "                    onInstalled()\n"
+                    "                    addToExisting && activate && activateAddedPack(occupiedSlots)\n")
+
+    services = "pebble/src/commonMain/kotlin/coredevices/pebble/services"
+    repository = f"{services}/LanguagePackRepository.kt"
+    replace_literal(repository, """\
+    private val appContext: AppContext,
+) {
+    private val logger = Logger.withTag("LanguagePackRepository")
+""", """\
+    private val appContext: AppContext,
+    private val origin: LanguagePackOrigin,
+    private val coreConfig: coredevices.util.CoreConfigFlow,
+) {
+    private val logger = Logger.withTag("LanguagePackRepository")
+""")
+    replace_literal(repository, """\
+    private val autoUpdateAttempts = mutableSetOf<String>()
+""", """\
+    private val updates =
+        LanguagePackUpdates(origin, { coreConfig.value.autoUpdateLanguagePacks }, ::prepareDownload)
+
+    /** What the user chose in the list. */
+    suspend fun install(watch: ConnectedPebbleDevice, pack: LanguagePack, activate: Boolean) {
+        val severalPacks = ProtocolCapsFlag.SupportsMultipleLanguagePacks in watch.watchInfo.capabilities
+        watch.installLanguagePack(prepareDownload(pack), pack.displayName(), activate) {
+            origin.installedFromList(watch.identifier, pack, severalPacks)
+        }
+    }
+""")
+    replace_literal(repository, """\
+                    // Lets a firmware update start first: they can't share PutBytes.
+""", """\
+                    coreConfig.flow.first { it.autoUpdateLanguagePacks }
+                    // Lets a firmware update start first: they can't share PutBytes.
+""")
+    # The whole body, so that a change of Core's rule shows up at the next bump.
+    replace_literal(repository, """\
+        // Once per pack per process, so a version mismatch between manifest and pack can't reinstall on every connection.
+        fun updateFor(locale: String, version: Int) = languagePackUpdate(available, locale, version)
+            ?.takeIf { autoUpdateAttempts.add("${watch.identifier.asString}:${it.id}") }
+        try {
+            autoUpdateLock.withLock {
+                if (ProtocolCapsFlag.SupportsMultipleLanguagePacks !in watch.watchInfo.capabilities) {
+                    val installed = watch.installedLanguagePack ?: return
+                    val update = updateFor(installed.isoLocal, installed.version) ?: return
+                    logger.i { "Auto-updating ${installed.isoLocal} v${installed.version} to v${update.version}" }
+                    watch.installLanguagePack(prepareDownload(update), update.displayName())
+                    return
+                }
+                for (pack in watch.listLanguagePacks().filter { it.hasTranslation }) {
+                    val update = updateFor(pack.locale, pack.version) ?: continue
+                    logger.i { "Auto-updating ${pack.locale} v${pack.version} to v${update.version}" }
+                    val path = prepareDownload(update)
+                    // The watch adds a same-locale pack to a new slot.
+                    if (!watch.removeLanguagePack(pack)) {
+                        logger.w { "Couldn't remove ${pack.locale} to update it" }
+                        continue
+                    }
+                    watch.installLanguagePack(path, update.displayName(), activate = pack.isActive)
+                    val stillConnected = withTimeoutOrNull(5.minutes) {
+                        watches.map { devices ->
+                            devices.firstOrNull { it.identifier == watch.identifier } as? ConnectedPebbleDevice
+                        }.dropWhile { it?.languagePackInstallState is LanguagePackInstallState.Idle }
+                            .first { it == null || it.languagePackInstallState is LanguagePackInstallState.Idle }
+                    }
+                    if (stillConnected == null) return
+                }
+            }
+""", """\
+        try {
+            autoUpdateLock.withLock {
+                updates.update(
+                    watch.identifier,
+                    severalPacks = ProtocolCapsFlag.SupportsMultipleLanguagePacks in watch.watchInfo.capabilities,
+                    available = available,
+                    connected = watches.map { devices ->
+                        devices.firstOrNull { it.identifier == watch.identifier } as? ConnectedPebbleDevice
+                    },
+                )
+            }
+""")
+    edit(repository, r"^import (io\.rebble\.libpebblecommon\.connection\.endpointmanager\.LanguagePackInstallState|"
+                     r"kotlinx\.coroutines\.flow\.dropWhile)\n", "", expect=2)
+    replace_literal("pebble/src/commonMain/kotlin/coredevices/pebble/watchModule.kt",
+                    "    singleOf(::LanguagePackRepository)\n",
+                    "    singleOf(::LanguagePackOrigin)\n    singleOf(::LanguagePackRepository)\n")
+    edit("pebble/src/commonMain/kotlin/coredevices/pebble/watchModule.kt",
+         r"^import coredevices\.pebble\.services\.LanguagePackRepository\n",
+         "import coredevices.pebble.services.LanguagePackOrigin\n\\g<0>")
+    replace_literal("pebble/src/commonMain/kotlin/coredevices/pebble/ui/LanguagePackDialogs.kt", """\
+                            val path = languagePackRepository.prepareDownload(lp)
+                            watch.installLanguagePack(path, lp.displayName(), activate)
+""", """\
+                            languagePackRepository.install(watch, lp, activate)
+""")
+
+    handler = "pebble/src/commonMain/kotlin/coredevices/pebble/PebbleDeepLinkHandler.kt"
+    replace_literal(handler, """\
+    private val firmwareUpdateUiTracker: FirmwareUpdateUiTracker,
+) : PebbleDeepLinkHandler {
+""", """\
+    private val firmwareUpdateUiTracker: FirmwareUpdateUiTracker,
+    private val languagePackOrigin: coredevices.pebble.services.LanguagePackOrigin,
+) : PebbleDeepLinkHandler {
+""")
+    replace_literal(handler, """\
+                libPebble.watches.first().filterIsInstance<ConnectedPebble.Language>().firstOrNull()
+            if (connectedWatch == null) {
+                logger.w { "handleLanguagePack: no connected watch" }
+""", """\
+                libPebble.watches.first().filterIsInstance<ConnectedPebbleDevice>().firstOrNull()
+            if (connectedWatch == null) {
+                logger.w { "handleLanguagePack: no connected watch" }
+""")
+    replace_literal(handler, """\
+            connectedWatch.installLanguagePack(expected.file, expected.name)
+""", """\
+            languagePackOrigin.installedFromFile(connectedWatch.identifier)
+            connectedWatch.installLanguagePack(expected.file, expected.name) {
+                languagePackOrigin.installedFromFile(connectedWatch.identifier)
+            }
+""")
+
+    replace_literal("util/src/commonMain/kotlin/coredevices/util/CoreConfig.kt", """\
+    val autoFirmwareUpdateWindow: QuietTimeSchedule? = null,
+)
+""", """\
+    val autoFirmwareUpdateWindow: QuietTimeSchedule? = null,
+    val autoUpdateLanguagePacks: Boolean = true,
+)
+""")
+    add_strings("pebble", {
+        "settings_auto_update_language_packs": "Update Language Packs Automatically",
+        "settings_auto_update_language_packs_desc":
+            "Install new versions of packs you chose from the list. Installing a pack from a file ends this for the watch.",
+    })
+    settings = "pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt"
+    edit(settings, r"^import coreapp\.pebble\.generated\.resources\.settings_auto_update_pebbleos\n",
+         "import coreapp.pebble.generated.resources.settings_auto_update_language_packs\n"
+         "import coreapp.pebble.generated.resources.settings_auto_update_language_packs_desc\n\\g<0>")
+    replace_literal(settings, """\
+                basicSettingsToggleItem(
+                    title = SettingsText(Res.string.settings_auto_update_pebbleos),
+""", """\
+                basicSettingsToggleItem(
+                    title = SettingsText(Res.string.settings_auto_update_language_packs),
+                    description = SettingsText(Res.string.settings_auto_update_language_packs_desc),
+                    topLevelType = TopLevelType.Phone,
+                    section = Section.General,
+                    group = SettingsGroup.AutomaticFirmwareUpdatess,
+                    keywords = "language pack translation update automatic",
+                    checked = coreConfig.autoUpdateLanguagePacks,
+                    onCheckChanged = {
+                        coreConfigHolder.update(coreConfig.copy(autoUpdateLanguagePacks = it))
+                    },
+                ),
+                basicSettingsToggleItem(
+                    title = SettingsText(Res.string.settings_auto_update_pebbleos),
+""")
+
+
+def ask_services_for_less() -> None:
+    """Leave out of Orb's own requests what the service does not need to answer them.
+
+    Rebble's firmware service only picks the firmware by the watch's board. It copies the app
+    version, the phone's platform and the account into its usage statistics
+    (cohorts/api.py in https://github.com/pebble-dev/rebble-cohorts). Its boot service knows
+    locales such as "en_US" and falls back to that one for every other value, so the phone's
+    "en-US" or "de-CH" never made a difference (boot/stage2.py in
+    https://github.com/pebble-dev/rebble-boot).
+    """
+    cohorts = "pebble/src/commonMain/kotlin/coredevices/pebble/firmware/Cohorts.kt"
+    replace_literal(cohorts, """\
+            "mobilePlatform" to platform,
+            "mobileVersion" to appVersion.version,
+            "mobileHardware" to platform,
+            "pebbleAppVersion" to appVersion.version,
+""", "")
+    replace_literal(cohorts, "        val platform = bootConfigPlatform()\n", "")
+    replace_literal(cohorts, "auth = HttpClientAuthType.PebbleOptional", "auth = HttpClientAuthType.None")
+    replace_literal(cohorts, "    private val appVersion: CoreAppVersion,\n", "")
+    replace_literal(cohorts, "import CoreAppVersion\n", "")
+    replace_literal(cohorts, "import coredevices.pebble.account.bootConfigPlatform\n", "")
+
+    boot_config = "pebble/src/commonMain/kotlin/coredevices/pebble/account/BootConfig.kt"
+    replace_literal(boot_config,
+                    '            appendQueryParameter("locale", Locale.current.toLanguageTag())\n', "")
+    replace_literal(boot_config, "import androidx.compose.ui.text.intl.Locale\n", "")
+
+    # Algolia, which runs the Rebble store's search, keeps statistics of the searches it answers
+    # unless the request says not to (StoreSearchParams.kt).
+    appstore = "pebble/src/commonMain/kotlin/coredevices/pebble/services/AppstoreService.kt"
+    replace_literal(appstore, """\
+                searchParams = SearchParamsObject(
+                    query = uuid,
+                ),
+""", """\
+                searchParams = storeSearchParams(uuid),
+""")
+    replace_literal(appstore, """\
+                searchParams = SearchParamsObject(
+                    query = search,
+""", """\
+                searchParams = storeSearchParams(
+                    query = search,
+""")
+    replace_literal(appstore, "import com.algolia.client.model.search.SearchParamsObject\n", "")
+
+
+def see_only_launcher_apps() -> None:
+    """Do without QUERY_ALL_PACKAGES, the permission to see every installed app.
+
+    Core uses it for the list of apps whose notifications go to the watch. Orb sees the apps with an
+    icon in the launcher through <queries>. Another app joins the list with its first notification.
+    AppVisibility.kt decides what happens to the settings of apps that Orb can't see.
+    """
+    manifest = "libpebble3/src/androidMain/AndroidManifest.xml"
+    replace_literal(manifest, """\
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"/>
+""", "")
+    replace_literal(manifest, "    <application>\n", """\
+    <queries>
+        <!-- The list of apps whose notifications go to the watch. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application>
+""")
+    replace_literal("util/src/androidMain/AndroidManifest.xml", "</manifest>", """\
+    <queries>
+        <!-- The phone's speech recognizers, for dictation. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+</manifest>
+""")
+
+    sync = "libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/notification/NotificationAppsSync.kt"
+    replace_literal(sync, """\
+        pm.getInstalledPackages(0).forEach { osPackage ->
+            syncApp(pm, osPackage, existingApps.remove(osPackage.packageName), labelState)
+        }
+        existingApps.values
+            .filter { !it.autoAdded }
+            .forEach { app ->
+                logger.d("deleting $app")
+                notificationAppDao.markForDeletion(app.packageName)
+            }
+""", """\
+        val launcherPackages = pm.launcherPackages()
+        pm.getInstalledPackages(0).forEach { osPackage ->
+            syncApp(pm, osPackage, existingApps.remove(osPackage.packageName), labelState,
+                inLauncher = osPackage.packageName in launcherPackages)
+        }
+        val missing = missingApps(existingApps.values, firstNarrowSync = !settings.getBoolean(KEY_NARROW_VIEW, false))
+        missing.keep.forEach { notificationAppDao.insertOrReplace(it) }
+        missing.delete.forEach { app ->
+            logger.d("deleting ${app.packageName.obfuscate(privateLogger)}")
+            notificationAppDao.markForDeletion(app.packageName)
+        }
+        settings[KEY_NARROW_VIEW] = true
+""")
+    replace_literal(sync, "        syncApp(pm, osPackage, existing, labelState())\n", """\
+        syncApp(pm, osPackage, existing, labelState(),
+            inLauncher = packageName in pm.launcherPackages(packageName))
+""")
+    replace_literal(sync, """\
+        labelState: LabelState,
+    ) {
+""", """\
+        labelState: LabelState,
+        inLauncher: Boolean,
+    ) {
+""")
+    replace_literal(sync, """\
+        val isSystemApp = (osApp.flags and ApplicationInfo.FLAG_SYSTEM) != 0 &&
+            NotificationProperties.lookup(osApp.packageName) == null
+""", "        val isSystemApp = isSystemApp(osApp.packageName, osApp.flags)\n")
+    replace_literal(sync, "import android.content.pm.ApplicationInfo\n", "")
+    replace_literal(sync, "                    autoAdded = false,\n", "                    autoAdded = !inLauncher,\n")
+    replace_literal(sync, """\
+                isSystemApp = isSystemApp,
+            )
+            if (existing""", """\
+                isSystemApp = isSystemApp,
+                inLauncher = inLauncher,
+            )
+            if (existing""")
+    replace_literal(sync, """\
+    isSystemApp: Boolean,
+): NotificationAppItem = copy(
+""", """\
+    isSystemApp: Boolean,
+    inLauncher: Boolean = true,
+): NotificationAppItem = copy(
+""")
+    replace_literal(sync, "    autoAdded = false,\n)\n", "    autoAdded = !inLauncher,\n)\n")
+    replace_literal(sync, """\
+        private const val KEY_LABEL_LOCALES =""", """\
+        private const val KEY_NARROW_VIEW = "notification_apps_launcher_view"
+        private const val KEY_LABEL_LOCALES =""")
+    replace_literal("libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/util/OtherPebbleAndroidApps.kt",
+                    "    companion object {\n", """\
+    companion object {
+        /** They all have an icon in the launcher, so Orb sees each one that is installed. */
+        fun isOtherPebbleApp(packageName: String): Boolean = OTHER_PEBBLE_APPS.any { it.pkg == packageName }
+
+""")
+    replace_literal("libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/database/entity/NotificationAppEntity.kt", """\
+     * Set true for rows inserted by NotificationHandler in response to a notification from a
+     * package not visible to PackageManager (typically a cross-profile or secondary-user app).
+     * Used by the sync deletion sweep to avoid clobbering these rows on the next OS sync.
+""", """\
+     * Set true for apps that PackageManager may not show although they are installed: those of
+     * other profiles and users, and those without an icon in the launcher.
+     * Used by the sync deletion sweep to avoid clobbering these rows on the next OS sync.
+""")
+
+    # Android stamps each notification with its app's ApplicationInfo, so the first one of an app
+    # that Orb has not seen tells its name and whether it belongs to the system. Orb can see the app
+    # for a while afterwards and reads its channels then.
+    handler = "libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/notification/NotificationHandler.kt"
+    replace_literal(handler, """\
+            // Likely an app from another profile which we can now insert
+""", """\
+            // An app from another profile, or one without an icon in the launcher
+            @Suppress("DEPRECATION")
+            val appInfo = (sbn.notification.extras?.getParcelable("android.appInfo") as? ApplicationInfo)
+                ?.takeIf { it.packageName == sbn.packageName && sbn.user == Process.myUserHandle() }
+            val isSystemApp = appInfo != null && isSystemApp(sbn.packageName, appInfo.flags)
+""")
+    replace_literal(handler, "                name = substituteName ?: sbn.packageName,\n", """\
+                name = substituteName
+                    ?: appInfo?.let { runCatching { context.packageManager.getApplicationLabel(it).toString() }.getOrNull() }
+                    ?: sbn.packageName,
+""")
+    replace_literal(handler, "defaultMuteStateForPackage(sbn.packageName, isSystemApp = false)",
+                    "defaultMuteStateForPackage(sbn.packageName, isSystemApp)")
+    replace_literal(handler, "                isSystemApp = false,\n", "                isSystemApp = isSystemApp,\n")
+    replace_literal(handler, """\
+            notificationAppDao.insertOrReplace(newItem)
+""", """\
+            notificationAppDao.insertOrReplace(newItem)
+            if (appInfo != null) onChannelChanged(sbn.packageName)
+""")
+    replace_literal(handler, "import android.content.Context\n",
+                    "import android.content.Context\nimport android.content.pm.ApplicationInfo\n")
+    replace_literal(handler, "import android.os.PowerManager\n",
+                    "import android.os.PowerManager\nimport android.os.Process\n")
+
+
+def ask_only_for_used_permissions() -> None:
+    """Leave location and the calendar out of the permissions asked for while nothing uses them.
+
+    Core asks for both either way. NeededPermissions.kt has the list. The calendar on the watch
+    is on by default, so a new install is still asked for it.
+    """
+    delegate = "pebble/src/androidMain/kotlin/coredevices/pebble/PebbleAndroidDelegate.kt"
+    remove_kotlin_block(delegate, r"^    companion object \{")
+    replace_literal(delegate, "    }\n\n}", "    }\n}")
+    edit(delegate, r"^    val requiredPermissions: Flow<Set<Permission>> = .*\n(?:        .*\n)*    \}\n", """\
+    val requiredPermissions: Flow<Set<Permission>> = combine(
+        libPebble.watches,
+        libPebble.permissionRows(),
+        libPebble.config,
+    ) { watches, watchappPermissions, config ->
+        neededPermissions(
+            hasPairedWatch = watches.any { it is KnownPebbleDevice },
+            scanNeedsLocation = scanPermission() == Permission.Location,
+            watchappsUseLocation = watchappPermissions.useLocation(),
+            calendarOnWatch = config.watchConfig.calendarPins,
+        )
+    }
+""")
+    replace_literal(delegate, "import coredevices.util.Permission\n", """\
+import coredevices.pebble.permissions.neededPermissions
+import coredevices.pebble.permissions.useLocation
+import coredevices.pebble.ui.scanPermission
+import coredevices.util.Permission
+""")
+    replace_literal(delegate, "import kotlinx.coroutines.flow.map\n", "import kotlinx.coroutines.flow.combine\n")
+
+    permissions = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/permissions/AppPermissions.kt"
+    replace_literal(permissions, """\
+    public fun permissionDecisions(): Flow<List<LockerAppPermission>>
+""", """\
+    public fun permissionDecisions(): Flow<List<LockerAppPermission>>
+    /** The same and what is still undecided, asked for or only declared. */
+    public fun permissionRows(): Flow<List<LockerAppPermission>>
+""")
+    replace_literal(permissions, "    override fun permissionDecisions(): Flow<List<LockerAppPermission>> =\n", """\
+    override fun permissionRows(): Flow<List<LockerAppPermission>> = dao.allFlow()
+
+    override fun permissionDecisions(): Flow<List<LockerAppPermission>> =
+""")
+    replace_literal("libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/connection/FakeLibPebble.kt",
+                    "    override fun permissionDecisions(): Flow<List<LockerAppPermission>> = flowOf(emptyList())\n", """\
+    override fun permissionDecisions(): Flow<List<LockerAppPermission>> = flowOf(emptyList())
+    override fun permissionRows(): Flow<List<LockerAppPermission>> = flowOf(emptyList())
+""")
+
+
+def keep_languages_together() -> None:
+    """Don't split the app bundle by language (tools/accrescent_apks.sh).
+
+    Orb's language can be set apart from the phone's, and a split install would lack the others.
+    This has no effect on the APK that assembleRelease builds.
+    """
+    replace_literal("androidApp/build.gradle.kts", "android {\n    dependenciesInfo {\n", """\
+android {
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+    dependenciesInfo {
+""")
+
+
+def set_webview_settings() -> None:
+    """Say in the manifest and in the code how Orb's WebViews are set, instead of leaving it to defaults.
+
+    The manifest opts the whole app out of WebView's usage metrics and of Safe Browsing lookups.
+    tools/check_apk.py looks for both entries in the APK.
+
+    Every WebView gets applyOrbSettings() (overlay, WebViewSettings.kt) right after it is made:
+    the plugin engine, the script runner, the settings page and the sign-in with its pop-ups.
+    The settings page comes from the WebView library, which copies its own values onto the view
+    after Orb's factory has run, so the same values go into the library's state as well.
+    WebViewSettingsTest reads the sources for all of this.
+
+    Nothing in Orb switches WebView debugging on. Core's setting "PKJS Debugger" did, for every
+    WebView of the process and in release builds too. The call and the setting go; the saved value
+    stays in the configuration and does nothing on Android. tools/check_apk.py refuses an APK that
+    names the call.
+
+    The WebViews of an app can share a renderer process. When one dies, by a crash or because
+    Android took it, Android asks every WebView that used it and ends the app unless each answers
+    that it has dealt with it. Core answers for the script runner only. Orb answers for the others too:
+    the plugin engine stops, the settings page closes and the sign-in ends as if cancelled. The
+    script runner lets go of its view as well: nothing may be run in a view whose page is gone.
+    WebViewRendererGoneTest reads the sources for it. WebViewCallsTest runs the plugin engine and
+    the script runner with a stand-in for the WebView, for the settings and for this.
+    """
+    edit("androidApp/src/main/AndroidManifest.xml", r"^    </application>\n",
+         '        <!-- WebView sends no usage metrics for Orb and looks no address up with Safe Browsing. -->\n'
+         '        <meta-data\n'
+         '            android:name="android.webkit.WebView.MetricsOptOut"\n'
+         '            android:value="true" />\n'
+         '        <meta-data\n'
+         '            android:name="android.webkit.WebView.EnableSafeBrowsing"\n'
+         '            android:value="false" />\n'
+         "    </application>\n")
+
+    js = "libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/js"
+    replace_literal(f"{js}/JsEngine.android.kt",
+                    "        val view = WebView(appContext.context)\n",
+                    "        val view = WebView(appContext.context)\n"
+                    "        view.applyOrbSettings()\n")
+    replace_literal(f"{js}/WebViewJsRunner.kt",
+                    "        webView = WebView(context).also {\n",
+                    "        webView = WebView(context).also {\n"
+                    "            it.applyOrbSettings()\n")
+    uses_settings = ("import io.rebble.libpebblecommon.connection.AppContext\n"
+                     "import io.rebble.libpebblecommon.js.applyOrbSettings\n")
+    page = "pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt"
+    replace_literal(page, "import io.rebble.libpebblecommon.connection.AppContext\n", uses_settings)
+    # After the profile, which has to be set before anything else is done with the WebView.
+    replace_literal(page,
+                    "    val profile = coredevices.pebble.config.ConfigPageProfile.openFor(this, uuid)\n",
+                    "    val profile = coredevices.pebble.config.ConfigPageProfile.openFor(this, uuid)\n"
+                    "    applyOrbSettings()\n")
+    replace_literal("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt", """\
+            androidWebSettings.domStorageEnabled = true
+            iOSWebSettings.isInspectable = true
+""", """\
+            androidWebSettings.domStorageEnabled = true
+            // The WebView library copies these onto the view after webViewFactory has set it up.
+            allowFileAccessFromFileURLs = false
+            allowUniversalAccessFromFileURLs = false
+            androidWebSettings.allowFileAccess = false
+            androidWebSettings.safeBrowsingEnabled = false
+            // The library's own server of the app's files for pages stays off.
+            androidWebSettings.enableSandbox = false
+            iOSWebSettings.isInspectable = true
+""")
+    sign_in = "pebble/src/androidMain/kotlin/coredevices/pebble/config/WebSignIn.android.kt"
+    replace_literal(sign_in, "import androidx.webkit.WebViewCompat\n",
+                    "import androidx.webkit.WebViewCompat\n"
+                    "import io.rebble.libpebblecommon.js.applyOrbSettings\n")
+    replace_literal(sign_in,
+                    "        WebViewCompat.setProfile(this, PROFILE)\n",
+                    "        WebViewCompat.setProfile(this, PROFILE)\n"
+                    "        applyOrbSettings()\n")
+
+    replace_literal(f"{js}/WebViewJsRunner.kt", """\
+        if (libPebble.config.value.watchConfig.pkjsInspectable) {
+            WebView.setWebContentsDebuggingEnabled(true) // Sadly sets globally for this process
+        }
+""", "")
+    remove_setting("pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchSettingsScreen.kt", "PKJS Debugger")
+
+    replace_literal(f"{js}/WebViewJsRunner.kt", """\
+            _readyState.value = false
+            pageLoaded.complete(false)
+            return true
+""", """\
+            _readyState.value = false
+            pageLoaded.complete(false)
+            // The page is gone with its process, so the view gets no more scripts.
+            webView?.let { dead ->
+                webView = null
+                // Not from inside the view's own callback.
+                android.os.Handler(android.os.Looper.getMainLooper()).post { dead.destroy() }
+            }
+            return true
+""")
+    replace_literal(f"{js}/WebViewJsRunner.kt", """\
+            withContext(Dispatchers.Main) {
+                // The WebView's own defaults to 'blob', which apps written against it expect.
+""", """\
+            withContext(Dispatchers.Main) {
+                // The page may have gone while the script was read. It runs in that page or not at all.
+                if (this@WebViewJsRunner.webView !== webView) return@withContext
+                // The WebView's own defaults to 'blob', which apps written against it expect.
+""")
+    replace_literal(f"{js}/WebViewJsRunner.kt",
+                    '        } ?: error("WebView not initialized")\n',
+                    '        } ?: logger.w { "The page is gone; the app\'s script is not loaded" }\n')
+
+    engine = f"{js}/JsEngine.android.kt"
+    replace_literal(engine, "import android.webkit.JavascriptInterface\n",
+                    "import android.webkit.JavascriptInterface\nimport android.webkit.RenderProcessGoneDetail\n")
+    replace_literal(engine, "import io.rebble.libpebblecommon.connection.AppContext\n",
+                    "import co.touchlab.kermit.Logger\nimport io.rebble.libpebblecommon.connection.AppContext\n"
+                    "import kotlinx.coroutines.CancellableContinuation\n")
+    replace_literal(engine, "import kotlin.coroutines.resume\n",
+                    "import kotlin.coroutines.resume\nimport kotlin.coroutines.resumeWithException\n")
+    replace_literal(engine, "    private var webView: WebView? = null\n", """\
+    private var webView: WebView? = null
+
+    // Scripts the WebView has not answered yet. They are let go when its renderer process dies.
+    private val unanswered = java.util.concurrent.ConcurrentHashMap.newKeySet<CancellableContinuation<Unit>>()
+""")
+    replace_literal(engine, """\
+            override fun shouldOverrideUrlLoading(v: WebView?, request: WebResourceRequest?) = true
+""", """\
+            override fun shouldOverrideUrlLoading(v: WebView?, request: WebResourceRequest?) = true
+
+            // The renderer process is gone, by a crash or because Android took it. Android ends Orb
+            // unless this answers true. The engine is over: the view is destroyed, start() fails if
+            // it was still waiting for the page, and scripts that come later are dropped.
+            override fun onRenderProcessGone(v: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                Logger.withTag("JsEngine").e { "WebView renderer gone (crashed=${detail?.didCrash()}); the engine stops" }
+                if (webView === view) webView = null
+                // Not from inside the view's own callback.
+                android.os.Handler(android.os.Looper.getMainLooper()).post { view.destroy() }
+                unanswered.toList().forEach { if (it.isActive) it.resume(Unit) }
+                unanswered.clear()
+                if (cont.isActive) cont.resumeWithException(IllegalStateException("The WebView renderer is gone"))
+                return true
+            }
+""")
+    replace_literal(engine, """\
+    private suspend fun WebView.evalSuspend(js: String) = suspendCancellableCoroutine { cont ->
+        evaluateJavascript(js) { if (cont.isActive) cont.resume(it) }
+    }
+""", """\
+    private suspend fun WebView.evalSuspend(js: String) {
+        // Stopped, or the renderer is gone: this view would never answer.
+        if (webView !== this) return
+        suspendCancellableCoroutine<Unit> { cont ->
+            unanswered += cont
+            cont.invokeOnCancellation { unanswered -= cont }
+            evaluateJavascript(js) {
+                unanswered -= cont
+                if (cont.isActive) cont.resume(Unit)
+            }
+        }
+    }
+""")
+
+    replace_literal(sign_in, "import android.view.Gravity\n",
+                    "import android.view.Gravity\nimport android.webkit.RenderProcessGoneDetail\n")
+    replace_literal(sign_in, """\
+        webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+""", """\
+        webViewClient = object : WebViewClient() {
+            // The renderer process is gone, and with it every page of this sign-in. Android ends Orb
+            // unless this answers true. The sign-in ends as if it had been cancelled, on the handler
+            // for the reason given below.
+            override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                handler.post { cancel() }
+                return true
+            }
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+""")
+
+    replace_literal(page, "import android.webkit.JavascriptInterface\n",
+                    "import android.webkit.JavascriptInterface\nimport android.webkit.RenderProcessGoneDetail\n")
+    replace_literal(page, "import androidx.compose.runtime.remember\n",
+                    "import androidx.compose.runtime.remember\nimport androidx.compose.runtime.rememberUpdatedState\n")
+    replace_literal(page, """\
+internal actual fun rememberPlatformWebViewParams(mayLoad: (String) -> Boolean): PlatformWebViewParams? {
+""", """\
+internal actual fun rememberPlatformWebViewParams(
+    mayLoad: (String) -> Boolean,
+    onRendererGone: () -> Unit,
+): PlatformWebViewParams? {
+    val rendererGone = rememberUpdatedState(onRendererGone)
+""")
+    replace_literal(page, """\
+                override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+                    val url = request?.url
+""", """\
+                // The renderer process is gone, by a crash or because Android took it. Android ends Orb
+                // unless this answers true. The page can't be used again, so the screen closes it.
+                override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                    Logger.withTag("webViewFactory").e { "WebView renderer gone (crashed=${detail?.didCrash()}); the settings page closes" }
+                    rendererGone.value()
+                    return true
+                }
+
+                override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+                    val url = request?.url
+""")
+    screen = "pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt"
+    replace_literal(screen,
+                    "internal expect fun rememberPlatformWebViewParams(mayLoad: (String) -> Boolean): PlatformWebViewParams?",
+                    "internal expect fun rememberPlatformWebViewParams(\n"
+                    "    mayLoad: (String) -> Boolean,\n"
+                    "    onRendererGone: () -> Unit,\n"
+                    "): PlatformWebViewParams?")
+    replace_literal(screen, """\
+        val platformParams = rememberPlatformWebViewParams(mayLoad)
+""", """\
+        // Set when the page's renderer process has died. Its WebView can't be used again: it leaves
+        // the screen, which destroys it, and the visit ends.
+        var rendererGone by remember { mutableStateOf(false) }
+        LaunchedEffect(rendererGone) {
+            if (rendererGone) withContext(Dispatchers.Main) { coreNav.goBack() }
+        }
+        val platformParams = rememberPlatformWebViewParams(mayLoad) { rendererGone = true }
+""")
+    replace_literal(screen, """\
+                } else {
+                    WebView(
+""", """\
+                } else if (!rendererGone) {
+                    WebView(
+""")
+    replace_literal("pebble/src/iosMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.ios.kt",
+                    "internal actual fun rememberPlatformWebViewParams(mayLoad: (String) -> Boolean): PlatformWebViewParams? = null",
+                    "internal actual fun rememberPlatformWebViewParams(\n"
+                    "    mayLoad: (String) -> Boolean,\n"
+                    "    onRendererGone: () -> Unit,\n"
+                    "): PlatformWebViewParams? = null")
+
+
+def take_weather_from_the_phone() -> None:
+    """Weather comes from a weather app on the phone, and no weather service is asked.
+
+    The code is in overlay/pebble, package coredevices.pebble.weather.phone. This takes Core's
+    service, the geocoder and Orb's own places out, and joins the new code to upstream's path to
+    the watch. OpenWeather25Interceptor.kt and YahooWeatherInterceptor.kt are replaced.
+    """
+    pebble = "pebble/src/commonMain/kotlin/coredevices/pebble/"
+    services = pebble + "services/PebbleWebServices.kt"
+    remove_kotlin_block(services, r"^    override suspend fun getWeather\(.*\{")
+    edit(services, r"^    suspend fun getWeather\(.*\n", "")
+    edit(pebble + "ui/PreviewUtil.kt",
+         r"^        override suspend fun getWeather\(\n(?:            .*\n){4}        \): WeatherResponse\? = null\n\n?", "")
+    edit("pebble/build.gradle.kts", r"^ *implementation\(libs\.compass\..*\)\n", "", expect=4)
+
+    # The setting. The old one is not read by this, so an update turns nothing on.
+    replace_literal("util/src/commonMain/kotlin/coredevices/util/CoreConfig.kt",
+                    "    val fetchWeather: Boolean = true,\n", """\
+    /** Whether Orb asked a weather service. No longer written, and it turns nothing on: only the note
+     * about weather after the update reads it. */
+    val fetchWeather: Boolean = true,
+    /** Weather from a weather app on this phone. It counts only with the marker of PhoneWeatherStore. */
+    val phoneWeather: Boolean = false,
+""")
+    edit("util/src/commonMain/kotlin/coredevices/database/WeatherLocationEntity.kt",
+         r"\nprivate const val HAVE_INSERTED_DEFAULT_WEATHER_LOCATION_KEY(?:.*\n)*.*\Z", "")
+    replace_literal("util/src/commonMain/kotlin/coredevices/database/WeatherLocationEntity.kt",
+                    'private val logger = Logger.withTag("WeatherLocationEntity")\n\n', "")
+
+    delegate = pebble + "PebbleAppDelegate.kt"
+    replace_literal(delegate, "            weatherLocationDao.insertDefaultWeatherLocationOnce(settings)\n", "")
+    replace_literal(delegate, "    private val weatherLocationDao: WeatherLocationDao,\n    private val settings: Settings,\n", "")
+    replace_literal(delegate, "weatherFetcher.fetchIfNotFetchedYet()", "weatherFetcher.update()")
+    module = pebble + "watchModule.kt"
+    replace_literal(module, "PebbleAppDelegate(" + ", ".join(["get()"] * 19) + ")",
+                    "PebbleAppDelegate(" + ", ".join(["get()"] * 17) + ")")
+    edit(module, r"^    single \{ Geocoder\(.*\n", "")
+    replace_literal(module, "    factoryOf(::WeatherFetcher)\n    singleOf(::WeatherPlugin)\n", """\
+    // One, because it lets one update of the watch finish before the next.
+    singleOf(::WeatherFetcher)
+    single { WeatherPlugin(get(), get(), get(), mappedAt = { get<PhoneWeatherStore>().mappedAt }) }
+    singleOf(::PhoneWeatherStore)
+    singleOf(::PhoneWeather)
+    singleOf(::LocalWeatherAnswers)
+""")
+    replace_literal(module, "import coredevices.pebble.weather.YahooWeatherInterceptor\n", """\
+import coredevices.pebble.weather.YahooWeatherInterceptor
+import coredevices.pebble.weather.phone.LocalWeatherAnswers
+import coredevices.pebble.weather.phone.PhoneWeather
+import coredevices.pebble.weather.phone.PhoneWeatherStore
+""")
+    replace_literal("pebble/src/androidMain/kotlin/coredevices/pebble/watchModule.android.kt",
+                    "    single<Platform> { Platform.Android }\n", """\
+    single<Platform> { Platform.Android }
+    single<coredevices.pebble.weather.phone.PhoneWeatherPlatform> {
+        coredevices.pebble.weather.phone.AndroidPhoneWeather(get())
+    }
+""")
+    replace_literal("pebble/src/iosMain/kotlin/coredevices/pebble/watchModule.ios.kt",
+                    "    single<Platform> { Platform.IOS }\n", """\
+    single<Platform> { Platform.IOS }
+    single<coredevices.pebble.weather.phone.PhoneWeatherPlatform> { coredevices.pebble.weather.phone.NoPhoneWeather }
+""")
+    replace_literal("pebble/src/androidMain/AndroidManifest.xml",
+                    '        <receiver android:name=".ui.TestActionReceiver" android:exported="false" />\n', """\
+        <receiver android:name=".ui.TestActionReceiver" android:exported="false" />
+        <!-- For weather apps. Orb enables it while weather is on. The flag keeps out an intent that
+             names this class but not the action. -->
+        <receiver
+            android:name="coredevices.pebble.weather.phone.PhoneWeatherReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:intentMatchingFlags="enforceIntentFilter">
+            <intent-filter>
+                <action android:name="nodomain.freeyourgadget.gadgetbridge.ACTION_GENERIC_WEATHER" />
+            </intent-filter>
+        </receiver>
+""")
+
+    # From the stored weather to the watch.
+    fetcher = pebble + "weather/WeatherFetcher.kt"
+    replace_literal(fetcher, "    private val systemGeolocation: SystemGeolocation,\n    private val coreConfigFlow", "    private val coreConfigFlow")
+    replace_literal(fetcher, "    private val pebbleWebServices: PebbleWebServices,\n", "")
+    replace_literal(fetcher, "    private val weatherLocationDao: WeatherLocationDao,\n    private val geocoder: Geocoder,\n",
+                    "    private val store: PhoneWeatherStore,\n")
+    replace_literal(fetcher, '        private const val SETTINGS_KEY_HAS_DONE_ONE_SYNC = "has_done_one_weather_sync"\n', "")
+    replace_literal(fetcher, "        private val PLUGIN_READ_TIMEOUT = 45.seconds\n", "")
+    replace_literal(fetcher, "                    fetchWeather(this)\n", "                    update()\n")
+    replace_literal(fetcher, "        fetchIfNotFetchedYet()\n    }\n", "        update()\n    }\n")
+    edit(fetcher, r"^    suspend fun fetchIfNotFetchedYet\(\) \{\n(?:.*\n)*?(?=    data class PinData\()", """\
+    /**
+     * Puts the weather that Orb last received on the watch, as it is at this moment. A place whose
+     * weather is too old leaves the watch.
+     */
+    suspend fun update(): Unit = mutex.withLock {
+        val config = coreConfigFlow.value
+        if (!config.phoneWeather) return
+        if (!config.weatherPinsV2) deletePinsLocked()
+        val stored = store.weather.value ?: return
+        val units = weatherUnit(libPebble.weatherInFahrenheit().first())
+        val now = clock.now().epochSeconds
+        val timeZone = TimeZone.currentSystemDefault()
+        val weather = stored.places.mapIndexed { index, (key, place) ->
+            LocationWithData(
+                // Only the record for the watch gets the coordinates. The app's own row has none.
+                StoredPlace(key, place).toRow(index).copy(latitude = place.latitude, longitude = place.longitude),
+                place.at(now, stored.receivedAt, stored.firstDay, timeZone)?.toWeatherResponse(units, now, timeZone),
+            )
+        }
+        if (config.weatherPinsV2) createTimelinePins(weather)
+        updateBacklightColorSchedule(weather)
+        store.markMapped(stored, now)
+        libPebble.updateWeatherData(weather.mapNotNull { weatherAppData(it, units) })
+    }
+
+    /** Waits for an update that is running, so none comes after it. */
+    suspend fun deletePins(): Unit = mutex.withLock { deletePinsLocked() }
+
+    private fun deletePinsLocked() {
+        Day.entries.forEach {
+            libPebble.delete(it.dayUuid)
+            libPebble.delete(it.nightUuid)
+        }
+    }
+
+""")
+    replace_literal(fetcher, "        val forecast: DailyForecast?,\n    )\n",
+                    "        val forecast: DailyForecast?,\n        val updatedAt: Instant?,\n    )\n")
+    for index in range(3):
+        replace_literal(fetcher, f"PinData(it.location, it.data?.fcstdaily7?.data?.forecasts?.getOrNull({index}))",
+                        f"PinData(it.location, it.data?.fcstdaily7?.data?.forecasts?.getOrNull({index}), it.data?.updatedAt())")
+    replace_literal(fetcher, "    private suspend fun updateBacklightColorSchedule(", """\
+    private fun WeatherResponse.updatedAt() = Instant.fromEpochSeconds(conditions.data.observation.obs_time)
+
+    private suspend fun updateBacklightColorSchedule(""")
+    replace_literal(fetcher, "        if (primaryForecast == null) {\n", """\
+        val updatedAt = primaryLocation?.updatedAt
+        // The pins stand at sunrise and sunset, which a weather app may leave out.
+        if (primaryForecast == null || updatedAt == null || primaryForecast.sunriseRaw.isEmpty() || primaryForecast.sunsetRaw.isEmpty()) {
+""")
+    replace_literal(fetcher, "                location = primaryLocation.location.name,\n",
+                    "                location = primaryLocation.location.name,\n                updatedAt = updatedAt,\n")
+    replace_literal(fetcher, "            location = primaryLocation.location.name,\n            other",
+                    "            location = primaryLocation.location.name,\n            updatedAt = updatedAt,\n            other")
+    replace_literal(fetcher, "        location: String,\n        otherLocationsString: String?,\n",
+                    "        location: String,\n        updatedAt: Instant,\n        otherLocationsString: String?,\n")
+    replace_literal(fetcher, "lastUpdated { clock.now() }", "lastUpdated { updatedAt }")
+    replace_literal(fetcher, "lastUpdateTimeUtcSecs = clock.now().epochSeconds", "lastUpdateTimeUtcSecs = current.obs_time")
+    edit(fetcher, r"^fun GeocoderResult<Place>\.usefulName\(\)(?:.*\n)*?(?=internal enum class WeatherPinKind)", "")
+    replace_literal(fetcher, "    in 5..8 -> WeatherType.LightSnow\n",
+                    "    5 -> WeatherType.RainAndSnow\n    in 6..8 -> WeatherType.LightSnow\n")
+    replace_literal(fetcher, "import coredevices.pebble.services.PebbleWebServices\n", """\
+import coredevices.pebble.weather.phone.PhoneWeatherStore
+import coredevices.pebble.weather.phone.StoredPlace
+import coredevices.pebble.weather.phone.at
+import coredevices.pebble.weather.phone.toWeatherResponse
+""")
+
+    # The forecast starts at the day it was last put on the watch, and not at the day it was made.
+    plugin = pebble + "weather/WeatherPlugin.kt"
+    replace_literal(plugin, "    private val libPebble: LibPebble,\n) : NativePlugin {", """\
+    private val libPebble: LibPebble,
+    /** When the entries were last made from the stored weather, if that is known. */
+    private val mappedAt: () -> Long? = { null },
+) : NativePlugin {""")
+    replace_literal(plugin, "        val start = entry.forecastDayStart()\n",
+                    "        val start = entry.forecastDayStart(mappedAt() ?: entry.lastUpdateTimeUtcSecs)\n")
+    replace_literal(plugin, "        val hour = ((entry.lastUpdateTimeUtcSecs - entry.forecastDayStart()) / SECONDS_PER_HOUR).toInt()\n", """\
+        val now = mappedAt() ?: entry.lastUpdateTimeUtcSecs
+        val hour = ((now - entry.forecastDayStart(now)) / SECONDS_PER_HOUR).toInt()
+""")
+    replace_literal(plugin, "internal fun WeatherAppEntry.forecastDayStart(): Long {",
+                    "internal fun WeatherAppEntry.forecastDayStart(at: Long = lastUpdateTimeUtcSecs): Long {")
+    replace_literal(plugin, "offsetAt(Instant.fromEpochSeconds(lastUpdateTimeUtcSecs))", "offsetAt(Instant.fromEpochSeconds(at))")
+    replace_literal(plugin, "    val local = lastUpdateTimeUtcSecs + offsetSec\n", "    val local = at + offsetSec\n")
+
+    # The settings.
+    settings = pebble + "ui/WatchSettingsScreen.kt"
+    remove_setting(settings, "settings_enable_weather")
+    edit(settings, r"^                run \{\n                    // Any plugin but the built-in one(?:.*\n)*?                \},\n",
+         "                phoneWeatherSetting(),\n")
+    edit(settings, r"^    val preferredSources by .*\n", "")
+    edit(settings, r"^            preferredSources,\n", "")
+    replace_literal(settings, "                    show = { coreConfig.fetchWeather }\n                ),\n                basicSettingsToggleItem(\n                    title = SettingsText(Res.string.settings_weather_pins)",
+                    "                ),\n                basicSettingsToggleItem(\n                    title = SettingsText(Res.string.settings_weather_pins)")
+    replace_literal(settings, "show = { coreConfig.fetchWeather }", "show = { coreConfig.phoneWeather }", expect=2)
+    replace_literal(settings, "weatherFetcher.fetchWeather(this)", "weatherFetcher.update()")
+    replace_literal(pebble + "ui/WatchPrefsScreen.kt", "weatherFetcher.fetchWeather(this)", "weatherFetcher.update()")
+    # Orb takes no weather from the location any more. It is asked for on this page only for these two.
+    set_string("composeApp", "onboarding_android_location",
+               "Tap %1$s so that watchapps you allow can use your location. On Android 11 and older, finding a watch needs it too",
+               was="Tap %1$s to get accurate weather, sunrise/sunset and other info")
+    set_string("pebble", "settings_weather_refresh", "Background sync interval", was="Weather Refresh Interval")
+    set_string("pebble", "settings_weather_locations_desc", "The places Orb last received from your weather app",
+               was="Configure weather locations")
+    set_string("pebble", "settings_prefs_auto_sun_times_desc",
+               "Use the sunrise and sunset times for your location. This needs a weather app that sends them.",
+               was="Use the sunrise and sunset times for your location")
+    set_string("pebble", "settings_intercept_pkjs_weather", "Answer old weather requests on the phone",
+               was="Use Pebble Weather Service when apps are broken")
+    set_string("pebble", "settings_intercept_pkjs_weather_desc",
+               "Watchapps that ask the old OpenWeatherMap or Yahoo services about a place near one of yours get the weather "
+               "Orb last received. The watchapp needs the internet and the location permission.",
+               was="If old apps are using a broken weather API, attempt to use the Pebble Weather Service instead "
+                   "(will only work for some apps which use OpenWeather API)")
+
+    # Imports that nothing uses any more.
+    for path, imports in {
+        delegate: """com.russhwolf.settings.Settings coredevices.database.WeatherLocationDao
+            coredevices.database.insertDefaultWeatherLocationOnce""",
+        module: """coredevices.pebble.weather.TimeoutPlatformGeocoder dev.jordond.compass.geocoder.Geocoder
+            dev.jordond.compass.geocoder.mobile.MobilePlatformGeocoder""",
+        fetcher: """androidx.compose.ui.text.intl.Locale coredevices.database.WeatherLocationDao
+            dev.jordond.compass.Place dev.jordond.compass.geocoder.Geocoder
+            dev.jordond.compass.geocoder.GeocoderResult io.rebble.libpebblecommon.plugin.PluginCaller
+            io.rebble.libpebblecommon.plugin.PluginMetadata io.rebble.libpebblecommon.plugin.PluginRegistry
+            io.rebble.libpebblecommon.plugin.SourceUpdate
+            io.rebble.libpebblecommon.util.GeolocationPositionResult
+            io.rebble.libpebblecommon.util.SystemGeolocation kotlin.time.Duration.Companion.seconds
+            kotlinx.coroutines.CoroutineScope kotlinx.coroutines.async kotlinx.coroutines.awaitAll
+            kotlinx.datetime.offsetAt""",
+        settings: """coredevices.pebble.weather.WeatherPlugin io.rebble.libpebblecommon.plugin.PluginMetadata
+            io.rebble.libpebblecommon.plugin.PluginRegistry""",
+        services: "coredevices.pebble.weather.WeatherResponse coredevices.util.WeatherUnit",
+        pebble + "ui/PreviewUtil.kt": "coredevices.pebble.weather.WeatherResponse coredevices.util.WeatherUnit",
+        "util/src/commonMain/kotlin/coredevices/database/WeatherLocationEntity.kt":
+            """co.touchlab.kermit.Logger com.russhwolf.settings.Settings kotlinx.coroutines.GlobalScope
+            kotlinx.coroutines.launch""",
+    }.items():
+        for name in imports.split():
+            replace_literal(path, f"import {name}\n", "")
+
+    # Start and background work.
+    app = "composeApp/src/commonMain/kotlin/coredevices/coreapp/CommonAppDelegate.kt"
+    replace_literal(app, "            weatherFetcher.init()\n", "            phoneWeather.start()\n")
+    replace_literal(app, "weatherFetcher.fetchWeather(scope)", "weatherFetcher.update()")
+    replace_literal(app, "    private val weatherFetcher: WeatherFetcher,\n",
+                    "    private val weatherFetcher: WeatherFetcher,\n    private val phoneWeather: PhoneWeather,\n")
+    replace_literal(app, "import coredevices.pebble.weather.WeatherFetcher\n",
+                    "import coredevices.pebble.weather.WeatherFetcher\nimport coredevices.pebble.weather.phone.PhoneWeather\n")
+    replace_literal("composeApp/src/androidMain/kotlin/coredevices/coreapp/MainApplication.kt",
+                    "        scheduleBackgroundJob(AppContext(this), coreConfigHolder.config.value)\n", """\
+        scheduleBackgroundJob(AppContext(this), coreConfigHolder.config.value)
+        keepWeatherCurrent(this, coreConfigHolder.config)
+""")
+
+    # Watchapps. The weather interceptors are asked only after the checks of an ordinary request.
+    library = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon/"
+    manager = library + "js/HttpInterceptor.kt"
+    replace_literal(manager, """\
+    private val interceptors: List<HttpInterceptor>,
+    private val dataUsage: DataUsageRecorder,
+) {
+""", """\
+    /** Asked before the network check, because they check their own permissions. */
+    private val interceptors: List<HttpInterceptor>,
+    private val dataUsage: DataUsageRecorder,
+    /** Asked only through [answerAboutPlace]. */
+    private val aboutPlaces: List<HttpInterceptor> = emptyList(),
+    private val mayUseLocation: suspend (appUuid: Uuid) -> Boolean = { false },
+) {
+""")
+    replace_literal(manager, "        timeline: RemoteTimelineEmulator,\n", """\
+        /** The [RemoteTimelineEmulator]. */
+        timeline: HttpInterceptor,
+""")
+    replace_literal(manager, """\
+        dataUsage: DataUsageRecorder,
+    ) : this(listOf(timeline) + injectedHttpInterceptors.interceptors, dataUsage)
+""", """\
+        dataUsage: DataUsageRecorder,
+        permissions: AppPermissions,
+    ) : this(
+        listOf(timeline),
+        dataUsage,
+        injectedHttpInterceptors.interceptors,
+        permissions::mayUseLocation,
+    )
+""")
+    replace_literal(manager, """\
+    suspend fun onIntercepted(url: String, method: String, body: String?, appUuid: Uuid): InterceptResponse {
+        val interceptor = interceptors.firstOrNull { it.shouldIntercept(url) }
+""", """\
+    /**
+     * An answer about one of the user's places, or null, and then the request goes its ordinary way.
+     * For after the network check. The location permission comes before the places are looked at: a
+     * watchapp without it must not see from the answer whether a place is there.
+     */
+    suspend fun answerAboutPlace(url: String, method: String, body: String?, appUuid: Uuid): InterceptResponse? {
+        if (aboutPlaces.isEmpty() || !mayUseLocation(appUuid)) return null
+        return aboutPlaces.firstOrNull { it.shouldIntercept(url) }?.onIntercepted(url, method, body, appUuid)
+    }
+
+    suspend fun onIntercepted(url: String, method: String, body: String?, appUuid: Uuid): InterceptResponse {
+        val interceptor = interceptors.firstOrNull { it.shouldIntercept(url) }
+""")
+    replace_literal(manager, "import io.rebble.libpebblecommon.permissions.DataUsageRecorder\n", """\
+import io.rebble.libpebblecommon.permissions.AppPermissions
+import io.rebble.libpebblecommon.permissions.DataUsageRecorder
+import io.rebble.libpebblecommon.permissions.PermissionDecision
+""")
+    replace_literal(manager, "import io.rebble.libpebblecommon.permissions.requestBytes\n",
+                    "import io.rebble.libpebblecommon.permissions.requestBytes\nimport io.rebble.libpebblecommon.plugin.PluginPermissions\n")
+    replace_literal(library + "di/LibPebbleModule.kt", "get<InjectedPKJSHttpInterceptors>(), get()) }",
+                    "get<InjectedPKJSHttpInterceptors>(), get(), get()) }")
+    requests = library + "js/XMLHTTPRequestManager.kt"
+    replace_literal(requests, """\
+                    val response = httpInterceptorManager.onIntercepted(url, method.value, data?.decodeToString(), appUuid)
+                    return Outcome.Response(
+                        headersJson = Json.encodeToString<Map<String, String>>(emptyMap()),
+                        status = response.status,
+                        statusText = if (response.status == 200) "OK" else "Error",
+                        bodyJson = Json.encodeToString(response.result),
+                    )
+                }
+""", """\
+                    return httpInterceptorManager.onIntercepted(url, method.value, data?.decodeToString(), appUuid).toOutcome()
+                }
+""")
+    replace_literal(requests, """\
+                    return Outcome.Error(notAllowed = true)
+                }
+                val response = try {
+""", """\
+                    return Outcome.Error(notAllowed = true)
+                }
+                httpInterceptorManager.answerAboutPlace(url, method.value, data?.decodeToString(), appUuid)?.let {
+                    return it.toOutcome()
+                }
+                val response = try {
+""")
+    replace_literal(requests, "private sealed interface Outcome {\n", """\
+private fun InterceptResponse.toOutcome() = Outcome.Response(
+    headersJson = Json.encodeToString<Map<String, String>>(emptyMap()),
+    status = status,
+    statusText = if (status == 200) "OK" else "Error",
+    bodyJson = Json.encodeToString(result),
+)
+
+private sealed interface Outcome {
+""")
+
+    # The watch library.
+    replace_literal(library + "connection/LibPebble.kt",
+                    "    public fun updateWeatherData(weatherData: List<WeatherLocationData>)\n", """\
+    public fun updateWeatherData(weatherData: List<WeatherLocationData>)
+
+    /** Takes all weather off the watch, and the coordinates out of what is still stored until the watch has done so. */
+    public suspend fun clearWeatherData() {
+        updateWeatherData(emptyList())
+    }
+""")
+    file = APP / manager
+    file.write_text(file.read_text().rstrip("\n") + """
+
+/** Only what the user has said already: nobody is asked, and it does not count as a use. */
+internal suspend fun AppPermissions.mayUseLocation(appUuid: Uuid): Boolean =
+    query(appUuid, PluginPermissions.LOCATION) == PermissionDecision.Granted
+""")
+    weather = library + "weather/WeatherManager.kt"
+    replace_literal(weather, "        libPebbleCoroutineScope.launch {\n", """\
+        // Started here, so that updates get the lock in the order in which they were called.
+        libPebbleCoroutineScope.launch(start = CoroutineStart.UNDISPATCHED) { store(weatherData) }
+    }
+
+    override suspend fun clearWeatherData() {
+        store(emptyList())
+        weatherAppEntryDao.clearCoordinates()
+    }
+
+    private suspend fun store(weatherData: List<WeatherLocationData>) {
+        updates.withLock {
+""")
+    replace_literal(weather, "    override val currentWeather:", "    private val updates = Mutex()\n\n    override val currentWeather:")
+    replace_literal(weather, "import kotlinx.coroutines.flow.Flow\nimport kotlinx.coroutines.launch\n", """\
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+""")
+    replace_literal(library + "database/dao/WeatherAppRealDao.kt",
+                    '    @Query("SELECT * FROM WeatherAppEntryEntity WHERE deleted = 0")\n    fun getAllFlow()', '''\
+    /** Also in rows that are only marked as deleted: they stay until the watch has been told. */
+    @Query("UPDATE WeatherAppEntryEntity SET latitude = NULL, longitude = NULL")
+    suspend fun clearCoordinates()
+
+    @Query("SELECT * FROM WeatherAppEntryEntity WHERE deleted = 0")
+    fun getAllFlow()''')
+    blob = library + "connection/endpointmanager/blobdb/BlobDB.kt"
+    replace_literal(blob, "        val database = insertDatabaseFor(db.databaseId(), params)\n        if (notificationConfigFlow.value.obfuscateContent) {",
+                    "        val database = insertDatabaseFor(db.databaseId(), params)\n        if (hidesContent(db.databaseId(), notificationConfigFlow.value.obfuscateContent)) {")
+    replace_literal(blob, """\
+        val keyString = key.keyAsString(db.databaseId())
+        if (notificationConfigFlow.value.obfuscateContent) {
+            logger.d("delete:""", """\
+        val keyString = key.keyAsString(db.databaseId())
+        if (hidesContent(db.databaseId(), notificationConfigFlow.value.obfuscateContent)) {
+            logger.d("delete:""")
+    file = APP / blob
+    file.write_text(file.read_text().rstrip("\n") + """
+
+/** Weather names the user's places and where they are, so no setting puts it into the log. */
+internal fun hidesContent(database: BlobDatabase, obfuscate: Boolean): Boolean =
+    obfuscate || database == BlobDatabase.Weather
+""")
+
+
+def bound_js_bridge() -> None:
+    """Check every call that watchapp scripts, plugins and settings pages can make into the app.
+
+    docs/js-bridge.md lists the functions with their limits. The list the code works by is
+    BRIDGE_CALLS (overlay, BridgeCalls.kt), and a call it does not name is refused. BridgeInventoryTest
+    compares both with the code and with the hostile calls of the tests.
+
+    Core's classes lose @JavascriptInterface: only the overlay's Guarded* classes carry it. The
+    counts below are exact, so a function that Core adds stops this script and has to be looked at.
+    """
+    common = "libpebble3/src/commonMain/kotlin/io/rebble/libpebblecommon"
+    android = "libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/js"
+    for name, functions in (("WebViewPKJSInterface", 5), ("WebViewPrivatePKJSInterface", 23),
+                            ("WebViewJSLocalStorageInterface", 6), ("WebViewGeolocationInterface", 5)):
+        edit(f"{android}/{name}.kt", r"^    @JavascriptInterface\n", "", expect=functions)
+        edit(f"{android}/{name}.kt", r"^import android\.webkit\.JavascriptInterface\n", "")
+
+    # The script runner's WebView.
+    runner = f"{android}/WebViewJsRunner.kt"
+    replace_literal(runner, "    private val nativeEvals = Channel<String>(Channel.UNLIMITED)\n",
+                    "    private val nativeEvals = ScriptQueue()\n"
+                    "    private val guard = BridgeGuard(scope)\n")
+    replace_literal(runner, "nativeEvals.trySend(it)", "nativeEvals.add(it)", expect=2)
+    replace_literal(runner, "for (js in nativeEvals) webView?.evaluateJavascript(js, null)",
+                    "nativeEvals.runAnswered { js, ran -> webView?.evaluateJavascript(js) { ran() } ?: ran() }")
+    replace_literal(runner, """\
+            Pair(API_NAMESPACE, publicJsInterface),
+            Pair(PRIVATE_API_NAMESPACE, privateJsInterface),
+            Pair("_localStorage", localStorageInterface),
+            Pair("_PebbleGeo", geolocationInterface),
+            Pair(JsEngine.DISPATCH_NAMESPACE, JsEngine.Dispatcher(listOf(webSockets, xhr))),
+""", """\
+            Pair(API_NAMESPACE, GuardedPebble(guard, publicJsInterface)),
+            Pair(PRIVATE_API_NAMESPACE, GuardedPrivatePebble(guard, privateJsInterface, privateJsInterface::startupScriptHasLoaded)),
+            Pair("_localStorage", GuardedLocalStorage(guard, localStorageInterface)),
+            Pair("_PebbleGeo", GuardedGeolocation(guard, geolocationInterface)),
+            Pair(JsEngine.DISPATCH_NAMESPACE, JsEngine.Dispatcher(listOf(webSockets, xhr).map { GuardedInterface(it, guard) })),
+""")
+    replace_literal(runner, "        _readyState.value = false\n        nativeEvalJob?.cancel()\n",
+                    "        _readyState.value = false\n        guard.close()\n        nativeEvalJob?.cancel()\n")
+    replace_literal(runner, "settings.databaseEnabled = true", "settings.databaseEnabled = false")
+    replace_literal(runner, "                webView.evaluateJavascript(PKJS_FETCH_JS, null)\n",
+                    "                webView.evaluateJavascript(PKJS_FETCH_JS, null)\n"
+                    "                webView.evaluateJavascript(PKJS_ISOLATION_JS, null)\n")
+
+    # The plugin engine.
+    engine = f"{android}/JsEngine.android.kt"
+    replace_literal(engine, "Dispatcher(interfaces), DISPATCH_NAMESPACE",
+                    "Dispatcher(interfaces.map { it as? GuardedInterface ?: GuardedInterface(it, BridgeGuard()) }), DISPATCH_NAMESPACE")
+    path = APP / engine
+    text = path.read_text()
+    start = text.index("    internal class Dispatcher(interfaces: List<JsEngineInterface>) {\n")
+    end = text.index("    internal companion object {\n")
+    path.write_text(text[:start] + """\
+    internal class Dispatcher(interfaces: List<GuardedInterface>) {
+        private val guarded = GuardedDispatch(interfaces)
+
+        @JavascriptInterface
+        fun dispatch(name: String?, method: String?, argsJson: String?): String? = guarded.dispatch(name, method, argsJson)
+    }
+
+""" + text[end:])
+    edit(engine, r"^import kotlinx\.serialization\.json\.\w+\n", "", expect=6)
+    replace_literal(engine, "                      return raw === null",
+                    "                      if (raw === '${GuardedDispatch.REFUSED}') throw new TypeError('$name.' + m + ': the call was refused');\n"
+                    "                      return raw === null")
+
+    plugin = f"{common}/plugin/JsPlugin.kt"
+    replace_literal(plugin, "import io.rebble.libpebblecommon.js.BASE64_JS\n",
+                    "import io.rebble.libpebblecommon.js.BASE64_JS\n"
+                    "import io.rebble.libpebblecommon.js.BridgeGuard\n"
+                    "import io.rebble.libpebblecommon.js.BridgeRates\n"
+                    "import io.rebble.libpebblecommon.js.GuardedInterface\n"
+                    "import io.rebble.libpebblecommon.js.ScriptQueue\n"
+                    "import io.rebble.libpebblecommon.js.forScripts\n"
+                    "import io.rebble.libpebblecommon.js.isFullOfJobs\n")
+    replace_literal(plugin, "import kotlinx.coroutines.cancelAndJoin\n",
+                    "import kotlinx.coroutines.cancel\nimport kotlinx.coroutines.cancelAndJoin\n")
+    replace_literal(plugin, "    private val sessionLock = Mutex()\n", """\
+    /** Of the plugin, not of a session: a session lasts for one request. */
+    private val rates = BridgeRates()
+
+    /** Pins and notifications: a session that asked for them can be over before they are written. */
+    private val writes = scope.forScripts(name)
+
+    private fun write(block: suspend CoroutineScope.() -> Unit) {
+        if (!isFullOfJobs(writes)) writes.launch(block = block)
+    }
+
+    private val sessionLock = Mutex()
+""")
+    replace_literal(plugin, "        val evals = Channel<String>(Channel.UNLIMITED)\n",
+                    "        val evals = ScriptQueue()\n"
+                    "        // What this session starts ends with it, and a failure in it ends nothing else.\n"
+                    "        val scope = scope.forScripts(name)\n"
+                    "        val guard = BridgeGuard(scope, rates)\n")
+    replace_literal(plugin, "evals.trySend(js)", "evals.add(js)", expect=8)
+    replace_literal(plugin, "            sourcesBridge, permissionsBridge,\n        )\n        val engine",
+                    "            sourcesBridge, permissionsBridge,\n        ).map { GuardedInterface(it, guard) }\n        val engine")
+    replace_literal(plugin, "scope.launch { for (js in evals) engine.eval(js) },\n",
+                    "scope.launch { evals.run { engine.eval(it) } }, guard, scope,\n")
+    replace_literal(plugin, """\
+        private val evals: Channel<String>,
+        private val pump: Job,
+""", """\
+        private val evals: ScriptQueue,
+        private val pump: Job,
+        private val guard: BridgeGuard,
+        private val scope: CoroutineScope,
+""")
+    replace_literal(plugin, "            evals.close()\n", "            guard.close()\n            evals.close()\n")
+    replace_literal(plugin, "            pump.cancelAndJoin()\n            engine.stop()\n",
+                    "            pump.cancelAndJoin()\n            scope.cancel()\n            engine.stop()\n")
+    replace_literal(plugin, "                session.start()\n                awaitReply",
+                    "                // A script that never comes to its end would keep every later request waiting.\n"
+                    "                withTimeoutOrNull(REQUEST_TIMEOUT) { session.start() } ?: return@withLock null\n"
+                    "                awaitReply")
+    replace_literal(plugin, "            session.start()\n            runningApps.started(pluginUuid)\n",
+                    "            withTimeoutOrNull(REQUEST_TIMEOUT) { session.start() } ?: error(\"the script did not come to its end\")\n"
+                    "            runningApps.started(pluginUuid)\n")
+    for call in ("timeline.showNotification", "if (timeline.mayAddPins", "timeline.deletePin"):
+        replace_literal(plugin, f"scope.launch {{ {call}", f"write {{ {call}")
+    replace_literal(plugin, "import kotlinx.coroutines.channels.Channel\n", "")
+
+    promises = f"{common}/plugin/PromiseJsBridge.kt"
+    replace_literal(promises, "import io.rebble.libpebblecommon.js.JsEngineInterface\n",
+                    "import io.rebble.libpebblecommon.js.BridgeLimits\n"
+                    "import io.rebble.libpebblecommon.js.ByteBudget\n"
+                    "import io.rebble.libpebblecommon.js.JsEngineInterface\n")
+    replace_literal(promises, "import kotlinx.coroutines.launch\n",
+                    "import kotlinx.coroutines.launch\n"
+                    "import kotlinx.coroutines.sync.Semaphore\n"
+                    "import kotlinx.coroutines.sync.withPermit\n")
+    replace_literal(promises, "    protected abstract suspend fun handle(", """\
+    private val carried = ByteBudget(BridgeLimits.PROMISE_CHARS)
+    private val atOnce = Semaphore(BridgeLimits.PROMISES_AT_ONCE)
+
+    private fun failure(id: Int, code: String, message: String) {
+        val payload = buildJsonObject {
+            put("error", buildJsonObject {
+                put("code", code)
+                put("message", message)
+            })
+        }
+        eval("globalThis.$replyFunction($id,$payload)")
+    }
+
+    protected abstract suspend fun handle(""")
+    replace_literal(promises, "        bridgeScope.launch {\n            val response = try {\n"
+                    "                buildJsonObject { put(\"result\", handle(parse(requestJson))) }\n"
+                    "            } catch (error: Exception) {\n", """\
+        if (bridgeJob.children.take(BridgeLimits.PROMISES).count() >= BridgeLimits.PROMISES || !carried.take(requestJson.length.toLong())) {
+            failure(id, PluginErrors.RATE_LIMITED, "too many calls at once")
+            return null
+        }
+        bridgeScope.launch {
+            val response = try {
+                buildJsonObject { put("result", atOnce.withPermit { handle(parse(requestJson)) }) }
+            } catch (error: Throwable) {
+""")
+    replace_literal(promises, "            eval(\"globalThis.$replyFunction($id,$response)\")\n        }\n", """\
+            val answer = "globalThis.$replyFunction($id,$response)"
+            if (answer.length > BridgeLimits.ANSWER_CHARS) failure(id, PluginErrors.INVALID_ARGS, "the answer is too long") else eval(answer)
+        }.invokeOnCompletion { carried.give(requestJson.length.toLong()) }
+""")
+    replace_literal(promises, "errorCode(error: Exception)", "errorCode(error: Throwable)")
+
+    replace_literal(f"{common}/storage/SecureStorage.kt", "    suspend fun remove(key: String)\n",
+                    "    suspend fun remove(key: String)\n\n    /** How many values there are. */\n    suspend fun count(): Int = 0\n")
+    replace_literal("libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/storage/KeystoreSecureStorage.kt",
+                    "    override suspend fun destroy()",
+                    "    override suspend fun count(): Int = withContext(Dispatchers.IO) { prefs.all.size }\n\n"
+                    "    override suspend fun destroy()")
+    replace_literal(f"{common}/plugin/PluginSecureStorageJsBridge.kt", "                storage.set(key, value)\n", """\
+                require(key.length <= BridgeLimits.NAME && value.length <= BridgeLimits.SMALL) { "the key or the value is too long" }
+                require(storage.get(key) != null || storage.count() < BridgeLimits.SECRETS) { "secure storage is full" }
+                storage.set(key, value)
+""")
+    replace_literal(f"{common}/plugin/PluginSecureStorageJsBridge.kt", "import io.rebble.libpebblecommon.storage.SecureStorage\n",
+                    "import io.rebble.libpebblecommon.js.BridgeLimits\nimport io.rebble.libpebblecommon.storage.SecureStorage\n")
+
+    files = f"{common}/plugin/files/PluginFileSystemJsBridge.kt"
+    replace_literal(files, "import io.rebble.libpebblecommon.plugin.PluginErrors\n",
+                    "import io.rebble.libpebblecommon.js.BridgeLimits\nimport io.rebble.libpebblecommon.plugin.PluginErrors\n")
+    replace_literal(files, "    private suspend fun entryOperation(", """\
+    private fun tooBig() = IllegalArgumentException("more than ${BridgeLimits.FILE_BYTES} bytes, or too much at once")
+
+    /** One file at a time in memory. */
+    private val reading = Mutex()
+
+    private suspend fun readWithin(scope: String, path: List<String>): ByteArray {
+        if ((fileSystem.stat(scope, path)?.size ?: 0) > BridgeLimits.FILE_BYTES) throw tooBig()
+        return fileSystem.read(scope, path)
+    }
+
+    private suspend fun entryOperation(""")
+    replace_literal(files, "            \"read\" -> {\n                val bytes = fileSystem.read(scope, path)\n",
+                    "            \"read\" -> reading.withLock {\n                val bytes = readWithin(scope, path)\n")
+    replace_literal(files, """\
+                val stream = WritableStream(handle, path)
+                if (request.flag("keepExistingData")) stream.buffer.write(fileSystem.read(scope, path))
+                JsonPrimitive(streamsLock.withLock { (nextStream++).also { streams[it] = stream } })
+""", """\
+                val stream = WritableStream(handle, path)
+                val existing = if (request.flag("keepExistingData")) reading.withLock { readWithin(scope, path) } else ByteArray(0)
+                JsonPrimitive(streamsLock.withLock {
+                    if (streams.size >= BridgeLimits.OPEN_FILE_STREAMS) throw tooBig()
+                    makeRoom(stream, existing.size.toLong())
+                    stream.buffer.write(existing)
+                    (nextStream++).also { streams[it] = stream }
+                })
+""")
+    replace_literal(files, "    private var nextStream = 1\n", """\
+    private var nextStream = 1
+
+    /** Before [stream] comes to hold [size] bytes. All streams are kept in memory until they are closed. */
+    private fun makeRoom(stream: WritableStream, size: Long) {
+        val others = streams.values.sumOf { if (it === stream) 0L else it.buffer.size }
+        if (size > BridgeLimits.FILE_BYTES || others + size > BridgeLimits.FILE_STREAM_BYTES_IN_ALL) throw tooBig()
+    }
+
+    private suspend fun append(stream: WritableStream, bytes: ByteArray) = streamsLock.withLock {
+        makeRoom(stream, stream.buffer.size + bytes.size)
+        stream.buffer.write(bytes)
+    }
+""")
+    replace_literal(files, "text != null -> stream.buffer.write(text.encodeToByteArray())",
+                    "text != null -> append(stream, if (text.length > BridgeLimits.FILE_BYTES) throw tooBig() else text.encodeToByteArray())")
+    replace_literal(files, "data != null -> stream.buffer.write(decodeBase64(data))", "data != null -> append(stream, decodeBase64(data))")
+    replace_literal(files, "                    stream.truncate(size)\n", """\
+                    streamsLock.withLock {
+                        makeRoom(stream, size)
+                        stream.truncate(size)
+                    }
+""")
+    replace_literal(files, "    private fun decodeBase64(data: String): ByteArray = try {\n        Base64.decode(data)\n",
+                    "    private fun decodeBase64(data: String): ByteArray = try {\n"
+                    "        if (data.length > BridgeLimits.FILE_BYTES / 3 * 4 + 4) throw tooBig()\n"
+                    "        Base64.decode(data)\n")
+
+    # The size asked for above is 0 where the app that offers the file does not give one.
+    replace_literal("libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/plugin/files/PluginFileSystem.android.kt",
+                    "use { it.readBytes() }", "use { it.readAtMost() }")
+
+    # Functions both engines share.
+    storage = f"{common}/js/JSLocalStorageInterface.kt"
+    replace_literal(storage, """\
+    open fun setItem(key: Any?, value: Any?) {
+        settings.putString(key?.toString() ?: "null", value?.toString() ?: "null")
+        setLength(settings.keys.size)
+    }
+""", """\
+    /** False if there is no room for it. */
+    open fun setItem(key: Any?, value: Any?): Boolean {
+        val name = key?.toString() ?: "null"
+        val text = value?.toString() ?: "null"
+        if (!hasRoomFor(settings, name, text)) return false
+        settings.putString(name, text)
+        setLength(settings.keys.size)
+        return true
+    }
+
+    /** Everything at once; asking key by key goes through the whole store for each one. */
+    fun snapshot(): Map<String, String> =
+        settings.keys.mapNotNull { key -> settings.getStringOrNull(key)?.let { key to it } }.toMap()
+""")
+    replace_literal(f"{android}/WebViewJSLocalStorageInterface.kt", """\
+    public fun setItem(key: String?, value: String?) {
+        iface.setItem(key, value)
+    }
+""", """\
+    public fun setItem(key: String?, value: String?): Boolean = iface.setItem(key, value)
+
+    /** Not for scripts. */
+    public fun snapshot(): Map<String, String> = iface.snapshot()
+""")
+    # `=== false`: the settings page's own storage answers undefined.
+    replace_literal(f"{android}/WebViewJSLocalStorageInterface.kt",
+                    "setItem: function(key, value) { native.setItem(String(key), String(value)); },",
+                    "setItem: function(key, value) {\n"
+                    "                        if (native.setItem(String(key), String(value)) === false) {\n"
+                    "                            throw new DOMException('localStorage is full', 'QuotaExceededError');\n"
+                    "                        }\n"
+                    "                    },")
+    replace_literal(f"{common}/js/JsEngineLocalStorage.kt",
+                    '"setItem" -> { setItem(args.getOrNull(0), args.getOrNull(1)); null }',
+                    '"setItem" -> setItem(args.getOrNull(0), args.getOrNull(1))')
+    replace_literal(f"{common}/js/JsEngineLocalStorage.kt",
+                    "setItem: function (key, value) { native.setItem(String(key), String(value)); },",
+                    "setItem: function (key, value) {\n"
+                    "              if (!native.setItem(String(key), String(value))) {\n"
+                    "                var full = new Error('localStorage is full');\n"
+                    "                full.name = 'QuotaExceededError';\n"
+                    "                throw full;\n"
+                    "              }\n"
+                    "            },")
+
+    location = f"{common}/js/GeolocationInterface.kt"
+    replace_literal(location, "interval.coerceAtLeast(200.0).milliseconds",
+                    "(if (interval.isNaN()) 500.0 else interval).coerceIn(200.0, 86_400_000.0).milliseconds")
+    replace_literal(location, "    private val watchLock = SynchronizedObject()\n",
+                    "    private val watchLock = SynchronizedObject()\n    private val positionRequests = atomic(0)\n")
+    replace_literal(location, "import kotlinx.atomicfu.locks.SynchronizedObject\n",
+                    "import kotlinx.atomicfu.atomic\nimport kotlinx.atomicfu.locks.SynchronizedObject\n")
+    replace_literal(location, "        val highAccuracyBool = highAccuracy > 0\n        scope.launch {\n"
+                    "            if (!geolocationPermissionGranted()) {\n", """\
+        val highAccuracyBool = highAccuracy > 0
+        if (positionRequests.incrementAndGet() > BridgeLimits.POSITION_REQUESTS) {
+            positionRequests.decrementAndGet()
+            scope.launch { triggerPositionResultGet(id.toInt(), GeolocationPositionResult.Error("Too many requests at once")) }
+            return id.toInt()
+        }
+        scope.launch {
+            if (!geolocationPermissionGranted()) {
+""")
+    replace_literal(location, "systemGeolocation.getCurrentPosition(maxAge, timeout, highAccuracyBool))\n        }\n",
+                    "systemGeolocation.getCurrentPosition(maxAge, timeout, highAccuracyBool))\n"
+                    "        }.invokeOnCompletion { positionRequests.decrementAndGet() }\n")
+
+    xhr = f"{common}/js/XMLHTTPRequestManager.kt"
+    replace_literal(xhr, """\
+        val id = ++lastInstance
+        instances[id] = XHRInstance(id)
+        id
+    }
+""", """\
+        // Kept from open() on, not from here: a script can make objects without end.
+        ++lastInstance
+    }
+""")
+    replace_literal(xhr, "                args[4].toString(),\n                args[5].toString()\n",
+                    "                args.getOrNull(4)?.toString().orEmpty(),\n                args.getOrNull(5)?.toString().orEmpty()\n")
+    replace_literal(xhr, "        val instance = synchronized(lock) { instances.getOrPut(instanceId.toInt()) { XHRInstance(instanceId.toInt()) } }\n", """\
+        val instance = synchronized(lock) {
+            check(!closed) { "The session is over" }
+            val number = instanceId.toInt()
+            // Opened and never sent, the oldest first.
+            fun makeWay() = instances.entries.firstOrNull { it.key != number && it.value.requestJob == null }?.also { it.value.forget() } != null
+            if (number !in instances && instances.size >= BridgeLimits.OPEN_REQUESTS) check(makeWay()) { "Too many requests" }
+            instances.getOrPut(number) { XHRInstance(number) }.also {
+                it.letGo()
+                while (!it.hold(url.length + user.length + password.length)) if (!makeWay()) {
+                    it.forget()
+                    error("The requests hold too much")
+                }
+            }
+        }
+""")
+    replace_literal(xhr, "        return instance(instanceId)?.send(bytes, responseTypeNullable)\n", "")
+    replace_literal(xhr, "        val responseTypeNullable = responseType.ifEmpty { null }\n", """\
+        val responseTypeNullable = responseType.ifEmpty { null }
+        val instance = instance(instanceId)
+        // One object can be sent again while its last request runs, so the requests are counted and not the objects.
+        val size = (data?.toString()?.length ?: 0) + (instance?.holds ?: 0L)
+        val mayRun = running.incrementAndGet() <= BridgeLimits.RUNNING_REQUESTS
+        // The script hears of it either way, as of a request that failed.
+        if (instance == null || !mayRun || !held.take(size)) {
+            running.decrementAndGet()
+            return (instance ?: XHRInstance(instanceId.toInt())).fail()
+        }
+        val before = instance.requestJob
+        fun ended() {
+            running.decrementAndGet()
+            held.give(size)
+        }
+        try {
+            return instance.send(asBytes(data, binary), responseTypeNullable)
+        } finally {
+            // A synchronous request is over, and so is one that could not be started.
+            val job = instance.requestJob?.takeIf { it !== before }
+            if (job == null) ended() else job.invokeOnCompletion { ended() }
+        }
+    }
+
+    private fun asBytes(data: Any?, binary: Boolean): ByteArray? {
+""")
+    replace_literal(xhr, "        val bytes = when (data) {\n", "        return when (data) {\n")
+    replace_literal(xhr, "    private val instances = mutableMapOf<Int, XHRInstance>()\n",
+                    "    private val instances = mutableMapOf<Int, XHRInstance>()\n"
+                    "    private var closed = false\n"
+                    "    private val running = atomic(0)\n"
+                    "    /** Addresses, headers and bodies of the requests that are open or running, in characters. */\n"
+                    "    private val held = ByteBudget(BridgeLimits.REQUEST_CHARS_IN_ALL)\n"
+                    "    private val reading = ByteBudget(BridgeLimits.RESPONSE_BYTES_IN_ALL)\n")
+    replace_literal(xhr, "        fun setRequestHeader(header: String, value: Any) {\n",
+                    "        fun setRequestHeader(header: String, value: Any) {\n"
+                    "            check(header in headers || headers.size < BridgeLimits.REQUEST_HEADERS) { \"Too many headers\" }\n"
+                    "            val old = headers[header]?.let { header.length + it.toString().length } ?: 0\n"
+                    "            check(hold(header.length + value.toString().length - old)) { \"The requests hold too much\" }\n")
+    replace_literal(xhr, "        /** For a synchronous request, the outcome", """\
+        var holds = 0L
+            private set
+
+        /** False if there is no room for [more] characters. */
+        fun hold(more: Int): Boolean = synchronized(lock) { held.take(more.toLong()).also { if (it) holds += more } }
+
+        fun letGo() = synchronized(lock) {
+            held.give(holds)
+            holds = 0
+        }
+
+        /** Not sent at all. */
+        fun fail(): String? {
+            val outcome = Outcome.Error(notAllowed = false)
+            if (async) {
+                deliver(outcome)
+                return null
+            }
+            settled.value = true
+            forget()
+            return outcome.toSyncResult()
+        }
+
+        /** For a synchronous request, the outcome""")
+    replace_literal(xhr, "            val wireBytes = WireBytes()\n",
+                    "            val wireBytes = WireBytes()\n            val allotment = Allotment(reading)\n")
+    replace_literal(xhr, "noRedirectClient.requestCheckingRedirects(url, method, headers, ::checkAccess) {\n",
+                    "noRedirectClient.executeCheckingRedirects(url, method, headers, ::checkAccess, read = { it.receive(allotment) }) {\n")
+    replace_literal(xhr, "val raw = response.bodyAsBytes()", "val raw = response.body.getOrThrow()")
+    replace_literal(xhr, "gunzip(raw) else raw", "gunzipWithin(allotment, raw) else raw")
+    replace_literal(xhr, "(response.charset() ?: Charsets.UTF_8)", "(response.charset ?: Charsets.UTF_8)")
+    replace_literal(xhr, "                return Outcome.Response(responseHeaders, response.status.value, response.status.description, body)\n",
+                    "                if (responseHeaders.length + body.length > BridgeLimits.ANSWER_CHARS) return Outcome.Error(notAllowed = false)\n"
+                    "                return Outcome.Response(responseHeaders, response.status.value, response.status.description, body)\n")
+    replace_literal(xhr, "suspend fun executeAndForgetSize(): Outcome = try { execute() } finally { wireBytes.take() }\n", """\
+suspend fun executeAndForgetSize(): Outcome = try {
+                execute()
+            } catch (e: Throwable) {
+                // Only the request's own end is one. A connection can break off with the same exception.
+                currentCoroutineContext().ensureActive()
+                logger.w { "A request failed with ${e::class.simpleName}" }
+                Outcome.Error(notAllowed = false)
+            } finally {
+                wireBytes.take()
+                allotment.giveBack()
+            }
+""")
+    replace_literal(xhr, "runBlocking(Dispatchers.IO) { executeAndForgetSize() }", """\
+runBlocking(Dispatchers.IO) {
+                    withTimeoutOrNull(syncTimeout) { executeAndForgetSize() } ?: Outcome.Timeout
+                }""")
+    replace_literal(xhr, "synchronized(lock) { instances.values.toList().also { instances.clear() } }",
+                    "synchronized(lock) {\n            closed = true\n            instances.values.toList().also { instances.clear() }\n        }")
+    replace_literal(xhr, "        if (instances[id] === this) instances.remove(id)\n",
+                    "        if (instances[id] === this) instances.remove(id)\n        letGo()\n")
+    replace_literal(xhr, "private fun gunzip(bytes: ByteArray): ByteArray = GzipSource(Buffer().write(bytes)).buffer().readByteArray()\n\n", "")
+    replace_literal(xhr, """\
+    block: HttpRequestBuilder.() -> Unit,
+): HttpResponse {
+""", """\
+    block: HttpRequestBuilder.() -> Unit,
+): HttpResponse = executeCheckingRedirects(url, method, headers, checkAccess, { it }, block)
+
+/** As above. [read] gets the last response while it still comes in; nothing reads the ones before. */
+internal suspend fun <T : Any> HttpClient.executeCheckingRedirects(
+    url: String,
+    method: HttpMethod,
+    headers: Map<String, Any>,
+    checkAccess: suspend (url: String, headers: Map<String, Any>) -> PluginNetworkVerdict,
+    read: suspend (HttpResponse) -> T,
+    block: HttpRequestBuilder.() -> Unit,
+): T {
+""")
+    replace_literal(xhr, "        val response = request {\n            block()\n", """\
+        var next: Url? = null
+        val answer = prepareRequest {
+            block()
+""")
+    replace_literal(xhr, """\
+        }
+        val location = response.headers[HttpHeaders.Location]
+        if (response.status.value !in REDIRECT_STATUSES || location == null ||
+            (method != HttpMethod.Get && method != HttpMethod.Head) || redirects++ >= MAX_REDIRECTS
+        ) return response
+        val next = URLBuilder(target).apply {
+            parameters.clear()
+            fragment = ""
+            takeFrom(location)
+        }.build()
+        if (target.protocol.isSecure() && !next.protocol.isSecure()) return response
+        val verdict = checkAccess(next.toString(), headers)
+        if (verdict is PluginNetworkVerdict.Denied) throw RedirectDeniedException(verdict.reason)
+        target = next
+""", """\
+        }.execute { response ->
+            next = redirectTarget(target, method, response)?.takeIf { redirects++ < MAX_REDIRECTS }
+            if (next == null) read(response) else null
+        }
+        if (answer != null) return answer
+        val following = next!!
+        val verdict = checkAccess(following.toString(), headers)
+        if (verdict is PluginNetworkVerdict.Denied) throw RedirectDeniedException(verdict.reason)
+        target = following
+""")
+    replace_literal(xhr, "/** Internally  */\n", """\
+/** Where [response] sends the request on to; null if it is the answer itself. */
+private fun redirectTarget(from: Url, method: HttpMethod, response: HttpResponse): Url? {
+    val location = response.headers[HttpHeaders.Location]
+    if (response.status.value !in REDIRECT_STATUSES || location == null ||
+        (method != HttpMethod.Get && method != HttpMethod.Head)
+    ) return null
+    val next = URLBuilder(from).apply {
+        parameters.clear()
+        fragment = ""
+        takeFrom(location)
+    }.build()
+    return next.takeUnless { from.protocol.isSecure() && !it.protocol.isSecure() }
+}
+
+/** Internally  */
+""")
+    replace_literal(xhr, '    private val jsTarget: String = "XMLHttpRequest",\n',
+                    '    private val jsTarget: String = "XMLHttpRequest",\n'
+                    "    private val syncTimeout: kotlin.time.Duration = BridgeLimits.SYNC_REQUEST_SECONDS.seconds,\n")
+    replace_literal(xhr, "import io.ktor.client.request.request\n", "import io.ktor.client.request.prepareRequest\n")
+    replace_literal(xhr, "import io.ktor.client.statement.bodyAsBytes\n", "")
+    replace_literal(xhr, "import io.ktor.http.charset\n", "")
+    replace_literal(xhr, "import okio.Buffer\nimport okio.GzipSource\nimport okio.buffer\n", "")
+    replace_literal(xhr, "import kotlinx.coroutines.runBlocking\n",
+                    "import kotlinx.coroutines.currentCoroutineContext\nimport kotlinx.coroutines.ensureActive\n"
+                    "import kotlinx.coroutines.runBlocking\nimport kotlinx.coroutines.withTimeoutOrNull\n")
+    replace_literal(xhr, "import kotlin.uuid.Uuid\n", "import kotlin.time.Duration.Companion.seconds\nimport kotlin.uuid.Uuid\n")
+
+    sockets = f"{common}/js/WebSocketManager.kt"
+    replace_literal(sockets, "            check(instances.size < 16) { \"Too many sockets\" }\n",
+                    "            check(!closed) { \"The session is over\" }\n"
+                    "            check(instances.size < 16) { \"Too many sockets\" }\n")
+    replace_literal(sockets, "    private val instances = mutableMapOf<Int, Instance>()\n",
+                    "    private val instances = mutableMapOf<Int, Instance>()\n    private var closed = false\n")
+    replace_literal(sockets, "synchronized(lock) { instances.values.toList().also { instances.clear() } }",
+                    "synchronized(lock) {\n            closed = true\n            instances.values.toList().also { instances.clear() }\n        }")
+    replace_literal(sockets, "Frame.Close(CloseReason(code.toShort(), reason))",
+                    "Frame.Close(CloseReason(closeCode(code).toShort(), cutToBytes(reason)))")
+    replace_literal(sockets, "        private val overflow = atomic(false)\n",
+                    "        private val overflow = atomic(false)\n"
+                    "        private var queuedBytes = 0L\n"
+                    "        private var ran = false\n"
+                    "        private var over = false\n")
+    replace_literal(sockets, "                            ws.send(frame)\n",
+                    "                            ws.send(frame)\n"
+                    "                            sent(frame.data.size)\n")
+    replace_literal(sockets, "            if (outgoing.trySend(frame).isFailure && overflow.compareAndSet(false, true)) {\n",
+                    "            if ((!queue(frame.data.size) || outgoing.trySend(frame).isFailure) && overflow.compareAndSet(false, true)) {\n")
+    replace_literal(sockets, "            } catch (e: Exception) {\n                logger.w { pkjsNetworkLog(PkjsNetworkLogCategory.FAILED, url) }\n",
+                    "            } catch (e: Throwable) {\n                logger.w { pkjsNetworkLog(PkjsNetworkLogCategory.FAILED, url) }\n")
+
+    replace_literal(sockets, "    private val lock = SynchronizedObject()\n",
+                    "    private val lock = SynchronizedObject()\n"
+                    "    private val queuedInAll = ByteBudget(BridgeLimits.SOCKET_QUEUED_BYTES_IN_ALL)\n")
+    replace_literal(sockets, "        private suspend fun run() {\n", """\
+        private fun queue(bytes: Int): Boolean = synchronized(lock) {
+            if (over || queuedBytes + bytes > BridgeLimits.SOCKET_QUEUED_BYTES || !queuedInAll.take(bytes.toLong())) return@synchronized false
+            queuedBytes += bytes
+            true
+        }
+
+        private fun sent(bytes: Int) = synchronized(lock) {
+            if (!over) {
+                queuedBytes -= bytes
+                queuedInAll.give(bytes.toLong())
+            }
+        }
+
+        /** Also of a socket that was closed before run() began. */
+        private fun end() {
+            val neverRan = synchronized(lock) {
+                over = true
+                queuedInAll.give(queuedBytes)
+                queuedBytes = 0
+                if (instances[id] === this) instances.remove(id)
+                !ran
+            }
+            if (neverRan) eval("$js._onClose($ABNORMAL_CLOSURE, '', false)")
+        }
+
+        private suspend fun run() {
+            synchronized(lock) { ran = true }
+""")
+    replace_literal(sockets, """\
+                    try { connection.join() } finally { revocation.cancel() }
+                }
+            }
+""", """\
+                    try { connection.join() } finally { revocation.cancel() }
+                }
+            }.also { it.invokeOnCompletion { end() } }
+""")
+
+    # What a watchapp's script can start in the app.
+    # With a plain Job, one job that failed ended all others, and the script was never answered again.
+    replace_literal(f"{common}/js/PKJSApp.kt", "connectionScope + Job() + ", "connectionScope + SupervisorJob() + ")
+    replace_literal(f"{common}/js/PKJSApp.kt", "import kotlinx.coroutines.Job\n", "import kotlinx.coroutines.Job\nimport kotlinx.coroutines.SupervisorJob\n")
+    private = f"{common}/js/PrivatePKJSInterface.kt"
+    replace_literal(private, """\
+        val request = AppMessageRequest(jsonAppMessage)
+        val job = scope.launch(Dispatchers.IO) {
+            val result = request.state.filterIsInstance<AppMessageRequest.State.Sent>().first().result
+""", """\
+        if (waitingAppMessages.incrementAndGet() > BridgeLimits.WAITING_APP_MESSAGES) {
+            waitingAppMessages.decrementAndGet()
+            logger.w { "Too many AppMessages at once" }
+            scope.launch { sendAppMessageNack(-1) }
+            return -1
+        }
+        val request = AppMessageRequest(jsonAppMessage)
+        // The id the script was given, for a message that turns out to be wrong only after that.
+        val given = CompletableDeferred<Int>()
+        val job = scope.launch(Dispatchers.IO) {
+            val end = request.state.first { it is AppMessageRequest.State.Sent || it is AppMessageRequest.State.DataError }
+            if (end !is AppMessageRequest.State.Sent) {
+                sendAppMessageNack(given.await())
+                return@launch
+            }
+            val result = end.result
+""")
+    replace_literal(private, "        try {\n            if (!outgoingAppMessages.tryEmit(request)) {\n",
+                    "        job.invokeOnCompletion { waitingAppMessages.decrementAndGet() }\n"
+                    "        try {\n            if (!outgoingAppMessages.tryEmit(request)) {\n")
+    replace_literal(private, "                    transactionId.transactionId.toInt()\n",
+                    "                    transactionId.transactionId.toInt().also { given.complete(it) }\n")
+    replace_literal(private, """\
+        scope.launch {
+            val result = httpInterceptorManager.onIntercepted(url, method, body, uuid)
+            jsRunner.signalInterceptResponse(callbackId, result)
+        }
+""", """\
+        val size = callbackId.length + url.length + (body?.length ?: 0).toLong()
+        if (!intercepted.take(size)) {
+            scope.launch { jsRunner.signalInterceptResponse(callbackId, InterceptResponse.ERROR) }
+            return
+        }
+        scope.launch {
+            val result = try {
+                httpInterceptorManager.onIntercepted(url, method, body, uuid)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logger.w { "An intercepted request failed with ${e::class.simpleName}" }
+                InterceptResponse.ERROR
+            }
+            jsRunner.signalInterceptResponse(callbackId, result)
+        }.invokeOnCompletion { intercepted.give(size) }
+""")
+    replace_literal(private, "    private val sourceDispatcher = ",
+                    "    private val intercepted = ByteBudget(BridgeLimits.INTERCEPTED_CHARS)\n"
+                    "    private val waitingAppMessages = atomic(0)\n    private val sourceDispatcher = ")
+    replace_literal(private, "import kotlinx.coroutines.CoroutineScope\n",
+                    "import kotlinx.atomicfu.atomic\nimport kotlinx.coroutines.CancellationException\nimport kotlinx.coroutines.CompletableDeferred\nimport kotlinx.coroutines.CoroutineScope\n")
+    replace_literal(private, "import kotlinx.coroutines.flow.filterIsInstance\n", "")
+
+    pkjs = f"{common}/js/PKJSApp.kt"
+    replace_literal(pkjs, 'logger.d { "Sending app message: ${request.data}" }', 'logger.d { "Sending app message (${request.data.length} characters)" }')
+    # Anything else ended the flow, and with it every later message of the app.
+    replace_literal(pkjs, '            } catch (e: IllegalArgumentException) {\n                logger.e(e) { "Invalid app message data" }\n',
+                    '            } catch (e: Exception) {\n                logger.e { "Invalid app message data (${e::class.simpleName})" }\n')
+    replace_literal(pkjs, """\
+        if (!jsRunner.mayOpen(received)) return null
+        val state = externalConfig.begin()
+        return io.ktor.http.URLBuilder(received).apply {
+""", """\
+        // The script made this address up. One that can't be read must not end the app.
+        val address = try {
+            if (!jsRunner.mayOpen(received)) return null
+            io.ktor.http.URLBuilder(received)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logger.e { "The configuration URL can't be read" }
+            return null
+        }
+        val state = externalConfig.begin()
+        return address.apply {
+""")
+    replace_literal(f"{common}/js/JsRunner.kt", '        if (scheme != "http" && scheme != "https") return true\n',
+                    '        if (scheme != "http" && scheme != "https") return scheme == "data"\n')
+
+    timeline = f"{common}/js/RemoteTimelineEmulator.kt"
+    replace_literal(timeline, "    override val servedLocally: Boolean = true\n",
+                    "    override val servedLocally: Boolean = true\n    private val rates = AppRates()\n")
+    replace_literal(timeline, "PluginPermissions.SHOW_NOTIFICATIONS) == PermissionDecision.Granted\n",
+                    "PluginPermissions.SHOW_NOTIFICATIONS) == PermissionDecision.Granted &&\n"
+                    "            rates.take(appUuid, BridgeRate.Notifications)\n")
+    replace_literal(timeline, "        if (method == \"PUT\" || method == \"POST\") {\n", """\
+        // Here the call's own allowance does not count: any request to the address gets this far.
+        if (!rates.take(appUuid, BridgeRate.Pins)) return InterceptResponse(result = "", status = 429)
+        if (method == "PUT" || method == "POST") {
+""")
+    replace_literal(timeline, "//        logger.v { \"insertPin: pinJson=$pinJson\" }\n", """\
+        // It also comes as the body of a request to the timeline's web address.
+        if (pinJson.length > BridgeLimits.SMALL || !jsonWithinDepth(pinJson)) {
+            logger.w { "Refused a pin that is too big" }
+            return
+        }
+""")
+    replace_literal(timeline, "        val existingPin = timelinePinRealDao.getPinsForWatchapp(appUuid).find { it.backingId == pin.id }\n", """\
+        val pins = timelinePinRealDao.getPinsForWatchapp(appUuid)
+        val existingPin = pins.find { it.backingId == pin.id }
+""")
+    replace_literal(timeline, '        logger.v { "inserting pin ${timelinePin.itemId} (${pin.id})" }\n', """\
+        logger.v { "inserting pin ${timelinePin.itemId} (${pin.id})" }
+        // An app keeps its newest ones; the watch shows a few days only.
+        if (existingPin == null && pins.size >= BridgeLimits.PINS_PER_APP) {
+            pins.sortedBy { it.content.timestamp.instant }.take(pins.size - BridgeLimits.PINS_PER_APP + 1)
+                .forEach { timelinePinRealDao.markForDeletionWithReminders(it.itemId, timelineReminderRealDao) }
+        }
+""")
+    replace_literal(timeline, "        pin.reminders?.forEach { reminder ->\n", "        pin.reminders?.take(BridgeLimits.REMINDERS_PER_PIN)?.forEach { reminder ->\n")
+
+    # A script asks for hosts by name, and each one asked for becomes a row.
+    replace_literal(f"{common}/permissions/AppPermissions.kt",
+                    "        if (row == null) {\n            val declaredBy = rows.associateBy",
+                    "        if (row == null) {\n"
+                    "            if (rows.size >= io.rebble.libpebblecommon.js.BridgeLimits.PERMISSION_ROWS) return\n"
+                    "            val declaredBy = rows.associateBy")
+
+    subscriptions = f"{common}/plugin/SourceDispatcher.kt"
+    replace_literal(subscriptions, "        val request = try {\n", """\
+        subscriptions.entries.removeAll { !it.value.isActive }
+        if (subscriptions.size >= io.rebble.libpebblecommon.js.BridgeLimits.SUBSCRIPTIONS) {
+            scope.launch { emitError(subscriptionId, PluginErrors.RATE_LIMITED, "too many subscriptions") }
+            return
+        }
+        val request = try {
+""")
+    actions = f"{common}/plugin/ActionDispatcher.kt"
+    replace_literal(actions, "        val request = try {\n", """\
+        val size = requestJson.length.toLong()
+        if (!carried.take(size)) {
+            scope.launch { respond(callId, ActionResult.error(PluginErrors.RATE_LIMITED, "too many actions at once")) }
+            return
+        }
+        val request = try {
+""")
+    replace_literal(actions, '            logger.w(e) { "invokeAction: malformed request" }\n',
+                    '            carried.give(size)\n            logger.w { "invokeAction: malformed request" }\n')
+    replace_literal(actions, "            respond(callId, run(request))\n        }\n",
+                    "            respond(callId, run(request))\n        }.invokeOnCompletion { carried.give(size) }\n")
+    replace_literal(actions, '    private val logger = Logger.withTag("ActionDispatcher")\n',
+                    '    private val logger = Logger.withTag("ActionDispatcher")\n\n'
+                    "    /** Requests that wait for a plugin or for the user. */\n"
+                    "    private val carried = io.rebble.libpebblecommon.js.ByteBudget(io.rebble.libpebblecommon.js.BridgeLimits.ACTION_CHARS)\n")
+    for dispatcher in (subscriptions, actions):
+        replace_literal(dispatcher, "catch (e: SerializationException)", "catch (e: IllegalArgumentException)")
+        replace_literal(dispatcher, "import kotlinx.serialization.SerializationException\n", "")
+
+    # The settings page: both listeners run on the main thread, in the scope of the screen.
+    page = "pebble/src/commonMain/kotlin/coredevices/pebble/config/ConfigPageBridge.kt"
+    replace_literal(page, "    fun onCall(json: String) {\n", """\
+    fun onCall(json: String) {
+        try {
+            if (gate.admits(json)) handle(json) else logger.w { "Refused a call from the config page" }
+        } catch (e: Throwable) {
+            logger.w { "A call from the config page failed with ${e::class.simpleName}" }
+        }
+    }
+
+    private val gate = io.rebble.libpebblecommon.js.ConfigPageGate()
+    private var running = 0
+
+    /** A call that takes its time. A failure is the page's to hear of: in this scope it would end the app. */
+    private fun launchCall(id: Int, block: suspend CoroutineScope.() -> Unit) {
+        if (running >= io.rebble.libpebblecommon.js.ConfigPageGate.RUNNING_CALLS) {
+            reply(id, error("too many calls at once"))
+            return
+        }
+        running++
+        scope.launch {
+            try {
+                block()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                logger.w { "A call from the config page failed with ${e::class.simpleName}" }
+                reply(id, error("the call failed"))
+            }
+        }.invokeOnCompletion { running-- }
+    }
+
+    private fun handle(json: String) {
+""")
+    edit(page, r"^(                )scope\.launch \{", r"\1launchCall(call.id) {", expect=6)
+    replace_literal(page, "return@launch\n", "return@launchCall\n")
+
+
+def sign_in_in_own_process() -> None:
+    """Show web sign-ins in a process of their own, apart from watchapp scripts and settings pages.
+
+    Core shows them in a dialog of the app's process, where one renderer process can serve every
+    WebView. The new process, its page and the way back are in the overlay, WebSignInProcess.kt.
+    The page's view stays Core's, in WebSignIn.android.kt.
+
+    The application class runs in every process of an app, so it stops there before it starts Orb a
+    second time. Android starts content providers, and with them the initializers of the libraries,
+    in the app's main process only.
+
+    tools/check_apk.py checks the process in the APK, WebSignInProcessTest the code, and
+    WebSignInProcessDeviceTest (overlay, androidApp/src/androidTest) looks at the processes on a device.
+    """
+    replace_literal("pebble/src/androidMain/AndroidManifest.xml", "    </application>\n", """\
+        <!-- The one page of the sign-in's process, in a task of its own that recents doesn't list. -->
+        <activity
+            android:name="coredevices.pebble.config.WebSignInActivity"
+            android:process=":signin"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|mnc|colorMode|density|fontScale|fontWeightAdjustment|keyboard|layoutDirection|locale|mcc|navigation|smallestScreenSize|touchscreen|uiMode"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- In Orb's own process: what the page above asks for its task and gives its answer to. -->
+        <service android:name="coredevices.pebble.config.WebSignInService" android:exported="false" />
+    </application>
+""")
+
+    sign_in = "pebble/src/androidMain/kotlin/coredevices/pebble/config/WebSignIn.android.kt"
+    edit(sign_in, r"^private suspend fun capture\((?:.*\n)*?    \}\n\n(?=private class WebSignInView\()", "")
+    replace_literal(sign_in, "private class WebSignInView(", "internal class WebSignInView(")
+    replace_literal(sign_in, "{ capture(uiContext.activity, request, title, cancelLabel) }",
+                    "{ signInInOwnProcess(uiContext.activity, request, title, cancelLabel) }")
+    edit(sign_in, r"^import (?:androidx\.activity\.(?:ComponentDialog|OnBackPressedCallback)"
+                  r"|kotlinx\.coroutines\.suspendCancellableCoroutine|kotlin\.coroutines\.resume)\n", "", expect=4)
+    replace_literal(sign_in, "// Android WebViews share one process-global cookie jar, so the sign-in runs in a dedicated WebView\n"
+                             "// profile with its own jar instead.",
+                    "// Android WebViews share one process-global cookie jar, so the sign-in runs in its own process\n"
+                    "// (WebSignInProcess.kt), and there in a dedicated WebView profile.\n//")
+    replace_literal(sign_in, 'private const val PROFILE = "web-sign-in"\n', "private const val PROFILE = SIGN_IN_PROFILE\n")
+    replace_literal(sign_in, "    ConfigPageProfile.supported\n",
+                    "    ConfigPageProfile.supported &&\n"
+                    "        hasOwnWebViewFolder(org.koin.mp.KoinPlatform.getKoin().get<android.content.Context>())\n")
+    # What a page writes to its console can hold a token, and WebView copies it to Android's log.
+    replace_literal(sign_in, "        webChromeClient = object : WebChromeClient() {\n",
+                    "        webChromeClient = object : WebChromeClient() {\n"
+                    "            override fun onConsoleMessage(message: ConsoleMessage?) = true // Not into Android's log.\n\n")
+    replace_literal(sign_in, "import android.webkit.RenderProcessGoneDetail\n",
+                    "import android.webkit.ConsoleMessage\nimport android.webkit.RenderProcessGoneDetail\n")
+
+    application = "composeApp/src/androidMain/kotlin/coredevices/coreapp/MainApplication.kt"
+    replace_literal(application, "        super.onCreate()\n        coredevices.util.deleteWebPageLeftovers(this)\n",
+                    "        super.onCreate()\n"
+                    "        if (coredevices.pebble.config.startedForWebSignIn(this)) return\n"
+                    "        coredevices.util.deleteWebPageLeftovers(this)\n")
+    # WebView keeps a list of visited sites there. Orb's own preferences are not for that process either.
+    replace_literal(application, "    override fun onCreate() {\n        super.onCreate()\n",
+                    "    override fun getSharedPreferences(name: String?, mode: Int): android.content.SharedPreferences =\n"
+                    "        super.getSharedPreferences(coredevices.pebble.config.preferencesOfThisProcess(name), mode)\n\n"
+                    "    override fun onCreate() {\n        super.onCreate()\n")
+    # They write to Orb's log file, which only a started Orb has.
+    for call in ("onLowMemory", "onTerminate"):
+        replace_literal(application, f"        super.{call}()\n", f"        super.{call}()\n        if (!koinStarted) return\n")
+
+    gradle = "androidApp/build.gradle.kts"
+    replace_literal(gradle, '    androidTestImplementation(project(":libpebble3"))\n',
+                    '    androidTestImplementation(project(":libpebble3"))\n'
+                    '    androidTestImplementation(project(":pebble"))\n')
 
 
 def fit_delegate_call() -> None:
-    """Core passes PebbleAppDelegate's dependencies positionally; Orb's removals leave 18."""
+    """Core passes PebbleAppDelegate's dependencies positionally; Orb's removals leave 19."""
     edit("pebble/src/commonMain/kotlin/coredevices/pebble/watchModule.kt",
-         r"PebbleAppDelegate\((?:get\(\), ){22}get\(\)\)",
-         "PebbleAppDelegate(" + ", ".join(["get()"] * 18) + ")")
+         r"PebbleAppDelegate\((?:get\(\), ){23}get\(\)\)",
+         "PebbleAppDelegate(" + ", ".join(["get()"] * 19) + ")")
 
 
 def reset() -> None:

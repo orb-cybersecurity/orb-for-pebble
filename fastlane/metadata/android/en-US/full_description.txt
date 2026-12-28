@@ -2,10 +2,21 @@
 
 <p>Orb keeps the features of Core's app that don't need a Core account, for Pebble watches old and new.</p>
 
+<p><b>Runtime privacy and hardening</b></p>
+<p>Telemetry reduction. Core's usage analytics, Mixpanel, Firebase with Crashlytics, Memfault watch diagnostics and Google Play services are not in the app.</p>
+<p>Runtime hardening. This is enforced without a setting to switch on.</p>
+<ul>
+<li>Each watchapp's settings page has its own browser profile, deleted when the page closes and at each start</li>
+<li>Older watchapps get internet and location only after you allow them. The permission is checked for each connection.</li>
+<li>Plain HTTP and user-installed certificate authorities are refused</li>
+<li>Firmware from Core's releases is offered only after its digest, board, version and CRCs match</li>
+<li>Phone apps reach the watch only if you or your permission setting allow it</li>
+</ul>
+
 <p><b>Removed compared with the official app</b></p>
 <ul>
 <li>Firebase (accounts, crash reporting), Google sign-in, Google Play in-app updates and push messaging</li>
-<li>Mixpanel analytics</li>
+<li>Core's usage analytics and the Mixpanel library</li>
 <li>The prebuilt Cactus speech engine</li>
 <li>Support for Core's Index 01 ring, whose radio library is closed source. Orb has no plans to support the ring.</li>
 <li>The Google Fit fallback (Health Connect is still used where available)</li>
@@ -16,11 +27,11 @@
 
 <p><b>Replaced</b></p>
 <ul>
-<li>System dictation needs Android 13 or newer and a recognizer that accepts recorded audio. System/offline dictation is not yet available on GrapheneOS. Rebble dictation works with a Rebble subscription; select a Rebble mode in speech settings.</li>
-<li>PebbleOS updates for watches made by Core come from Core's public releases on GitHub. Each release is checked (published SHA-256, board, version and CRCs) before it is offered. Older Pebble watches update from Rebble.</li>
+<li>System dictation needs Android 13 or newer and a recognizer that accepts recorded audio. No released recognizer for GrapheneOS is known to do so yet. Rebble dictation works with a Rebble subscription; select a Rebble mode in speech settings.</li>
+<li>Weather comes from a weather app on your phone that shares it the way Gadgetbridge accepts it, such as Breezy Weather or QuickWeather. It is off until you turn it on. Weather needs Android 13 or later. Orb itself contacts no weather service. Orb stores the names and the coordinates of your weather places in the app, the coordinates rounded to one decimal place, and both are part of the phone's backup.</li>
+<li>PebbleOS updates for watches made by Core come from Core's public releases on GitHub. Older Pebble watches update from Rebble.</li>
+<li>The SMS permission is only for the Chat app on the watch. Orb asks for it when you set up Chat, and messages go only to the contacts you list there. Everything else works without it.</li>
 </ul>
-
-<p>Orb blocks plain HTTP for itself, watchapps and settings pages and trusts system CAs only. PebbleKit 2 phone apps need a stored companion declaration and allowed access.</p>
 
 <p>Android can install Orb next to the original Pebble app, Cobble, Gadgetbridge, Core's app or microPebble. Orb won't connect to a watch while one is installed unless "Ignore other Pebble apps" is on. Uninstall them first. Enabling that setting can make BLE connections unreliable and is not recommended.</p>
 

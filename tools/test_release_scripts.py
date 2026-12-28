@@ -89,5 +89,50 @@ git() {
                 if expected: self.assertIn('built from another commit', result.stderr)
 
 
+class SigningPinTest(unittest.TestCase):
+    """A wrong PIN costs one of three tries, so only a possible PIN may reach the YubiKey."""
+
+    def pin(self, **source):
+        script = (ROOT / 'tools/release_sign.sh').read_text()
+        step = script[script.index('# Take the PIN.'):script.index('printf \'name = YubiKey')]
+        self.assertLess(script.index(step), script.index('"$BT_DIR/apksigner" sign'))
+        with tempfile.TemporaryDirectory() as work:
+            if 'ORB_PIN_FILE' in source:
+                path = Path(work, 'source')
+                if source['ORB_PIN_FILE'] is not None:
+                    path.write_text(source['ORB_PIN_FILE'])
+                source['ORB_PIN_FILE'] = str(path)
+            harness = 'set -euo pipefail; die() { echo "$*" >&2; exit 1; }; WORK=$1\n'
+            clean = {k: v for k, v in os.environ.items() if not k.startswith('ORB_PIN_')}
+            result = subprocess.run(['bash', '-c', harness + step, 'test', work], env={**clean, **source},
+                                    stdin=subprocess.DEVNULL, capture_output=True, text=True)
+            stored = Path(work, 'pin')
+            if result.returncode:
+                self.assertFalse(stored.exists())
+                return result.stderr
+            self.assertEqual(0o600, stored.stat().st_mode & 0o777)
+            self.assertEqual('', result.stdout + result.stderr)
+            return stored.read_text()
+
+    def test_pin_comes_from_the_file_then_the_command(self):
+        self.assertEqual('12345678\n', self.pin(ORB_PIN_FILE='12345678'))
+        self.assertEqual('12345678\n', self.pin(ORB_PIN_COMMAND='echo 12345678'))
+        self.assertEqual('12345678\n', self.pin(ORB_PIN_FILE='12345678\n', ORB_PIN_COMMAND='echo 87654321'))
+        self.assertIn('no PIN. Set', self.pin())
+
+    def test_what_cannot_be_the_pin_is_refused(self):
+        for text in ('', '\n', '1234567', '123456789', '1234 678', '1234567a', ' 12345678', 'locked',
+                     'warning\n12345678', '12345678\n12345678'):
+            with self.subTest(text=text):
+                self.assertIn('no PIN was tried', self.pin(ORB_PIN_FILE=text))
+                self.assertIn('no PIN was tried', self.pin(ORB_PIN_COMMAND='printf %s "$TEXT"', TEXT=text))
+
+    def test_a_source_that_fails_is_refused(self):
+        self.assertIn('no PIN was tried', self.pin(ORB_PIN_FILE=None))
+        for command in ('false', 'echo 12345678; exit 1', 'no-such-program', 'kill $$', 'if'):
+            with self.subTest(command=command):
+                self.assertIn('ORB_PIN_COMMAND failed', self.pin(ORB_PIN_COMMAND=command))
+
+
 if __name__ == '__main__':
     unittest.main()

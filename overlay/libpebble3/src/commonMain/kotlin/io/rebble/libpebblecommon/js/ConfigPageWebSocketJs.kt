@@ -1,7 +1,7 @@
 package io.rebble.libpebblecommon.js
 
 /** Synchronous JS instance IDs let the asynchronous, origin-checked page bridge carry sockets. */
-fun configPageWebSocketJs(): String = """
+public fun configPageWebSocketJs(): String = """
 (function (global) {
   var next = 0;
   var documentId = String(Date.now()) + ':' + String(Math.random());

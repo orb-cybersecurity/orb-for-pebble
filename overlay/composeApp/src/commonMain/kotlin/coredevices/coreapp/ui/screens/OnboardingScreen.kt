@@ -48,6 +48,13 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.dsl.module
 import theme.onboardingScheme
+import androidx.compose.ui.text.buildAnnotatedString
+import coreapp.composeapp.generated.resources.Res
+import coreapp.composeapp.generated.resources.onboarding_connect_pebble
+import coreapp.composeapp.generated.resources.onboarding_get_started
+import coreapp.util.generated.resources.Res as UtilRes
+import coreapp.util.generated.resources.ok
+import org.jetbrains.compose.resources.stringResource
 
 
 enum class OnboardingStage {
@@ -110,7 +117,7 @@ fun OnboardingScreen(
                         Text(text = "for Pebble watches", color = Color.White)
                         Spacer(modifier = Modifier.height(15.dp))
                         PebbleElevatedButton(
-                            text = "Get Started",
+                            text = stringResource(Res.string.onboarding_get_started),
                             onClick = {
                                 viewModel.stage.value = OnboardingStage.Permissions
                             },
@@ -159,7 +166,7 @@ fun OnboardingScreen(
                                 if (warnBeforeFullScreenRequest) {
                                     Spacer(modifier = Modifier.height(10.dp))
                                     PebbleElevatedButton(
-                                        text = "OK",
+                                        text = stringResource(UtilRes.string.ok),
                                         onClick = {
                                             scope.launch {
                                                 requestPermission(
@@ -183,7 +190,7 @@ fun OnboardingScreen(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         PebbleElevatedButton(
-                            text = "Connect a Pebble!",
+                            text = stringResource(Res.string.onboarding_connect_pebble),
                             onClick = ::exitOnboarding,
                             primaryColor = true,
                         )
@@ -200,6 +207,13 @@ val HighlightStyle = SpanStyle(
     fontStyle = FontStyle.Italic
 )
 
+@Composable
 expect fun Permission.descriptionOnboarding(): AnnotatedString
+
+fun highlighted(text: String, highlight: String): AnnotatedString = buildAnnotatedString {
+    append(text)
+    val start = text.indexOf(highlight)
+    if (start >= 0) addStyle(HighlightStyle, start, start + highlight.length)
+}
 
 const val SHOWN_ONBOARDING = "shown_onboarding"

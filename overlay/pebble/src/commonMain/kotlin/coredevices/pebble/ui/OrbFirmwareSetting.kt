@@ -23,7 +23,7 @@ import org.koin.compose.koinInject
 
 /** Orb: a debug setting to pin the PebbleOS release offered to Core's watches. */
 internal fun orbPinnedFirmwareSetting(): SettingsItem = SettingsItem(
-    title = PINNED_FIRMWARE_TITLE,
+    title = SettingsText(PINNED_FIRMWARE_TITLE),
     topLevelType = TopLevelType.Phone,
     section = Section.Debug,
     keywords = "firmware pebbleos version pin override downgrade",

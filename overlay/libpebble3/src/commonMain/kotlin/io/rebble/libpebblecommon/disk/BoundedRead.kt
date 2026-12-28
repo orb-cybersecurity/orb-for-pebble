@@ -19,3 +19,10 @@ internal fun Source.readStringBounded(max: Long): String {
     }
     return out.readString()
 }
+
+/** Json fails with an index out of bounds for some texts that end inside a number. */
+internal inline fun <T> refusingBadJson(decode: () -> T): T = try {
+    decode()
+} catch (e: IndexOutOfBoundsException) {
+    throw IllegalArgumentException("The JSON text is cut off", e)
+}

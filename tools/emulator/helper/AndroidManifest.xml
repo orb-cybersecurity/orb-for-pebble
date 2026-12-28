@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stands in for a weather app and for a speech recognizer on the emulator. Built by helper.py. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="orb.test.helper">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <queries>
+        <package android:name="com.orbcybersecurity.orb" />
+    </queries>
+    <application android:label="Orb test helper" android:debuggable="true">
+        <receiver android:name="orb.test.SendWeather" android:exported="true" />
+        <service android:name="orb.test.Recognizer" android:exported="true"
+            android:permission="android.permission.RECORD_AUDIO">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

@@ -1,33 +1,12 @@
 package coredevices.pebble.config
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withContext
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class ConfigPageStorageTest {
-    @Test fun snapshotLengthUpdatesDoNotBlockOrDispatchBackToMain() = runTest {
-        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
-        try {
-            var saved = false
-            withContext(Dispatchers.Main) {
-                configStorageLengthChanged("localStorage.length = 0")
-                configStorageLengthChanged("localStorage.length = 1")
-                saved = true
-            }
-            assertTrue(saved)
-        } finally {
-            Dispatchers.resetMain()
-        }
-    }
-
     @Test fun storageRestoresOnlyToTheExpectedMainFrameOrigin() {
         val origin = configPageOrigin("https://config.example.org:443/start")
         assertTrue(configPageMayRestoreStorage(origin, "https://config.example.org/next", true))
@@ -41,10 +20,26 @@ class ConfigPageStorageTest {
     }
 
     @Test fun injectedScriptChecksTheDocumentBeforeAccessingSavedDataOrStorage() {
-        val script = configStorageRestoreScript("https://config.example.org", "{\"token\":\"saved-secret\"}")
+        val script = configStorageInstallScript("https://config.example.org", "visit-1", mapOf("token" to "saved-secret"), "PROXY();")
         val guard = script.indexOf("if (window !== window.top || location.origin !== \"https://config.example.org\") return;")
         assertTrue(guard >= 0)
-        assertTrue(guard < script.indexOf("window.localStorage.clear()"))
+        assertTrue(guard < script.indexOf("window.localStorage"))
         assertTrue(guard < script.indexOf("saved-secret"))
+        assertTrue(script.indexOf("window._localStorage = {") < script.indexOf("PROXY();"))
+    }
+
+    @Test fun theScriptForEveryOriginHoldsNoSavedSettings() {
+        val script = configStorageGuardScript("visit-1")
+        assertTrue("visit = \"visit-1\"" in script)
+        assertFalse("setItem" in script.substringBefore("real.clear();"))
+        assertFalse("saved" in script)
+    }
+
+    @Test fun eachChangeIsReadBackAsWritten() {
+        assertEquals(ConfigStorageWrite.Set("a\"b", "1\n2"), parseConfigStorageWrite("""["set","a\"b","1\n2"]"""))
+        assertEquals(ConfigStorageWrite.Remove("a"), parseConfigStorageWrite("""["remove","a"]"""))
+        assertEquals(ConfigStorageWrite.Clear, parseConfigStorageWrite("""["clear"]"""))
+        for (bad in listOf("", "{}", "[]", """["set","a"]""", """["clear","a"]""", """["drop","a"]""", """["set","a",null]"""))
+            assertNull(parseConfigStorageWrite(bad), bad)
     }
 }

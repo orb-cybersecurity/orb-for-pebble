@@ -134,6 +134,9 @@ actual class PlatformSpeechRecognizer {
         putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
         putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, sampleRate)
         if (languageTag != null) putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+        // The recording is complete, so a pause in it is not its end. Recognizers for live speech
+        // stop at one, Transcribro after three seconds. Ten seconds is the most it accepts.
+        putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 10_000L)
     }
 
     /** The recognizer the user selected in system settings, else the first one installed. */

@@ -1,3 +1,6 @@
+// libpebble3 keeps these classes internal; the tests build them to stay close to the real app.
+@file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
+
 package coredevices.pebble.firmware
 
 import com.russhwolf.settings.MapSettings
@@ -13,6 +16,7 @@ import io.rebble.libpebblecommon.connection.PebbleSocketIdentifier
 import io.rebble.libpebblecommon.connection.endpointmanager.FirmwareUpdateTrigger
 import io.rebble.libpebblecommon.services.FirmwareVersion
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.runTest
 import java.lang.reflect.Proxy
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -21,7 +25,7 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 
 class FirmwareNotificationActionTest {
-    @Test fun onlyTheAdvertisedWatchAndVersionCanInstall() {
+    @Test fun onlyTheAdvertisedWatchAndVersionCanInstall() = runTest {
         val identifier = PebbleSocketIdentifier("watch-A")
         val version = FirmwareVersion.from("v4.47.2", false, "", Instant.DISTANT_PAST, false, false)!!
         val update = FirmwareUpdateCheckResult.FoundUpdate(version, "https://example.org/firmware", "", true)

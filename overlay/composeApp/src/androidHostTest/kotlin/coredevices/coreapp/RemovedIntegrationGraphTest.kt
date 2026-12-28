@@ -1,3 +1,5 @@
+// libpebble3 keeps these classes internal; the tests build them to stay close to the real app.
+@file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
 @file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class, org.koin.core.annotation.KoinInternalApi::class)
 
 package coredevices.coreapp
@@ -65,7 +67,6 @@ class RemovedIntegrationGraphTest {
             single<Application> { context }
             single<Settings> { settings }
             single { data.mock(CoreDatabase::class.java) }
-            single { Mockito.mock(dev.jordond.compass.geocoder.Geocoder::class.java) }
             single { Mockito.mock(com.viktormykhailiv.kmp.health.HealthManager::class.java) }
         }
         val libraryLeaves = module {

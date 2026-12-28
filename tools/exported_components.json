@@ -107,5 +107,13 @@
     "readPermission": "",
     "writePermission": "",
     "enabled": "true"
+  },
+  {
+    "kind": "receiver",
+    "name": "coredevices.pebble.weather.phone.PhoneWeatherReceiver",
+    "permission": "",
+    "readPermission": "",
+    "writePermission": "",
+    "enabled": "false"
   }
 ]

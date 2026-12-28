@@ -18,22 +18,20 @@ class PermissionAnswerIdentityTest {
         assertNotEquals(id(listOf("Location")), permissionAnswerIdentity(Uuid.random(), listOf("Location"), "first", true))
     }
 
-    @Test fun aStalePhoneActionCanAnswerOnlyItsOwnPermissionSnapshot() = kotlinx.coroutines.test.runTest {
-        val otherApp = Uuid.random()
+    @Test fun aStalePhoneActionAnswersOnlyWhatItShowedAndIsStillOpen() = kotlinx.coroutines.test.runTest {
         var decisions = emptyMap<String, Boolean>()
-        val waiting = listOf(
-            io.rebble.libpebblecommon.database.entity.LockerAppPermission(app, "Location", null, 0),
-            io.rebble.libpebblecommon.database.entity.LockerAppPermission(app, "GlobalInternet", null, 0),
-            io.rebble.libpebblecommon.database.entity.LockerAppPermission(otherApp, "Location", null, 0),
+        val decided = listOf(
+            io.rebble.libpebblecommon.database.entity.LockerAppPermission(app, "Location", false, 0),
+            io.rebble.libpebblecommon.database.entity.LockerAppPermission(Uuid.random(), "Calendar", false, 0),
         )
         val lib = object : io.rebble.libpebblecommon.connection.LibPebble by io.rebble.libpebblecommon.connection.FakeLibPebble() {
-            override fun activePermissionRequests() = kotlinx.coroutines.flow.flowOf(waiting)
+            override fun permissionDecisions() = kotlinx.coroutines.flow.flowOf(decided)
             override suspend fun setPermissionDecisions(appUuid: Uuid, answer: Map<String, Boolean>) {
                 assertEquals(app, appUuid)
                 decisions = answer
             }
         }
         answerPermissionRequests(lib, app, listOf("Location", "Calendar"), true)
-        assertEquals(mapOf("Location" to true), decisions)
+        assertEquals(mapOf("Calendar" to true), decisions)
     }
 }

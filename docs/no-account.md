@@ -2,7 +2,7 @@
 
 Orb cannot sign in to a Core Devices account. This page lists what that account
 does in Core's Pebble app and what Orb offers instead. Each entry was checked
-against Core's 2.0.0 code. A change to Orb that costs users something adds its entry
+against Core's 2.2.0.5 code. A change to Orb that costs users something adds its entry
 here in the same commit.
 
 Core's app signs every user in to an anonymous account at first start. Users can
@@ -45,7 +45,7 @@ phone (overlay `FirestoreLocker.kt`, `LocalLocker`). Android's backup carries it
 instead. On GrapheneOS that is Seedvault, which encrypts the backup on the phone
 and writes it to a USB drive or any folder the system file picker reaches. Orb's
 backup rules (`res/xml/data_extraction_rules.xml`) copy whole databases, including
-notification history, per-app network usage and plugin-action history; app settings
+health data, notification history, per-app network usage and plugin-action history; app settings
 including the Rebble sign-in; and everything in `files/pbw/`, including store and
 sideloaded PBWs and extracted PKJS files. This carries watches, the locker, store
 ownership and permission answers too. These files and histories can exceed a backup
@@ -83,17 +83,17 @@ which ships only as a prebuilt binary. What remains:
   Rebble mode under Speech Recognition.
 - "System (On-Device)" under Speech Recognition, using the phone's speech
   recognition app. It needs Android 13 or newer and an app that accepts the audio
-  Orb hands it. System/offline dictation is not yet available on GrapheneOS.
-  Rebble dictation works there with a Rebble subscription. The recognizer app
-  manages its language models.
+  Orb hands it. See [dictation](installing.md#dictation) for the Transcribro
+  version tested. The recognizer app manages its language models.
 
 **Support chat and bug reports to Core.** Core's in-app support chat, its bug
 report upload and the replies it pushes to the phone all use your Core account.
-Orb removes them, including 2.0.0's voice-triggered report upload. Under Get
+Orb removes them, including the voice-triggered report upload. Under Get
 Help, Share Logs saves the app and watch logs to a ZIP file. Your problem
 description is saved as `problem-description.txt` inside it. It includes local
 per-app network usage from the last seven days and up to 100 recent watch-setting
-changes made by apps. Check what is in it, then attach it to an issue on Orb's
+changes made by apps. It also holds the serial number and firmware version of your
+watches. Check what is in it, then attach it to an issue on Orb's
 GitHub page. Core does not support Orb.
 
 **Messaging an app's developer.** Core's store sends your message to the
@@ -139,14 +139,19 @@ Observers can see that connected watches, the running watchapp, or companion acc
 changed; no watch, app, companion or serial is revealed. PBW cache eviction
 does not remove a declaration.
 
-**Weather.** Core's weather service takes no account or token
-(`HttpClientAuthType.None`). It receives the coordinates of each weather
-location.
+**Weather.** [Weather from a phone app](network.md#weather) needs no account.
+Orb sends no weather location to any server. The phone's backup includes place
+names and coordinates rounded to one decimal place. Weather is off after a
+restore until you turn it on again.
 
 **Timeline pins.** Neither app fetches pins from a server. Pins that watchapps
 create through the timeline web API are handled on the phone
 (`RemoteTimelineEmulator`). A watchapp's real timeline token comes from the
 Rebble locker when you are signed in to Rebble. Core's store never supplies one.
+
+**Pebble Chat.** Text messages from the watch go out through the phone's own SMS
+service, not through Core. Orb sends them only to the contacts listed in Chat's
+settings.
 
 **Settings and watches on a new phone.** The only setting Core synced to the
 account was a switch for experimental devices, used by the removed Index ring
@@ -158,11 +163,33 @@ a new phone.
 removes them because they describe Core's app. Orb's changes are listed with each
 release on GitHub. Core's guide is still at `help.repebble.com` in a browser.
 
-**Language packs.** No account is needed. Core's 2.0.0 app and Orb fetch the catalog
+**Language packs.** No account is needed. Core's app and Orb fetch the catalog
 from the `coredevices/pebbleos-translations` releases on GitHub and cache it on the
 phone. Each download must match the catalog's size and SHA-256. The catalog has
 no separate signature; see [the network list](network.md)
 for its hosts and trust limits.
+
+Both update packs by themselves, about three minutes after a watch connects. Orb has a
+switch for it, "Update Language Packs Automatically", which is on by default. These are
+the rules:
+
+- Orb installs the catalog's current pack for a language whenever its version differs from
+  the one on the watch. The new number can be lower, because archived packs were numbered
+  separately. An archived pack is never installed by itself.
+- A watch reports the language and version of a pack, not where it came from. Orb therefore
+  notes each pack from its list once the watch has confirmed the install, and updates only a
+  pack whose language and version are noted for that watch. A pack from another app or from Orb
+  2.0.0-orb2 and older has no note. Install it from the list once to get updates.
+- Installing a pack from a file in Orb deletes the notes of that watch, because Orb does not
+  know which language the file holds. That ends the updates for every pack on it. A pack you
+  install from the list after that is updated again.
+- Orb takes a pack from elsewhere for its own if it has the same language and version as a
+  noted one. That can happen if another app installed it, or if you restored a backup of Orb
+  from before you installed it from a file.
+- Newer firmware holds several packs and adds a new version next to the old one. Orb
+  therefore removes the old one first. If the connection breaks before the new one has
+  arrived, the watch is without that language until you install it from the list again. On
+  such firmware, packs that only add fonts are not updated.
 
 Updating from 1.18.0.1-orb2 keeps stores, locker ownership and watch data.
 `coreapp.db` moves from v11 to Orb v12, deleting only the four removed telemetry
@@ -170,6 +197,12 @@ and sync tables. An install that already had commit `4e3b3ec` stays at the same
 v12 schema. Separately, `libpebble3.db` follows Core's v51 → v52 → v53 → v54
 migrations, adding local usage/action history and carrying microphone grants into
 watch permission bits.
+
+Updating from 2.0.0-orb1 or 2.0.0-orb2 keeps settings, stores, locker ownership
+and watch data. Set your weather places in your chosen weather app again.
+`libpebble3.db` follows Core's v54 → v55 → v56 → v57 migrations, which add columns and
+the tables for Chat's contacts and quick replies. `coreapp.db` stays at v12. The Chat
+tables are part of Android backups like the rest of the database.
 
 Orb refuses automatic and offered downgrades of normal firmware. A watch in
 recovery can install normal firmware regardless of its recovery version. An explicit

@@ -9,7 +9,8 @@ Orb is based on [Core Devices' Pebble app](https://github.com/coredevices/mobile
 ## Features
 
 - **No account needed.** Browse, search and install from the Pebble app store without signing in.
-- **Permissions for watchapps.** Manage internet and location access for each watchapp. [Some weather requests](docs/network.md) bypass the internet setting.
+- **Permissions for watchapps.** You control [internet and location access](docs/network.md#watchapp-permissions) for each watchapp, including older ones.
+- **Weather.** On Android 13 or newer, you can [share weather from a phone app](docs/network.md#weather). Weather is off by default.
 - **HTTPS for internet connections.** Orb and its watchapps trust only the system certificates. The optional developer connection on your own network is not encrypted.
 - **Rebble support.** Sign in to use the Rebble store and your locker. Rebble subscribers can also use its dictation.
 - **Firmware updates.** Core watches update from Core's GitHub releases, original Pebbles through Rebble. Orb checks each download before it installs it.
@@ -33,7 +34,7 @@ Signing certificate SHA-256:
 
 - Uninstall other Pebble apps first. Orb does not connect to a watch while it finds another one, unless you tell it to.
 - Orb is made for GrapheneOS. Other ARM phones with Android 8 or newer may work.
-- GrapheneOS has no system dictation by default.
+- [System dictation](docs/installing.md#dictation) needs Android 13 or newer and a recognizer that accepts recordings. GrapheneOS includes none by default.
 - Core's Index 01 ring and phone apps that use the classic PebbleKit are not supported.
 
 ## Documentation
@@ -45,10 +46,10 @@ Signing certificate SHA-256:
 
 ## Build from source
 
-You need JDK 17 or newer, Python 3.10 or newer, Android SDK 37, NDK r28b and CMake 3.22.1.
+You need JDK 17 or newer, Python 3.10 or newer and Android SDK 37.
 
 ```sh
-git clone --recurse-submodules --branch 2.0.0-orb2 https://github.com/orb-cybersecurity/orb-for-pebble.git
+git clone --recurse-submodules https://github.com/orb-cybersecurity/orb-for-pebble.git
 cd orb-for-pebble
 echo "sdk.dir=/path/to/Android/Sdk" > mobileapp/local.properties
 python3 apply.py

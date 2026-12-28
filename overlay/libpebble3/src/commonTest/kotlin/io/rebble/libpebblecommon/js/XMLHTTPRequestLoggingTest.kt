@@ -57,8 +57,7 @@ class XMLHTTPRequestLoggingTest {
                 "redirect" to PkjsNetworkLogCategory.REDIRECT_REFUSED,
                 "fail" to PkjsNetworkLogCategory.FAILED,
                 "timeout" to PkjsNetworkLogCategory.TIMED_OUT,
-                // Ktor buffers the response before returning it, so this fails during request().
-                "body" to PkjsNetworkLogCategory.FAILED,
+                "body" to PkjsNetworkLogCategory.BODY_FAILED, // Or FAILED: whether the body or the call ends first is open.
             )) {
                 messages.clear()
                 throwables.clear()
@@ -82,7 +81,8 @@ class XMLHTTPRequestLoggingTest {
                     manager.dispatch("getXHRInstanceID", emptyList())
                     manager.dispatch("open", listOf(1.0, "GET", requestUrl, false, "", ""))
                     manager.dispatch("send", listOf(1.0, "", null, false))
-                    assertTrue(pkjsNetworkLog(category, requestUrl) in messages, "$mode: $messages")
+                    val expected = if (mode == "body") listOf(category, PkjsNetworkLogCategory.FAILED) else listOf(category)
+                    assertTrue(expected.any { pkjsNetworkLog(it, requestUrl) in messages }, "$mode: $messages")
                     for (message in messages) {
                         for (secret in listOf("user", "password", "private", "key=", "secret", "payload")) {
                             assertFalse(secret in message, "$mode leaked $secret")

@@ -57,6 +57,38 @@ globalThis._XMLHTTPRequestManager = {
 """
 
 
+# A WebView with one storage for each origin that outlives the visits, as if the profiles weren't there.
+STORAGE_HOST = r"""
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+class Storage {
+  constructor() { Object.defineProperty(this, 'map', { value: new Map() }); }
+  get length() { return this.map.size; }
+  key(i) { return [...this.map.keys()][i] ?? null; }
+  getItem(k) { return this.map.has(k) ? this.map.get(k) : null; }
+  setItem(k, v) { this.map.set(String(k), String(v)); }
+  removeItem(k) { this.map.delete(k); }
+  clear() { this.map.clear(); }
+}
+const disks = new Map();
+function disk(origin) {
+  if (!disks.has(origin)) disks.set(origin, new Storage());
+  return disks.get(origin);
+}
+// `native` is the browser's own storage, which a page can always get hold of. `early` is the page's
+// own script when it comes a second time from evaluateJavascript, which can win against the others.
+function load(app, visit, origin, framed, early) {
+  const writes = [];
+  const page = { location: { origin }, localStorage: disk(origin), native: disk(origin),
+    _OrbConfigStorage: { postMessage: m => writes.push(JSON.parse(m)) } };
+  page.window = page; page.top = framed ? {} : page;
+  vm.createContext(page);
+  for (const text of early ? [scripts[app][1], ...scripts[app]] : scripts[app]) vm.runInContext(text.replaceAll('<this visit>', JSON.stringify(visit)), page);
+  return { page, writes, run: code => vm.runInContext(code, page) };
+}
+"""
+
+
 class WebNetworkTests(unittest.TestCase):
     def node(self, source):
         result = subprocess.run(["node", "-"], input=source, text=True, capture_output=True, timeout=30)
@@ -158,6 +190,92 @@ assert.equal(commands[1].method, 'send');
 ws.close(); assert.equal(commands[2].method, 'close');
 delete globalThis.__pebbleConfig;
 assert.throws(() => new WebSocket('wss://api.example/socket'), { name: 'SecurityError' });
+""")
+
+    def storage_scripts(self, origin, saved):
+        """The scripts of ConfigPageStorage.kt with <this visit> left to fill in: for every origin, for the page's own."""
+        source = (APP / "pebble/src/commonMain/kotlin/coredevices/pebble/config/ConfigPageStorage.kt").read_text()
+        proxy = script(APP / "libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/js/WebViewJSLocalStorageInterface.kt")
+        guard, install = [re.search(name + r'\(.*?"""(.*?)"""', source, re.S)[1]
+                          for name in ("configStorageGuardScript", "configStorageInstallScript")]
+        guard = guard.replace("${Json.encodeToString(visit)}", "<this visit>")
+        for name, value in {
+            "Json.encodeToString(origin)": json.dumps(origin),
+            "Json.encodeToString(visit)": "<this visit>",
+            "Json.encodeToString(Json.encodeToString(saved.toList().map { listOf(it.first, it.second) }))": json.dumps(json.dumps(saved)),
+        }.items():
+            self.assertEqual(install.count("${" + name + "}"), 1)
+            install = install.replace("${" + name + "}", value)
+        install = install.replace("$CONFIG_STORAGE_NAMESPACE", "_OrbConfigStorage").replace("$proxyJs", proxy)
+        for text in (guard, install):
+            self.assertNotIn("$", text)
+        return guard, install
+
+    def storage_test(self, scripts, test):
+        self.node(STORAGE_HOST + "\nconst scripts = " + json.dumps(scripts) + ";\n" + test)
+
+    def test_settings_page_storage_is_saved_at_once_and_only_for_its_own_origin(self):
+        scripts = self.storage_scripts("https://config.example", [["city", "Tromsø"], ["length", "x\u2028\"</script>"]])
+        self.storage_test({"app": scripts}, r"""
+const own = 'https://config.example';
+disk(own).setItem('stale', 'left by an earlier page');
+let a = load('app', 'first', own);
+assert.equal(a.run('localStorage.getItem("city")'), 'Tromsø');
+assert.equal(a.run('localStorage.getItem("length")'), 'x\u2028"</script>');
+assert.equal(a.run('localStorage.length'), 2);
+assert.equal(a.run('localStorage.getItem("stale")'), null);
+assert.deepEqual([...a.run('Object.keys(localStorage)')], ['city', 'length']);
+assert.deepEqual(a.writes, []);
+a.run('localStorage.city = "Bodø"; localStorage.setItem("units", 1); localStorage.removeItem("length")');
+assert.deepEqual(a.writes, [['set', 'city', 'Bodø'], ['set', 'units', '1'], ['remove', 'length']]);
+// The next page of the same visit keeps what the first one wrote; a new visit starts from the saved settings.
+let b = load('app', 'first', own);
+assert.equal(b.run('localStorage.city'), 'Bodø');
+b.run('localStorage.clear()');
+assert.deepEqual(b.writes, [['clear']]);
+assert.equal(b.run('localStorage.length'), 0);
+assert.equal(load('app', 'first', own).run('localStorage.length'), 0);
+assert.equal(load('app', 'second', own).run('localStorage.city'), 'Tromsø');
+// The scripts can also run in the other order, and nothing saved may go then.
+let c = load('app', 'third', own, false, true);
+assert.equal(c.run('localStorage.city'), 'Tromsø');
+assert.deepEqual(c.writes, []);
+// Another origin and a frame of the page's own origin keep the browser's storage and can't write to the app's.
+disks.clear();
+for (const other of [load('app', 'first', 'https://other.example'), load('app', 'first', own, true)]) {
+  assert.equal(other.run('localStorage.getItem("city")'), null);
+  other.run('localStorage.setItem("city", "x")');
+  assert.deepEqual(other.writes, []);
+}
+""")
+
+    def test_settings_of_one_app_never_reach_another_app_on_a_shared_host(self):
+        shared, own = "https://shared.example", "https://b.example"
+        scripts = {"a": self.storage_scripts(shared, [["apiKey", "secret-of-a"]]), "b": self.storage_scripts(own, [["theme", "dark"]]),
+                   "page": self.storage_scripts("https://none.example", [])}
+        self.storage_test(scripts, r"""
+const shared = 'https://shared.example', own = 'https://b.example';
+const all = '[...Array(localStorage.length).keys()].map(i => localStorage.getItem(localStorage.key(i))).join()';
+// A leaves its page in each way it can: as it is, without the mark of its visit, with a forged one.
+for (const leave of ['', 'native.removeItem("__orb_config_visit")', 'native.setItem("__orb_config_visit", "visit of b")']) {
+  const a = load('a', 'visit of a', shared);
+  assert.equal(a.run('localStorage.getItem("apiKey")'), 'secret-of-a');
+  a.run(leave);
+  assert.equal(disk(shared).getItem('apiKey'), 'secret-of-a');
+  // B opens on a host of its own and then goes to its page on the shared one.
+  const visit = 'visit of b ' + leave.length;
+  assert.equal(load('b', visit, own).run('localStorage.getItem("theme")'), 'dark');
+  const b = load('b', visit, shared);
+  assert.equal(b.run('localStorage.getItem("apiKey")'), null);
+  assert.ok(!b.run(all).includes('secret'));
+  // What B keeps there itself lasts for its visit and no longer.
+  b.run('localStorage.setItem("note", "of b")');
+  assert.equal(load('b', visit, shared).run('localStorage.getItem("note")'), 'of b');
+  assert.ok(!load('page', 'visit of a third app', shared).run(all).includes('of b'));
+  // A's own settings are there again when its page opens again.
+  assert.equal(load('a', 'next visit of a' + leave.length, shared).run('localStorage.getItem("apiKey")'), 'secret-of-a');
+  assert.equal(load('b', 'next visit of b' + leave.length, own).run('localStorage.getItem("theme")'), 'dark');
+}
 """)
 
 

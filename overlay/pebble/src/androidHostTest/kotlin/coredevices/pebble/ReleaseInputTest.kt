@@ -1,9 +1,11 @@
 package coredevices.pebble
 
 import com.eygraber.uri.Uri
+import com.russhwolf.settings.MapSettings
 import coredevices.database.AppstoreSourceDao
 import coredevices.pebble.account.PebbleAccount
 import coredevices.pebble.firmware.FirmwareUpdateUiTracker
+import coredevices.pebble.services.LanguagePackOrigin
 import coredevices.pebble.ui.PebbleNavBarRoutes
 import io.rebble.libpebblecommon.connection.AppContext
 import io.rebble.libpebblecommon.connection.LibPebble
@@ -28,7 +30,7 @@ private inline fun <reified T> unused(): T = Proxy.newProxyInstance(T::class.jav
 class ReleaseInputTest {
     private fun handler() = RealPebbleDeepLinkHandler(
         unused<PebbleAccount>(), unused<LibPebble>(), inertContext(), unused<AppstoreSourceDao>(),
-        unused<FirmwareUpdateUiTracker>(),
+        unused<FirmwareUpdateUiTracker>(), LanguagePackOrigin(MapSettings()),
     )
 
     @Test fun publicShowWatchesPathsOnlyNavigate() {

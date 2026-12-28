@@ -3,7 +3,7 @@ package io.rebble.libpebblecommon.js
 import io.ktor.http.decodeURLPart
 import io.ktor.http.parseQueryString
 
-data class ConfigCloseCallback(val data: String, val state: String?)
+public data class ConfigCloseCallback(public val data: String, public val state: String?)
 
 private const val CLOSE_PREFIX = "pebblejs://close"
 
@@ -15,10 +15,10 @@ private fun closeUrl(raw: String): String? = runCatching {
     }
 }.getOrNull()
 
-fun isConfigCloseUrl(raw: String): Boolean = closeUrl(raw) != null
+public fun isConfigCloseUrl(raw: String): Boolean = closeUrl(raw) != null
 
 /** Decode the payload once, preserving the query-style callbacks accepted by older pages. */
-fun parseConfigCloseUrl(raw: String): ConfigCloseCallback? = runCatching {
+public fun parseConfigCloseUrl(raw: String): ConfigCloseCallback? = runCatching {
     var suffix = (closeUrl(raw) ?: return null).removePrefix(CLOSE_PREFIX)
     if (suffix.startsWith('/')) suffix = suffix.drop(1)
     val query = if (suffix.startsWith('?')) suffix.drop(1).substringBefore('#') else ""

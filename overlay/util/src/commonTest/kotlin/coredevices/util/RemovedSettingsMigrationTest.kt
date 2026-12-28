@@ -14,30 +14,31 @@ class RemovedSettingsMigrationTest {
         for (mode in CactusSTTMode.entries) {
             val settings = MapSettings()
             settings.putString("coreapp.config", """{
-                "fetchWeather":false,"showAppUpdatedBadge":false,"preferHealthTab":false,
+                "fetchWeather":true,"showAppUpdatedBadge":false,"preferHealthTab":false,
                 "sttConfig":{"mode":"$mode","modelName":"old-model","spokenLanguage":"es"}
             }""")
             val holder = CoreConfigHolder(CoreConfig(), settings, json)
             val config = holder.config.value
-            assertFalse(config.fetchWeather)
+            assertFalse(config.phoneWeather)
             assertFalse(config.preferHealthTab)
             assertEquals(mode, config.sttConfig.mode)
             assertEquals("es", config.sttConfig.spokenLanguage)
             holder.update(config)
             val saved = settings.getString("coreapp.config", "")
             assertFalse("showAppUpdatedBadge" in saved)
+            assertFalse("fetchWeather" in saved)
             assertFalse("modelName" in saved)
         }
     }
 
     @Test fun oldNumericSpeechModeStillMigratesWithoutTheObsoleteModel() {
         val settings = MapSettings()
-        settings.putString("coreapp.config", """{"fetchWeather":false}""")
+        settings.putString("coreapp.config", """{"fetchWeather":true}""")
         settings.putInt("cactus_mode", CactusSTTMode.RebbleFallback.id)
         settings.putString("cactus_stt_model", "old-model")
         val config = CoreConfigHolder(CoreConfig(), settings, json).config.value
         assertEquals(CactusSTTMode.RebbleFallback, config.sttConfig.mode)
-        assertFalse(config.fetchWeather)
+        assertFalse(config.phoneWeather)
         assertFalse(settings.hasKey("cactus_mode"))
         assertFalse(settings.hasKey("cactus_stt_model"))
     }

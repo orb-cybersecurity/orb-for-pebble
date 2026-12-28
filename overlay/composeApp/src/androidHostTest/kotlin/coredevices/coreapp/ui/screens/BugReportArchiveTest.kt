@@ -18,7 +18,7 @@ class BugReportArchiveTest {
             writeBugReportZip(Path(file.path), description, listOf(DocumentAttachment(
                 fileName = "watch-logs.txt",
                 mimeType = "text/plain",
-                source = Buffer().apply { write(logs.encodeToByteArray()) },
+                source = { Buffer().apply { write(logs.encodeToByteArray()) } },
                 size = logs.encodeToByteArray().size.toLong(),
             )))
             ZipFile(file).use { zip ->

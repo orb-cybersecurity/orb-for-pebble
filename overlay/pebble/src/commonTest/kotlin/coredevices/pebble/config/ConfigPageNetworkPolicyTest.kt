@@ -1,3 +1,6 @@
+// libpebble3 keeps these classes internal; the tests build them to stay close to the real app.
+@file:Suppress("INVISIBLE_MEMBER", "INVISIBLE_REFERENCE")
+
 package coredevices.pebble.config
 
 import io.rebble.libpebblecommon.permissions.AppPermissionStatus

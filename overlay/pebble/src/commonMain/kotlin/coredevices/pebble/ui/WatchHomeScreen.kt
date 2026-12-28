@@ -4,35 +4,23 @@ import CommonRoutes
 import CoreNav
 import CoreRoute
 import NoOpCoreNav
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.expandHorizontally
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.filled.BrowseGallery
 import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Watch
 import androidx.compose.material3.AlertDialog
@@ -41,24 +29,15 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.TooltipState
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopSearchBar
-import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -72,20 +51,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
-import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import co.touchlab.kermit.Logger
 import com.russhwolf.settings.Settings
@@ -96,15 +73,20 @@ import coreapp.pebble.generated.resources.devices
 import coreapp.pebble.generated.resources.health
 import coreapp.pebble.generated.resources.notifications
 import coreapp.pebble.generated.resources.settings
+import coreapp.pebble.generated.resources.watch_home_more
+import coreapp.pebble.generated.resources.watch_home_sideload_firmware_message
+import coreapp.pebble.generated.resources.watch_home_sideload_firmware_title
+import coreapp.util.generated.resources.Res as UtilRes
 import coreapp.util.generated.resources.back
+import coreapp.util.generated.resources.cancel
+import coreapp.util.generated.resources.install
 import coredevices.pebble.PebbleDeepLinkHandler
 import coredevices.pebble.Platform
 import coredevices.pebble.rememberLibPebble
+import coredevices.pebble.rememberWatches
 import coredevices.util.CoreConfig
 import coredevices.util.CoreConfigFlow
 import coredevices.util.CoreConfigHolder
-import coredevices.util.description
-import coredevices.util.name
 import coredevices.util.rememberUiContext
 import io.rebble.libpebblecommon.connection.CommonConnectedDevice
 import io.rebble.libpebblecommon.connection.KnownPebbleDevice
@@ -114,10 +96,7 @@ import io.rebble.libpebblecommon.connection.UNKNOWN_WATCH_SERIAL_OR_VERSION
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -129,12 +108,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
-
-fun LibPebble.haveSeenFullyConnectedWatch() = watches.value.any {
-    it.isFullyConnected()
-}
 
 fun PebbleDevice.isFullyConnected() = this is KnownPebbleDevice && runningFwVersion != UNKNOWN_WATCH_SERIAL_OR_VERSION
 
@@ -149,46 +123,20 @@ class WatchHomeViewModel(
     /** Null until the bar's tabs are known; then [launchTab]. */
     val selectedTab = mutableStateOf<WatchHomeNavTab?>(null)
 
-    fun launchTab(barTabs: List<WatchHomeNavTab>): WatchHomeNavTab {
+    fun launchTab(barTabs: List<WatchHomeNavTab>, watches: List<PebbleDevice>): WatchHomeNavTab {
         val automatic = when {
             coreConfig.value.startOnFirstNavBarTab -> null
-            libPebble.haveSeenFullyConnectedWatch() -> WatchHomeNavTab.WatchFaces
+            watches.any { it.isFullyConnected() } -> WatchHomeNavTab.WatchFaces
             else -> WatchHomeNavTab.Watches
         }
         return automatic?.takeIf { it in barTabs } ?: barTabs.first()
     }
-    private val actionsFlow = MutableStateFlow<@Composable RowScope.() -> Unit>({})
-    private val searchStateFlow = MutableStateFlow<SearchState?>(null)
-    private val titleFlow = MutableStateFlow("")
-    private val canGoBackFlow = MutableStateFlow(false)
     val disableNextTransitionAnimation = mutableStateOf(false)
     val healthTrackingEnabled = libPebble.healthSettings.map {
         it.trackingEnabled
     }.stateIn(viewModelScope, SharingStarted.Lazily, null)
-    val paramsFlow = combine(actionsFlow, searchStateFlow, titleFlow, canGoBackFlow) { actions, searchState, title, canGoBack ->
-        Params(actions, searchState, title, canGoBack)
-    }.debounce(50.milliseconds)
-
-    fun setActions(actions: @Composable RowScope.() -> Unit) {
-        actionsFlow.value = actions
-    }
-    fun setTitle(title: String) {
-        titleFlow.value = title
-    }
-    fun setSearchState(searchState: SearchState?) {
-        searchStateFlow.value = searchState
-    }
-    fun setCanGoBack(canGoBack: Boolean) {
-        canGoBackFlow.value = canGoBack
-    }
 }
 
-data class Params(
-    val actions: @Composable RowScope.() -> Unit = {},
-    val searchState: SearchState? = null,
-    val title: String = "",
-    val canGoBack: Boolean = false,
-)
 
 private val logger = Logger.withTag("WatchHomeScreen")
 
@@ -203,6 +151,8 @@ fun WatchHomeScreen(
         val coreConfigHolder: CoreConfigHolder = koinInject()
         val coreConfig by coreConfigHolder.config.collectAsState()
         val healthEnabledValue = viewModel.healthTrackingEnabled.collectAsState()
+        val libPebble = rememberLibPebble()
+        val watches = rememberWatches()
         val watchOnboardingFinished: WatchOnboardingFinished = koinInject()
 
         // Create a SaveableStateHolder to preserve state for each tab
@@ -231,7 +181,7 @@ fun WatchHomeScreen(
             )
         }
         val healthEnabled = healthEnabledValue.value
-        if (healthEnabled == null) {
+        if (healthEnabled == null || watches == null) {
             return
         }
 
@@ -239,7 +189,7 @@ fun WatchHomeScreen(
         val barTabs = WatchHomeNavTab.barTabs(coreConfig, tabs)
         val moreTabs = tabs.drop(barTabs.size)
         val currentTab = viewModel.selectedTab.value?.takeIf { it in tabs }
-            ?: viewModel.launchTab(barTabs).also { viewModel.selectedTab.value = it }
+            ?: viewModel.launchTab(barTabs, watches).also { viewModel.selectedTab.value = it }
         val pebbleNavHostController = navControllers[currentTab]!!
 
         LaunchedEffect(Unit) {
@@ -259,7 +209,6 @@ fun WatchHomeScreen(
                         delay(50)
                         viewModel.disableNextTransitionAnimation.value = false
                     }
-                    viewModel.setCanGoBack(pebbleNavHostController.previousBackStackEntry != null)
                 }
             pebbleNavHostController.addOnDestinationChangedListener(listener)
             onDispose {
@@ -284,7 +233,6 @@ fun WatchHomeScreen(
             }
         }
         val snackbarHostState = remember { SnackbarHostState() }
-        val libPebble = rememberLibPebble()
         LaunchedEffect(Unit) {
             scope.launch {
                 libPebble.userFacingErrors.collect { error ->
@@ -313,7 +261,7 @@ fun WatchHomeScreen(
                 },
                 dismissButton = {
                     TextButton(onClick = deepLinkHandler::dismissPendingBootConfig) {
-                        Text("Cancel")
+                        Text(stringResource(UtilRes.string.cancel))
                     }
                 },
             )
@@ -331,12 +279,12 @@ fun WatchHomeScreen(
                 },
                 confirmButton = {
                     TextButton(onClick = { deepLinkHandler.confirmPendingLanguagePack(pending) }) {
-                        Text("Install")
+                        Text(stringResource(UtilRes.string.install))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = deepLinkHandler::dismissPendingLanguagePack) {
-                        Text("Cancel")
+                        Text(stringResource(UtilRes.string.cancel))
                     }
                 },
             )
@@ -345,21 +293,18 @@ fun WatchHomeScreen(
         pendingFirmwareSideload?.let { pending ->
             AlertDialog(
                 onDismissRequest = deepLinkHandler::dismissPendingFirmwareSideload,
-                title = { Text("Sideload firmware?") },
+                title = { Text(stringResource(Res.string.watch_home_sideload_firmware_title)) },
                 text = {
-                    Text(
-                        "Install ${pending.fileName} on every connected watch? Only install " +
-                                "firmware from sources you trust."
-                    )
+                    Text(stringResource(Res.string.watch_home_sideload_firmware_message, pending.fileName))
                 },
                 confirmButton = {
                     TextButton(onClick = { deepLinkHandler.confirmPendingFirmwareSideload(pending) }) {
-                        Text("Install")
+                        Text(stringResource(UtilRes.string.install))
                     }
                 },
                 dismissButton = {
                     TextButton(onClick = deepLinkHandler::dismissPendingFirmwareSideload) {
-                        Text("Cancel")
+                        Text(stringResource(UtilRes.string.cancel))
                     }
                 },
             )
@@ -382,6 +327,7 @@ fun WatchHomeScreen(
                         is PebbleNavBarRoutes.LockerAppRoute -> WatchHomeNavTab.WatchFaces
                         is PebbleNavBarRoutes.AppstoreSettingsRoute -> WatchHomeNavTab.WatchFaces
                         is PebbleNavBarRoutes.WatchesRoute -> WatchHomeNavTab.Watches
+                        is PebbleNavBarRoutes.WatchSettingsCategoryRoute -> WatchHomeNavTab.Settings
                         else -> null
                     }
                     if (tab != null) {
@@ -400,18 +346,8 @@ fun WatchHomeScreen(
                 }
             }
         }
-        val params by viewModel.paramsFlow.collectAsState(Params())
         val settings: Settings = koinInject()
 
-        val watchesFlow = remember {
-            libPebble.watches
-                .map { it.sortedWith(PebbleDeviceComparator) }
-        }
-        val watches by watchesFlow.collectAsState(
-            initial = libPebble.watches.value.sortedWith(
-                PebbleDeviceComparator
-            )
-        )
         var hasSeenWatchOnboarding by remember { mutableStateOf(settings.hasSeenWatchOnboarding())}
         var hasSeenPermissionsIntro by remember { mutableStateOf(settings.hasSeenPermissionsIntro()) }
         var startingOnboarding = false
@@ -430,112 +366,19 @@ fun WatchHomeScreen(
                 settings.setHasSeenPermissionsIntro(true)
             })
         }
+        val chatAvailability by libPebble.chatAvailability.collectAsState()
+        var showChatSetup by remember { mutableStateOf(false) }
+        if (!startingOnboarding && hasSeenPermissionsIntro && !settings.hasSeenChatSetup() &&
+            platform == Platform.IOS && chatAvailability.needsShortcutSetup
+        ) {
+            settings.setHasSeenChatSetup(true)
+            showChatSetup = true
+        }
+        if (showChatSetup) {
+            ChatSetupDialog(onDismissRequest = { showChatSetup = false })
+        }
 
         Scaffold(
-            topBar = {
-                Crossfade(
-                    modifier = Modifier.animateContentSize(),
-                    targetState = params.searchState?.show == true,
-                    label = "Search"
-                ) { showSearch ->
-                    val focusRequester = remember { FocusRequester() }
-                    val focusManager = LocalFocusManager.current
-                    val keyboardController = LocalSoftwareKeyboardController.current
-                    val onSearchDone = {
-                        params.searchState?.typing = false
-                        keyboardController?.hide()
-                        focusManager.clearFocus()
-                    }
-                    if (showSearch) {
-                        LaunchedEffect(focusRequester) {
-                            // Only grab focus for a freshly-opened search bar; returning here with
-                            // a live query must not re-open the keyboard.
-                            if (params.searchState?.query.isNullOrEmpty()) {
-                                focusRequester.requestFocus()
-                            }
-                        }
-                        TopSearchBar(
-                            state = rememberSearchBarState(),
-                            inputField = {
-                                SearchBarDefaults.InputField(
-                                    query = params.searchState?.query ?: "",
-                                    onQueryChange = {
-                                        params.searchState?.query = it
-                                        params.searchState?.typing = true
-                                    },
-                                    onSearch = {
-                                        onSearchDone()
-                                    },
-                                    expanded = false,
-                                    onExpandedChange = { },
-                                    placeholder = { Text("Search") },
-                                    modifier = Modifier.focusRequester(focusRequester),
-                                    trailingIcon = {
-                                        IconButton(onClick = {
-                                            params.searchState?.show = false
-                                            params.searchState?.query = ""
-                                        }) {
-                                            Icon(
-                                                Icons.Outlined.Close,
-                                                contentDescription = "Clear search"
-                                            )
-                                        }
-                                    },
-                                    leadingIcon = {
-                                        IconButton(onClick = onSearchDone) {
-                                            Icon(
-                                                Icons.Outlined.Search,
-                                                contentDescription = "Search"
-                                            )
-                                        }
-                                    },
-                                )
-                            },
-                        )
-                    } else {
-                        TopAppBar(
-                            navigationIcon = {
-                                AnimatedVisibility(
-                                    visible = params.canGoBack,
-                                    enter = fadeIn() + expandHorizontally(),
-                                    exit = fadeOut() + shrinkHorizontally()
-                                ) {
-                                    IconButton(onClick = {
-                                        if (overrideGoBack.subscriptionCount.value > 0) {
-                                            overrideGoBack.tryEmit(Unit)
-                                        } else {
-                                            pebbleNavHostController.popBackStack()
-                                        }
-                                    }) {
-                                        Icon(
-                                            Icons.AutoMirrored.Default.ArrowBack,
-                                            contentDescription = stringResource(coreapp.util.generated.resources.Res.string.back)
-                                        )
-                                    }
-                                }
-                            },
-                            title = {
-                                Text(
-                                    text = params.title,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontSize = 28.sp,
-                                    maxLines = 1,
-                                )
-                            },
-                            actions = {
-                                params.actions(this)
-                                if (params.searchState != null) {
-                                    TopBarIconButtonWithToolTip(
-                                        onClick = { params.searchState?.show = true },
-                                        icon = Icons.Filled.Search,
-                                        description = "Search",
-                                    )
-                                }
-                            }
-                        )
-                    }
-                }
-            },
             bottomBar = {
                 fun selectTab(route: WatchHomeNavTab) {
                     if (viewModel.selectedTab.value == route) {
@@ -630,7 +473,7 @@ fun WatchHomeScreen(
                                 }
                             },
                             label = {
-                                Text("More", fontSize = 9.sp, color = color, maxLines = 1)
+                                Text(stringResource(Res.string.watch_home_more), fontSize = 9.sp, color = color, maxLines = 1)
                             },
                             colors = NavigationBarItemDefaults.colors(
                                 indicatorColor = Color.Transparent
@@ -641,15 +484,50 @@ fun WatchHomeScreen(
             },
             snackbarHost = { SnackbarHost(snackbarHostState) },
         ) { windowInsets ->
-            val topBarParams = remember(pebbleNavHostController) {
-                TopBarParams(
-                    searchAvailable = { viewModel.setSearchState(it) },
-                    actions = { viewModel.setActions(it) },
-                    title = { viewModel.setTitle(it) },
-                    overrideGoBack = overrideGoBack,
-                    showSnackbar = { scope.launch { snackbarHostState.showSnackbar(message = it) } },
-                    scrollToTop = scrollToTopFlow,
-                )
+            val currentEntry by pebbleNavHostController.currentBackStackEntryAsState()
+            val screen: @Composable (NavBackStackEntry, @Composable (TopBarParams) -> Unit) -> Unit = { entry, content ->
+                // We'll probably move the top bar completely to each screen in the future - but
+                // that is a big change so that is not done yet
+                val topBar = remember(entry) { ScreenTopBarState() }
+                val topBarParams = remember(entry) {
+                    TopBarParams(
+                        searchAvailable = { topBar.searchState = it },
+                        actions = { topBar.actions = it },
+                        title = { topBar.title = it },
+                        overrideGoBack = overrideGoBack,
+                        showSnackbar = { scope.launch { snackbarHostState.showSnackbar(message = it) } },
+                        scrollToTop = scrollToTopFlow,
+                    )
+                }
+                // Must not depend on the stack's current top: a predictive back composes the revealed entry before popping.
+                val canGoBack = entry.destination.id != pebbleNavHostController.graph.startDestinationId
+                val isCurrent = currentEntry == entry
+                val searchShown = topBar.searchState?.show == true
+                BackHandler(enabled = isCurrent && searchShown) {
+                    topBar.searchState?.show = false
+                    topBar.searchState?.query = ""
+                }
+                BackHandler(enabled = isCurrent && !searchShown && !canGoBack) {
+                    if (!moveCurrentTaskToBackground(rootBackUiContext)) {
+                        coreNav.goBack()
+                    }
+                }
+                Column {
+                    ScreenTopBar(
+                        state = topBar,
+                        canGoBack = canGoBack,
+                        onBack = {
+                            if (overrideGoBack.subscriptionCount.value > 0) {
+                                overrideGoBack.tryEmit(Unit)
+                            } else {
+                                pebbleNavHostController.popBackStack()
+                            }
+                        },
+                    )
+                    Box(Modifier.weight(1f)) {
+                        content(topBarParams)
+                    }
+                }
             }
             // CoreNav scoped to the inner NavHost: locker pages open inside the tab, so the
             // chrome's bottom NavigationBar stays visible. Anything else delegates to the
@@ -701,10 +579,11 @@ fun WatchHomeScreen(
                 }
             }
 
-            val effectiveInsets = androidx.compose.foundation.layout.PaddingValues(
+            // Screens draw their own top bar, including the status bar inset.
+            val effectiveInsets = PaddingValues(
                 start = windowInsets.calculateStartPadding(LocalLayoutDirection.current),
                 end = windowInsets.calculateEndPadding(LocalLayoutDirection.current),
-                top = windowInsets.calculateTopPadding(),
+                top = 0.dp,
                 bottom = if (imeVisible) 0.dp else windowInsets.calculateBottomPadding(),
             )
             // Wrap each tab's NavHost in SaveableStateHolder to preserve state
@@ -714,18 +593,7 @@ fun WatchHomeScreen(
                     startDestination = currentTab.route,
                     modifier = Modifier.padding(effectiveInsets),
                 ) {
-                    addNavBarRoutes(navBarNav, topBarParams, viewModel)
-                }
-                // Handle back button when search bar is visible
-                // Placed AFTER NavHost so it registers later and takes priority
-                BackHandler(enabled = params.searchState?.show == true) {
-                    params.searchState?.show = false
-                    params.searchState?.query = ""
-                }
-                BackHandler(enabled = params.searchState?.show != true && !params.canGoBack) {
-                    if (!moveCurrentTaskToBackground(rootBackUiContext)) {
-                        coreNav.goBack()
-                    }
+                    addNavBarRoutes(navBarNav, screen, viewModel)
                 }
             }
         }
@@ -806,34 +674,5 @@ fun WatchHomePreview() {
         val viewModel: WatchHomeViewModel = koinInject()
         viewModel.selectedTab.value = WatchHomeNavTab.Watches
         WatchHomeScreen(NoOpCoreNav)
-    }
-}
-
-@Composable
-fun TopBarIconButtonWithToolTip(
-    onClick: () -> Unit,
-    icon: ImageVector,
-    description: String,
-    enabled: Boolean = true,
-    badge: @Composable BoxScope.() -> Unit = {},
-) {
-    val tooltipState = remember { TooltipState(isPersistent = false) }
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-        tooltip = {
-            PlainTooltip {
-                Text(description)
-            }
-        },
-        state = tooltipState
-    ) {
-        IconButton(onClick = onClick, enabled = enabled) {
-            BadgedBox(badge = badge) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = description
-                )
-            }
-        }
     }
 }

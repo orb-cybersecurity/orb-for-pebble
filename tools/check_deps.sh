@@ -6,7 +6,7 @@
 # library looks like any other; this looks at what Gradle actually resolved.
 set -eu
 
-forbidden='io\.github\.coredevices\.(speex|haversine)|io\.github\.mirzemehdi:kmpnotifier|dev\.gitlive:firebase|com\.google\.firebase|com\.google\.android\.(gms|play|libraries\.identity)|com\.mixpanel'
+forbidden='io\.github\.coredevices\.(speex|haversine|kable)|io\.github\.mirzemehdi:kmpnotifier|dev\.gitlive:firebase|com\.google\.firebase|com\.google\.android\.(gms|play|libraries\.identity)|com\.mixpanel'
 
 deps=$(cd mobileapp && ./gradlew --offline -q --no-daemon :androidApp:dependencies --configuration releaseRuntimeClasspath)
 found=$(printf '%s\n' "$deps" | grep -E "$forbidden" | grep -vE -- "-> project '?:" || true)

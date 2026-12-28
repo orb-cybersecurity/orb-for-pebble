@@ -10,6 +10,7 @@ import coredevices.CoreBackgroundSync
 import coredevices.coreapp.util.FileLogWriter
 import coredevices.coreapp.util.generateDeviceSummaryPlatformDetails
 import coredevices.pebble.PebbleAppDelegate
+import coredevices.pebble.watchesOrEmpty
 import coredevices.util.CompanionDevice
 import coredevices.util.CoreConfigFlow
 import coredevices.util.PermissionRequester
@@ -23,7 +24,7 @@ import io.rebble.libpebblecommon.connection.KnownPebbleDevice
 import io.rebble.libpebblecommon.connection.LibPebble
 import io.rebble.libpebblecommon.util.getTempFilePath
 import io.rebble.libpebblecommon.permissions.byApp
-import io.rebble.libpebblecommon.plugin.WatchSettingsPlugin
+import io.rebble.libpebblecommon.plugin.BuiltInPlugins
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.IO
@@ -38,6 +39,9 @@ import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
 import kotlinx.io.readByteArray
+import coreapp.composeapp.generated.resources.Res
+import coreapp.composeapp.generated.resources.bug_report_error_unexpected
+import org.jetbrains.compose.resources.getString
 import org.koin.mp.KoinPlatform
 import size
 import kotlin.time.Clock
@@ -75,7 +79,7 @@ class BugReportProcessor(
 ) {
     private val logger = Logger.withTag("BugReportProcessor")
 
-    private fun getPKJSSummary(): String {
+    private suspend fun getPKJSSummary(): String {
         return try {
             pebbleAppDelegate.getPKJSSessions()
         } catch (e: Exception) {
@@ -117,7 +121,7 @@ class BugReportProcessor(
                     DocumentAttachment(
                         fileName = "watch-logs.txt",
                         mimeType = "text/plain",
-                        source = SystemFileSystem.source(logFile).buffered(),
+                        source = { SystemFileSystem.source(logFile).buffered() },
                         size = logFile.size(),
                     )
                 )
@@ -135,7 +139,7 @@ class BugReportProcessor(
                     DocumentAttachment(
                         fileName = "core-dump-unencrypted.bin",
                         mimeType = null,
-                        source = SystemFileSystem.source(coreDumpFile).buffered(),
+                        source = { SystemFileSystem.source(coreDumpFile).buffered() },
                         size = coreDumpFile.size(),
                     )
                 )
@@ -188,7 +192,7 @@ class BugReportProcessor(
                 state.tryEmit(createReportFile(params, state))
             } catch (e: Exception) {
                 logger.e(e) { "Unhandled exception in bug report processing" }
-                state.tryEmit(BugReportState.Failed("An unexpected error occurred"))
+                state.tryEmit(BugReportState.Failed(getString(Res.string.bug_report_error_unexpected)))
             }
         }
         return state
@@ -207,7 +211,7 @@ class BugReportProcessor(
         val attachments = gatherAttachments(params, state) + DocumentAttachment(
             fileName = "full_logs.txt",
             mimeType = "text/plain",
-            source = SystemFileSystem.source(logs).buffered(),
+            source = { SystemFileSystem.source(logs).buffered() },
             size = logs.size(),
         )
         // A zip file holding all the attachments and the summary.
@@ -218,7 +222,7 @@ class BugReportProcessor(
         val localAttachments = attachments + DocumentAttachment(
             fileName = "summary.json",
             mimeType = "application/json",
-            source = sourceFromByteArray(summaryByteArray),
+            source = { sourceFromByteArray(summaryByteArray) },
             size = summaryByteArray.size.toLong(),
         )
         writeBugReportZip(bugReportFile, params.userMessage, localAttachments)
@@ -244,7 +248,7 @@ class BugReportProcessor(
             DocumentAttachment(
                 fileName = "screen-context.json",
                 mimeType = "application/json",
-                source = sourceFromByteArray(screenContextByteArray),
+                source = { sourceFromByteArray(screenContextByteArray) },
                 size = screenContextByteArray.size.toLong(),
             )
         )
@@ -259,7 +263,7 @@ class BugReportProcessor(
     }
 
     suspend fun pebbleScreenContext(): String {
-        val watches = libPebble.watches.value.sortedByDescending {
+        val watches = libPebble.watchesOrEmpty().sortedByDescending {
             when (it) {
                 is KnownPebbleDevice -> it.lastConnected.epochSeconds
                 else -> 0
@@ -311,7 +315,7 @@ class BugReportProcessor(
     }
 
     private suspend fun watchSettingsChangesByApps(): String = buildString {
-        val changes = libPebble.pluginActionLog(WatchSettingsPlugin.BUILT_IN_WATCH_SETTINGS_UUID).first()
+        val changes = libPebble.pluginActionLog(BuiltInPlugins.WATCH_SETTINGS).first()
         val titles = libPebble.getAllLockerBasicInfo().first().associate { it.id to it.title }
         appendLine("Watch settings changed by apps (newest first):")
         if (changes.isEmpty()) appendLine("  none")
@@ -335,7 +339,7 @@ internal suspend fun writeBugReportZip(file: Path, description: String, attachme
             zip.addEntry(ZipEntry("problem-description.txt"), { source.readByteArray() })
         }
         attachments.forEach { attachment ->
-            attachment.source.use { source ->
+            attachment.source().use { source ->
                 zip.addEntry(ZipEntry(attachment.fileName), { source.readByteArray() })
             }
         }

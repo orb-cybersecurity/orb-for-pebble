@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.content.ContextCompat
 import co.touchlab.kermit.Logger
-import coredevices.util.CoreConfigFlow
 import io.rebble.libpebblecommon.connection.ActiveDevice
 import io.rebble.libpebblecommon.connection.LibPebble
 import kotlinx.coroutines.GlobalScope
@@ -20,7 +19,6 @@ import kotlinx.coroutines.flow.onEach
 
 class PebbleBackgroundManager(
     private val context: Context,
-    private val coreConfigFlow: CoreConfigFlow,
     private val libPebble: LibPebble,
 ) {
     companion object {
@@ -48,12 +46,10 @@ class PebbleBackgroundManager(
 
     fun monitorToStartBackground() {
         combine(
-            coreConfigFlow.flow,
             libPebble.bluetoothEnabled,
             libPebble.watches,
-        ) { config, btState, watches ->
-            config.androidForegroundServiceForWatchConnectionV2 &&
-                btState.enabled() &&
+        ) { btState, watches ->
+            btState.enabled() &&
                 watches.any { it is ActiveDevice }
         }
             .distinctUntilChanged()

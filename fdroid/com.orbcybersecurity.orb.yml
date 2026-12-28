@@ -1,59 +1,31 @@
-# Draft build recipe for F-Droid's fdroiddata repository. Kept here so it is reviewed and
-# tested with the code; the copy that counts is the one merged into fdroiddata.
+AntiFeatures:
+  NonFreeNet:
+    en-US: The watchapp stores, timeline icons and dictation with a Rebble
+      subscription use web services of Core Devices and Rebble, searches in the Rebble
+      store are answered by Algolia, and firmware and language packs for Core's watches
+      are downloaded from GitHub. Pairing, notifications, calendar, music, health,
+      sideloaded apps and weather from a phone weather app work without them.
+  Tracking:
+    en-US: Orb checks for new firmware and language packs without asking first. To look
+      for app updates, it also sends the store IDs of installed watchapps to the stores
+      they came from.
 Categories:
   - Connectivity
-  - Sports & Health
+  - Health Manager
+  - Notification
 License: GPL-3.0-only
 AuthorName: Orb Cybersecurity
 SourceCode: https://github.com/orb-cybersecurity/orb-for-pebble
 IssueTracker: https://github.com/orb-cybersecurity/orb-for-pebble/issues
-Changelog: https://github.com/orb-cybersecurity/orb-for-pebble/tree/main/fastlane/metadata/android/en-US/changelogs
+Changelog: https://github.com/orb-cybersecurity/orb-for-pebble/releases
 
 AutoName: Orb
 
 RepoType: git
 Repo: https://github.com/orb-cybersecurity/orb-for-pebble.git
+Binaries: https://github.com/orb-cybersecurity/orb-for-pebble/releases/download/%v/orb-%v.apk
 
 Builds:
-  - versionName: 1.18.0.1-orb1
-    versionCode: 118000011
-    commit: 1.18.0.1-orb1
-    subdir: mobileapp/androidApp
-    submodules: true
-    gradle:
-      - yes
-    prebuild: python3 ../../apply.py
-    scandelete:
-      - third_party/kotlin-speex/library/build.gradle.kts
-      - third_party/kotlin-speex/library/test-data
-    ndk: r28b
-
-  - versionName: 1.18.0.1-orb2
-    versionCode: 118000012
-    commit: 1.18.0.1-orb2
-    subdir: mobileapp/androidApp
-    submodules: true
-    gradle:
-      - yes
-    prebuild: python3 ../../apply.py
-    scandelete:
-      - third_party/kotlin-speex/library/build.gradle.kts
-      - third_party/kotlin-speex/library/test-data
-    ndk: r28b
-
-  - versionName: 2.0.0-orb1
-    versionCode: 200000001
-    commit: 2.0.0-orb1
-    subdir: mobileapp/androidApp
-    submodules: true
-    gradle:
-      - yes
-    prebuild: python3 ../../apply.py
-    scandelete:
-      - third_party/kotlin-speex/library/build.gradle.kts
-      - third_party/kotlin-speex/library/test-data
-    ndk: r28b
-
   - versionName: 2.0.0-orb2
     versionCode: 200000002
     commit: 2.0.0-orb2
@@ -67,35 +39,43 @@ Builds:
       - third_party/kotlin-speex/library/test-data
     ndk: r28b
 
+  - versionName: 2.2.0.5-orb1
+    versionCode: 202000051
+    commit: 2.2.0.5-orb1
+    subdir: mobileapp/androidApp
+    submodules: true
+    gradle:
+      - yes
+    prebuild: python3 ../../apply.py
+
+AllowedAPKSigningKeys: 2e3e6c81aa66f5f11ac8d4cbe369e5ec7e98019ef0f4aaa5259c0c1421154621
+
 MaintainerNotes: |-
-  The repository holds no copy of Core's source. mobileapp/ is Core's repository as a
-  submodule, pinned to a release tag, and apply.py turns it into Orb: it copies overlay/ over
-  the checkout and makes a list of small edits, each asserting how often it matched, and checks
-  every upstream file it replaces against a recorded hash. A Core change that needs a human
-  look therefore fails the build instead of slipping through.
+  The repository holds no copy of Core's source. mobileapp/ is Core's
+  repository as a submodule, pinned to a release tag. apply.py turns it into
+  Orb. It copies overlay/ over the checkout and makes a list of small edits,
+  each asserting how often it matched, and checks every upstream file it
+  replaces against a recorded hash. So a change by Core that needs a human
+  look fails the build.
 
-  Orb removes the code that needs Google services or a Core account rather than stubbing it, so
-  no Firebase, Google or analytics library is in the build (tools/check_deps.sh checks the release
-  dependencies).
+  The code that needs Google services or a Core account is removed, so no
+  Firebase, Google or analytics library is in the build. tools/check_deps.sh
+  checks the release dependencies and tools/check_apk.py the APK.
 
-  Speex, which decodes dictation audio from the watch, is built from source
-  (third_party/kotlin-speex, the commit Core published) with NDK r28b, in place of Core's
-  prebuilt AAR. scandelete removes that project's own build file, which Orb does not use, and
-  its test recording.
+  The 2.0.0-orb2 build compiles Speex with NDK r28b. Its scandelete
+  removes the unused build file and test data in third_party/kotlin-speex.
+  In 2.2.0.5-orb1 the decoder for dictation audio from the watch is Kotlin
+  source in overlay/orb/speex. This build compiles no native code.
 
-  Cleartext web traffic is blocked for Orb, watchapps and their settings pages.
-  The off-by-default LAN developer server uses an unencrypted local connection.
-  Web connections trust system CAs only. Firmware offers refuse downgrades; an explicit
-  hidden version pin can downgrade with manual installation only. Android backup
-  copies whole databases (including notification history, network usage and plugin-action
-  history), app settings including the Rebble sign-in, and all of files/pbw/ (store and
-  sideloaded PBWs plus extracted PKJS) through encrypted backup services or device transfer.
-  Files in cache/, including logs, and plugin encryption keys are excluded. Backups may
-  exceed a service's quota. Recovery watches can install normal firmware regardless of the
-  recovery version. Classic PebbleKit is removed; phone apps need PebbleKit 2.
+  Kable, the Bluetooth library, comes from Maven Central. Core's fork of it is
+  on Core's own Maven server and changes only the iOS part, so apply.py
+  removes that server from the build.
+
+  SEND_SMS is for the Chat app on the watch. Orb asks for it only in Chat's
+  settings, and a message can go only to a contact listed there.
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^[0-9.]+-orb[0-9]+$
 UpdateCheckData: version.properties|versionCode=(\d+)|.|versionName=(.+)
-CurrentVersion: 2.0.0-orb2
-CurrentVersionCode: 200000002
+CurrentVersion: 2.2.0.5-orb1
+CurrentVersionCode: 202000051

@@ -1,0 +1,7 @@
+- Based on Core 2.2.0.5, without its new analytics.
+- Seven more languages. Texts that Orb changed stay in English.
+- Weather now comes from a phone app. It needs Android 13+ and is off by default.
+- Chat on the watch can send text messages, only to contacts listed in Chat's settings.
+- New installs from the language pack list update by themselves. A setting stops it.
+- Each watchapp's settings page has its own storage.
+- A permanent notification shows while a watch is connected or connecting.

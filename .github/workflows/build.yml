@@ -1,4 +1,4 @@
-# Full build. It needs the Android SDK, the NDK and a large Gradle cache, so it runs on the
+# Full build. It needs the Android SDK and a large Gradle cache, so it runs on the
 # maintainer's own runner (labels self-hosted, orb-android). Only pushes
 # to this repository trigger it, never pull requests, so code from forks does not run on that
 # machine.
@@ -31,9 +31,27 @@ jobs:
       - name: Run Orb's unit tests
         working-directory: mobileapp
         run: ./gradlew :pebble:testAndroidHostTest --tests 'coredevices.pebble.firmware.GitHubFirmwareTest' --no-daemon
+      - name: Test the voice decoder and the size checks in front of it
+        working-directory: mobileapp
+        run: ./gradlew :speex:testAndroidHostTest :libpebble3:testAndroidHostTest --tests 'io.rebble.libpebblecommon.voice.*' --no-daemon
+      - name: Test the settings of every WebView and what follows when its renderer process dies
+        working-directory: mobileapp
+        run: ./gradlew :pebble:testAndroidHostTest --tests 'coredevices.pebble.config.WebView*' :composeApp:testAndroidHostTest --tests 'coredevices.coreapp.WebViewCallsTest' --no-daemon
+      - name: Test that sign-in pages stay in their own process and leave nothing behind
+        working-directory: mobileapp
+        run: ./gradlew :pebble:testAndroidHostTest --tests 'coredevices.pebble.config.WebSignIn*' :util:testAndroidHostTest --tests 'coredevices.util.WebPageLeftoversTest' --no-daemon
+      - name: Test what scripts can call in the app
+        working-directory: mobileapp
+        run: |
+          ./gradlew :libpebble3:testAndroidHostTest --tests 'io.rebble.libpebblecommon.js.*' --tests '*PluginRequestsTest' --no-daemon
+          ./gradlew :composeApp:testAndroidHostTest --tests 'coredevices.coreapp.BridgeInventoryTest' --no-daemon
+      - name: Fuzz the parsers of what a watch sends and of the files Orb opens
+        run: GRADLE_ARGS=--no-daemon tools/fuzz.sh 60
       - name: Build the release APK
         working-directory: mobileapp
         run: ./gradlew :androidApp:assembleRelease --no-daemon --stacktrace
+      - name: Check that weather comes only from the phone
+        run: python3 tools/test_phone_weather.py
       - name: Check the release dependencies
         run: tools/check_deps.sh
       - name: Check the APK for Google and binary-only code

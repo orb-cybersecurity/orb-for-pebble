@@ -1,65 +1,99 @@
 # What is different from Core's app
 
+Orb follows Core's Pebble app where it can. It uses GrapheneOS components or free
+and open-source alternatives in place of Google services and libraries. Where
+there is no free replacement, Orb leaves the feature out. Orb follows the look
+of GrapheneOS apps and respects the system's permission switches and scopes.
+When Android versions differ, support for GrapheneOS comes first.
+
 ## Removed
 
-- Firebase sign-in, Firestore, Storage, Crashlytics and Cloud Messaging;
-  Google sign-in; and Google Play in-app updates.
-- Core accounts and features that require them: submitting bug reports to Core
-  and its support chat, battery history, messaging app developers through Core's
-  store, and cloud speech recognition. Their code is removed, not hidden. Bug
-  reports can still be saved and shared as files.
-- Both Mixpanel collectors, Firebase user linkage, process-exit analytics,
-  and Core's watch analytics and Memfault diagnostics uploads.
+- Google Play services, Play Core, in-app updates through Google Play, Google's
+  data transport library and Google sign-in.
+- Firebase sign-in, Firestore, Storage, Crashlytics and Cloud Messaging.
+- Core accounts, support chat, bug reports to Core, battery history, messages to
+  developers through Core's store and cloud speech recognition. Orb removes the
+  code for these features. You can still save and share a bug report as a file.
+  See [Using Orb without a Core account](no-account.md).
+- Usage analytics sent to Core's server through the Mixpanel library, Firebase
+  user linkage, process-exit analytics, watch analytics and Memfault diagnostics
+  uploads. Orb has no ad or data-broker analytics.
 - The Cactus speech engine, distributed only as a prebuilt binary.
-- Support for Core's Index 01 ring. Its radio library is closed source, so Orb
-  removes the ring's code entirely and has no plans to support the ring.
+- Support for Core's Index 01 ring. Its radio library is closed source. Orb
+  omits the ring code and has no plans to support it.
 - The health library's Google Fit fallback. Health Connect remains available
   where the phone supports it.
 - The link to Core's getting-started guide, which describes Core's app.
 - Classic PebbleKit, the original API for phone apps. Phone apps need PebbleKit 2.
-- Core's test hooks for adb, which let a shell user attach an emulated watch,
-  start the developer connection or change any setting, and a Bluetooth pairing
-  logger that wrote pairing keys into the shared logs.
+- The Bluetooth pairing logger and the adb test commands for attaching an
+  emulated watch, starting the developer connection and changing settings.
+- Pictures specified by web address in sideloaded watchapps. Opening the app
+  list makes no request to those servers. Store apps keep their pictures.
 
 ## Replaced
 
-- **Links and files from other apps:** Orb asks before acting on them. A Rebble sign-in
-  link must use https and names the server it would switch to; watchapps and language
-  packs are named before anything is installed, and a watchapp that would replace an
-  installed one says so.
-- **Locker:** Core keeps the list of your store apps in its cloud under a Core
-  account. Orb keeps it on the phone. Signed in to Rebble, Orb brings in your
-  Rebble locker. A sync refreshes apps from the store they came from and never
-  removes an installed app.
-- **Backup:** Android copies the whole databases, including notification history,
-  per-app network usage and plugin-action history; app settings including the Rebble
-  sign-in; and everything in `files/pbw/` (store and sideloaded PBWs and extracted
-  PKJS files). Files in `cache/`, including logs, are excluded. These backups can
-  exceed a backup service's quota. They go only to backup services that encrypt on
-  the phone, or in a device-to-device transfer such as Seedvault's. Core's rules only excluded
-  Firebase's files.
-- **Firmware updates for Core watches:** Orb uses Core's public GitHub releases
-  because Core's update server requires an account. Older Pebble watches still
-  update through Rebble. A version can be pinned under Settings → Debug after
-  enabling "Show debug options".
-- **PebbleKit 2 companions:** Watch data and app control require a stored PebbleKit2
-  declaration and allowed access. Queries return nothing until the companion is
-  allowed: by the user, automatically for watchapps built before permissions unless
-  "Ask before older apps use other permissions" is on, or with "Ask before apps use
-  permissions" set to "Never". Observers can see that connected watches, the running
-  watchapp, or companion access changed; no watch, app, companion or serial is
-  revealed.
-- **Dictation:** Orb uses the phone's selected speech recognition service.
-  System/offline dictation is not yet available on GrapheneOS. Rebble dictation
-  works with a Rebble subscription; select a Rebble mode in speech settings.
-  Other Android systems need Android 13 or newer and a recognizer app that accepts recorded audio for system dictation.
+- **Links and files from other apps.** Orb asks before acting on them. A Rebble
+  sign-in link must use HTTPS and names the server it would switch to. Orb names
+  watchapps and language packs before installing them and tells you when a
+  watchapp would replace one you already have.
+- **Text messages from the watch.** Chat sends SMS through the phone. Core
+  requests SMS permission with the other permissions. Orb asks only in Chat's settings.
+  It copies starred contacts to the watch only with your permission and sends
+  messages only to contacts listed in Chat's settings.
+- **Locker.** Core keeps your list of store apps in its cloud. Orb keeps it on
+  the phone and imports your Rebble locker when you sign in to Rebble. A sync
+  refreshes each app from its original store and never removes an installed app.
+- **Backup.** Core's rules excluded only Firebase files. Orb allows backup
+  services that encrypt on the phone and direct device transfers such as
+  Seedvault's. Android copies whole databases, including health data, notification history,
+  per-app network usage and plugin actions. It also copies settings including
+  the Rebble sign-in and all of `files/pbw/` (store and sideloaded PBWs and
+  extracted PKJS files). It skips `cache/`, including logs. The backup may
+  exceed your service's quota. See [moving to another phone](no-account.md#gone-with-a-workaround).
+- **Weather.** Core's app uses its own weather service. Orb takes
+  [weather from a phone app](network.md#weather).
+  Backups include place names and coordinates rounded to one decimal place.
+  After a restore, turn weather on again.
+- **Language pack updates.** Core updates packs to the catalog version even
+  when installed from a file and has no switch for this. Orb updates only packs
+  installed from its list. Installing a file stops updates for that watch.
+  **Update Language Packs Automatically** is on by default. You can turn it off.
+  A watch reports only the language and version. See
+  [how Orb identifies packs](no-account.md#never-needed-an-account).
+- **Firmware updates.** Core's update server requires an account, so Orb reads
+  Core's public GitHub releases. Original Pebbles still update through Rebble.
+- **PebbleKit 2 companions.** Access to watch data and app control requires a
+  stored declaration and a grant. Queries return nothing until you allow access
+  or Orb grants it automatically. For watchapps built before Pebble had
+  permissions, Orb grants access unless **Ask before older apps use other
+  permissions** is on. It also grants access when **Ask before apps use
+  permissions** is set to **Never**. Observers learn when the connected
+  watches, running watchapp or companion access change. They get no watch,
+  app, companion or serial number. [Internet and location](network.md#watchapp-permissions)
+  have separate rules.
+- **Dictation.** Orb passes the watch's recording to your chosen speech
+  recognizer without opening the phone's microphone. You can also choose
+  [Rebble dictation](installing.md#dictation) with a subscription.
 
-For Core watches running normal firmware, Orb selects the newest non-draft,
-non-prerelease firmware newer than the installed version, checking the watch board,
-published SHA-256 digest,
-download hash, manifest board and version, and CRCs. If a release fails these
-checks, it tries the next older eligible release. Automatic and offered updates refuse
-firmware older than normal running firmware. Recovery firmware can take a normal
-release regardless of its recovery version. An explicit hidden version pin may
-downgrade, but is never installed automatically. Original Pebble firmware must match Rebble’s
-published SHA-256 too.
+## Firmware checks
+
+For Core watches running normal firmware, Orb looks for the latest release
+above the installed version. It skips drafts and prereleases and downloads
+only from GitHub's hosts. Orb checks the target board, the download against
+the published SHA-256, the manifest's board and version, and the CRCs. If any
+check fails, Orb tries the next older eligible release. Original Pebble
+firmware must match Rebble's SHA-256 too.
+
+Orb never offers or automatically installs a downgrade over normal firmware.
+Recovery firmware can take a normal release regardless of the recovery version.
+To pin a version on a Core watch, enable **Show debug options** and open
+**Settings → Debug**. A pin allows a downgrade only by manual installation.
+
+## Languages and notifications
+
+Orb has Core's eight languages. Text that Orb added or changed appears in
+English in all eight.
+
+Like Core's app, Orb shows a permanent notification while a watch is connected
+or connecting. Android needs it to keep the connection in the background.
+You can turn off that notification channel in Android's settings.
