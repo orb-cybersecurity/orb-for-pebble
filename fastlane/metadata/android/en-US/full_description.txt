@@ -1,6 +1,8 @@
-<p>Orb is an unofficial build of the Pebble companion app by Core Devices, for phones without Google Play services. GrapheneOS is the primary target. It is Core's app with the Google and binary-only parts removed and as little else changed as possible.</p>
+<p>Orb is an unofficial build of the Pebble companion app by Core Devices, for phones without Google Play services. GrapheneOS is the primary target. It is based on Core's app with runtime privacy and hardening.</p>
 
 <p>Orb keeps the features of Core's app that don't need a Core account, for Pebble watches old and new.</p>
+
+<p>A watchapp or watchface is code. Install only what you trust.</p>
 
 <p><b>Runtime privacy and hardening</b></p>
 <p>Telemetry reduction. Core's usage analytics, Mixpanel, Firebase with Crashlytics, Memfault watch diagnostics and Google Play services are not in the app.</p>
@@ -9,6 +11,7 @@
 <li>Each watchapp's settings page has its own browser profile, deleted when the page closes and at each start</li>
 <li>Older watchapps get internet and location only after you allow them. The permission is checked for each connection.</li>
 <li>Plain HTTP and user-installed certificate authorities are refused</li>
+<li>Watchapp, watchface and automatic language pack updates ask before installing</li>
 <li>Firmware from Core's releases is offered only after its digest, board, version and CRCs match</li>
 <li>Phone apps reach the watch only if you or your permission setting allow it</li>
 </ul>
@@ -20,6 +23,7 @@
 <li>The prebuilt Cactus speech engine</li>
 <li>Support for Core's Index 01 ring, whose radio library is closed source. Orb has no plans to support the ring.</li>
 <li>The Google Fit fallback (Health Connect is still used where available)</li>
+<li>The developer connection and sign-in to other sites in settings pages</li>
 <li>Classic PebbleKit, the original API for phone apps. Phone apps need PebbleKit 2.</li>
 </ul>
 

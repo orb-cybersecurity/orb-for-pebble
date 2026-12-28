@@ -150,6 +150,9 @@ class Run:
         self.device.tap_at(*node.middle)
         time.sleep(1.2)
 
+    def places(self):
+        return [row[0] for row in self.sql("coreapp", "select name from WeatherLocationEntity order by orderIndex;")]
+
     def weather_text(self, *words, seconds=12):
         """Whether the weather settings say it."""
         end = time.time() + seconds
@@ -551,7 +554,12 @@ def released(run):
     device.start()
     device.install_watchapp(run.watchapps["old"])
     run.setting("Weather")
-    run.check("weather from a service is on", run.weather_text("Fetch weather for the current location"))
+    # 2.0.0 asked a service for the weather. Since 2.2.0.5-orb1 it comes from an app on the phone.
+    run.service_weather = run.weather_text("Fetch weather for the current location")
+    if run.service_weather:
+        run.check("weather from a service is on", True)
+    else:
+        run.check("weather from a phone app is on", run.weather_on())
     device.tap("Automatic")
     device.tap("°C")
     pins = [n for n in device.nodes() if n.checkable][1]
@@ -559,6 +567,10 @@ def released(run):
     time.sleep(1)
     run.check("a setting is changed", not [n for n in device.nodes() if n.checkable][1].checked)
     device.stop()
+    if not run.service_weather:
+        run.own_files()
+        run.check("its data is there", run.places() == ["Canaryville"], run.places())
+        return
     # Places come from a search on a server, so these are written into its database instead.
     run.sql("coreapp", "insert into WeatherLocationEntity values('0a1b0002-0000-4000-8000-000000000001',1,'Canaryville',47.123456,8.654321,0,1);")
     run.sql("libpebble3", """insert or replace into WeatherAppEntryEntity (recordHashcode, deleted, sync, key, currentTemp,
@@ -588,9 +600,13 @@ def update(run):
     before, preferences = kept(run), run.preferences()
     device.install(run.apks["new"], "-r")
     device.start()
-    card = device.shown("Your places were", 30)
-    run.check("Orb says where weather comes from now", card, card and card.text[-120:])
-    run.check("with the old places", card and "Canaryville" in card.text)
+    if run.service_weather:
+        card = device.shown("Your places were", 30)
+        run.check("Orb says where weather comes from now", card, card and card.text[-120:])
+        run.check("with the old places", card and "Canaryville" in card.text)
+    else:
+        device.wait("Add Watch", 30)
+        run.check("no note about another source of weather", not device.shown("Your places were"))
     run.picture("after update")
     time.sleep(3)
     after = kept(run)
@@ -601,6 +617,13 @@ def update(run):
         old, new = json.loads(preferences.get(name) or "{}"), json.loads(now.get(name) or "{}")
         lost = {k: v for k, v in old.items() if new.get(k) != v}
         run.check(f"kept: {name}", not lost, lost or f"{len(old)} values")
+    if not run.service_weather:
+        run.check("kept: the place of the weather app", run.places() == ["Canaryville"], run.places())
+        run.setting("Weather")
+        run.check("weather is still on", run.weather_text("1 place", "Sent by Breezy Weather."), run.last_text)
+        run.check("kept: the temperature in °C", run.weather_text("°C"))
+        run.check("weather works after the update", run.weather_on())
+        return
     run.check("the old places are gone", run.sql("coreapp", "select * from WeatherLocationEntity;") == [])
     left = run.sql("libpebble3", "select count(*) from WeatherAppEntryEntity where deleted=0 or latitude is not null or longitude is not null;")
     run.check("and their coordinates", left == [["0"]], left)

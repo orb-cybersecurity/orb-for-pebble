@@ -104,6 +104,8 @@ class RemovedIntegrationGraphTest {
             assertIs<AndroidPermissionRequester>(app.koin.get<PermissionRequester>())
             assertSame(lib, library!!.get<LibPebble>())
             val libKoin = library!!
+            assertSame(lib.updateConsent, app.koin.get<io.rebble.libpebblecommon.updates.UpdateConsent>())
+            assertSame(lib.updateConsent, libKoin.get<io.rebble.libpebblecommon.updates.UpdateConsent>())
             libKoin.createEagerInstances()
             resolveSingletons(app.koin)
             resolveSingletons(libKoin)

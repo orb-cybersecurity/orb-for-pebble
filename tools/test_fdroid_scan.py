@@ -31,7 +31,8 @@ class FdroidScanTest(unittest.TestCase):
     def test_no_finding_passes_and_the_given_commit_is_scanned(self):
         self.assertEqual(0, self.scan(SCANNING + "INFO: Finished\n0 problems found\n"))
         head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
-        code = next(line.split("=")[1] for line in (ROOT / "version.properties").read_text().splitlines()
+        version = subprocess.check_output(["git", "-C", str(ROOT), "show", "HEAD:version.properties"], text=True)
+        code = next(line.split("=")[1] for line in version.splitlines()
                     if line.startswith("versionCode="))
         self.assertIn(f"com.orbcybersecurity.orb:{code}", self.args)
         self.assertIn(f"\n    versionCode: {code}\n    commit: {head.stdout.strip()}\n", self.recipe)

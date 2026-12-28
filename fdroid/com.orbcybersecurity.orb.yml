@@ -48,6 +48,15 @@ Builds:
       - yes
     prebuild: python3 ../../apply.py
 
+  - versionName: 2.2.0.5-orb2
+    versionCode: 202000052
+    commit: 2.2.0.5-orb2
+    subdir: mobileapp/androidApp
+    submodules: true
+    gradle:
+      - yes
+    prebuild: python3 ../../apply.py
+
 AllowedAPKSigningKeys: 2e3e6c81aa66f5f11ac8d4cbe369e5ec7e98019ef0f4aaa5259c0c1421154621
 
 MaintainerNotes: |-
@@ -77,5 +86,5 @@ MaintainerNotes: |-
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^[0-9.]+-orb[0-9]+$
 UpdateCheckData: version.properties|versionCode=(\d+)|.|versionName=(.+)
-CurrentVersion: 2.2.0.5-orb1
-CurrentVersionCode: 202000051
+CurrentVersion: 2.2.0.5-orb2
+CurrentVersionCode: 202000052

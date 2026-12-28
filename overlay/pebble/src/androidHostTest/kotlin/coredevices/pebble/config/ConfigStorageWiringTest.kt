@@ -41,19 +41,16 @@ class ConfigStorageWiringTest {
     @Test fun noPageOpensWhileAnOldProfileIsLeft() {
         val profile = File("src/androidMain/kotlin/coredevices/pebble/config/ConfigPageProfile.kt").readText()
         assertTrue("val supported get() = webPageProfilesDeleted && " in profile)
-        val signIn = File("src/androidMain/kotlin/coredevices/pebble/config/WebSignIn.android.kt").readText()
-        assertTrue("internal actual fun webSignInSupported(): Boolean =\n    ConfigPageProfile.supported &&\n" in signIn)
         val common = File("src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt").readText()
         assertTrue("if (!pageNetwork.enforced) {" in common)
         assertTrue("if (pageNetwork.oldPageLeft) Res.string.orb_settings_page_left" in common)
         assertTrue("actual val oldPageLeft get() = !coredevices.util.webPageProfilesDeleted" in screen)
     }
 
-    @Test fun aSignInAfterAStartGetsANewProfile() {
-        val signIn = File("src/androidMain/kotlin/coredevices/pebble/config/WebSignIn.android.kt").readText()
-        assertTrue("private val profile = signInProfile(PROFILE)\n" in signIn)
-        assertFalse("ProfileStore" in signIn)
+    @Test fun theRemovedSignInProfileIsCleanedUpOnUpgrade() {
         val profile = File("src/androidMain/kotlin/coredevices/pebble/config/ConfigPageProfile.kt").readText()
-        assertTrue("if (!signedIn) deleteEarlier { it == name }\n    signedIn = true\n    getOrCreateProfile(name)" in profile)
+        assertTrue("private const val LEGACY_SIGN_IN_PROFILE = \"web-sign-in\"" in profile)
+        assertTrue("it == LEGACY_SIGN_IN_PROFILE" in profile)
+        assertFalse("fun signInProfile(" in profile)
     }
 }

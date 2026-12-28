@@ -23,7 +23,6 @@ class WebViewRendererGoneTest {
     private val js = "libpebble3/src/androidMain/kotlin/io/rebble/libpebblecommon/js"
     private val engine = "$js/JsEngine.android.kt"
     private val runner = "$js/WebViewJsRunner.kt"
-    private val signIn = "pebble/src/androidMain/kotlin/coredevices/pebble/config/WebSignIn.android.kt"
     private val page = "pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt"
     private val screen = "pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt"
 
@@ -43,9 +42,9 @@ class WebViewRendererGoneTest {
         text.substring(open + 1, end)
     }.toList()
 
-    @Test fun webViewClientsAreMadeInFourPlacesOnly() {
+    @Test fun webViewClientsAreMadeInThreePlacesOnly() {
         val made = code.mapValues { client.findAll(it.value).count() }.filterValues { it > 0 }
-        assertEquals(mapOf(engine to 1, runner to 1, signIn to 1, page to 1), made)
+        assertEquals(mapOf(engine to 1, runner to 1, page to 1), made)
         // The patterns do see what they are for.
         assertEquals(1, client.findAll("webViewClient = object : WebViewClient() {").count())
         assertEquals(1, client.findAll("client = object : AccompanistWebViewClient() {").count())
@@ -65,10 +64,6 @@ class WebViewRendererGoneTest {
         assertTrue("        view.webViewClient = object : WebViewClient() {\n" in code.getValue(engine))
         assertTrue("    private val webViewClient = object : WebViewClient() {\n" in code.getValue(runner))
         assertTrue("            it.webViewClient = webViewClient\n" in code.getValue(runner))
-        // In createWebView(), so for the sign-in's pop-ups too.
-        val created = code.getValue(signIn).substringAfter("    private fun createWebView(): WebView = WebView(activity).apply {\n")
-            .substringBefore("\n    }\n")
-        assertTrue("        webViewClient = object : WebViewClient() {\n" in created)
         // The settings page gets its client from the screen, which never leaves it out on Android.
         val params = code.getValue(page).substringAfter("internal actual fun rememberPlatformWebViewParams(").substringBefore("\n}\n")
         assertTrue("        PlatformWebViewParams(\n            client = object : AccompanistWebViewClient() {\n" in params)
@@ -78,13 +73,13 @@ class WebViewRendererGoneTest {
     }
 
     @Test fun everyClientAnswersThatItDealtWithIt() {
-        for (file in listOf(engine, runner, signIn, page)) {
+        for (file in listOf(engine, runner, page)) {
             val bodies = handlers(code.getValue(file))
             assertEquals(1, bodies.size, file)
             val answers = Regex("""\breturn(?:@\w+)?\s+(\S+)""").findAll(bodies.single()).map { it.groupValues[1] }.toList()
             assertEquals(listOf("true"), answers, file)
         }
-        assertEquals(setOf(engine, runner, signIn, page), code.filterValues { handler in it }.keys)
+        assertEquals(setOf(engine, runner, page), code.filterValues { handler in it }.keys)
     }
 
     @Test fun thePluginEngineStops() {
@@ -105,15 +100,6 @@ class WebViewRendererGoneTest {
         assertTrue("pageLoaded.complete(false)\n" in body)
         assertTrue("webView = null\n" in body)
         assertTrue("post { dead.destroy() }\n" in body)
-    }
-
-    @Test fun theSignInEndsAsIfCancelled() {
-        assertTrue("handler.post { cancel() }\n" in handlers(code.getValue(signIn)).single())
-        val cancel = code.getValue(signIn).substringAfter("    private fun cancel() {\n").substringBefore("\n    }\n")
-        assertTrue("onCancelled()" in cancel)
-        // Which destroys every page of the sign-in.
-        val dispose = code.getValue(signIn).substringAfter("    fun dispose() {\n").substringBefore("\n    }\n")
-        assertTrue("page.destroy()" in dispose)
     }
 
     @Test fun theSettingsPageCloses() {

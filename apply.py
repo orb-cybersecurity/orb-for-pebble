@@ -4925,6 +4925,15 @@ def apply(extra_abis: list[str]) -> None:
     take_weather_from_the_phone()
     bound_js_bridge()
     sign_in_in_own_process()
+    from tools import apply_connection, apply_removals, apply_updates, apply_repairs
+    apply_connection.apply(sys.modules[__name__])
+    apply_removals.apply(sys.modules[__name__])
+    apply_updates.apply(sys.modules[__name__])
+    for path in APP.glob("*/src/**/*.kt"):
+        text = path.read_text()
+        if "coreOrange" in text:
+            path.write_text(text.replace("coreOrange", "orbAccent"))
+    apply_repairs.apply(sys.modules[__name__])
     drop_unused_strings()
 
     if extra_abis:

@@ -13,7 +13,7 @@ from pathlib import Path
 from unittest import mock
 from check_apk import (Node, check_64_bit_libraries, check_exported_components, check_component_classes, check_classes,
                        check_hosts, check_manifest, check_memory_protections, check_removed_protocol,
-                       check_repeated_attributes, check_sign_in_process, check_weather_receiver, check_webview_debugging,
+                       check_repeated_attributes, check_app_processes, check_weather_receiver, check_webview_debugging,
                        check_webview_manifest,
                        main, aapt2, dex_strings, string_resources, xmltree)
 from check_apk import FORBIDDEN_LIBRARIES, NOTICES, check_decoder_calls, check_native_library
@@ -103,63 +103,47 @@ class WeatherReceiverTest(unittest.TestCase):
         self.assertEqual([], check_weather_receiver(tree))
 
 
-class SignInProcessTest(unittest.TestCase):
-    PAGE = "coredevices.pebble.config.WebSignInActivity"
-    SERVICE = "coredevices.pebble.config.WebSignInService"
-
-    def manifest(self, page=None, service=None, more=()):
-        """Changes to the page and the service, and more components. A value of None takes an attribute away."""
-        root, app = Node("manifest"), Node("application")
+class AppProcessesTest(unittest.TestCase):
+    def manifest(self, kind="activity", **attrs):
+        root, app, component = Node("manifest"), Node("application"), Node(kind)
         root.children = [app]
-        parts = [("activity", {"name": self.PAGE, "process": ":signin", "exported": "false", **(page or {})}),
-                 ("service", {"name": self.SERVICE, "exported": "false", **(service or {})}),
-                 ("activity", {"name": "coredevices.coreapp.MainActivity", "exported": "true"})]
-        for tag, attrs in (*parts, *more):
-            node = Node(tag)
-            node.attrs = {key: value for key, value in attrs.items() if value is not None}
-            app.children.append(node)
+        app.children = [component]
+        component.attrs = {"name": "coredevices.coreapp.MainActivity", **attrs}
         return root
 
-    def test_the_page_in_its_process_passes(self):
-        self.assertEqual([], check_sign_in_process(self.manifest()))
+    def test_main_process_passes(self):
+        self.assertEqual([], check_app_processes(self.manifest()))
 
-    def test_a_page_without_its_process_is_refused(self):
-        for process in (None, "", ":other", "signin"):
-            with self.subTest(process):
-                self.assertEqual(1, len(check_sign_in_process(self.manifest(page={"process": process}))))
+    def test_removed_page_service_and_alias_fail_even_without_a_process(self):
+        for kind, attrs in (("activity", {"name": "coredevices.pebble.config.WebSignInActivity"}),
+                            ("service", {"name": "coredevices.pebble.config.WebSignInService"}),
+                            ("activity-alias", {"targetActivity": "coredevices.pebble.config.WebSignInActivity"})):
+            with self.subTest(kind=kind):
+                self.assertTrue(check_app_processes(self.manifest(kind, **attrs)))
 
-    def test_a_page_or_service_that_other_apps_reach_is_refused(self):
-        for exported in ("true", None):
-            for part in ("page", "service"):
-                with self.subTest(part=part, exported=exported):
-                    self.assertEqual(1, len(check_sign_in_process(self.manifest(**{part: {"exported": exported}}))))
-        alias = {"name": "Alias", "targetActivity": self.PAGE}
-        self.assertEqual(1, len(check_sign_in_process(self.manifest(more=[("activity-alias", alias)]))))
-
-    def test_nothing_else_runs_in_a_second_process(self):
-        self.assertEqual(1, len(check_sign_in_process(self.manifest(service={"process": ":signin"}))))
+    def test_extra_processes_are_refused(self):
         for kind in ("activity", "service", "receiver", "provider"):
-            with self.subTest(kind):
-                self.assertEqual(1, len(check_sign_in_process(self.manifest(more=[(kind, {"name": "x", "process": ":signin"})]))))
-        self.assertEqual(1, len(check_sign_in_process(self.manifest(more=[("provider", {"name": "x", "multiprocess": "true"})]))))
-        self.assertEqual(0, len(check_sign_in_process(self.manifest(more=[("provider", {"name": "x", "multiprocess": "false"})]))))
-        self.assertEqual(1, len(check_sign_in_process(self.manifest(more=[("service", {"name": "x", "isolatedProcess": "true"})]))))
-        self.assertEqual(0, len(check_sign_in_process(self.manifest(more=[("service", {"name": "x", "isolatedProcess": "false"})]))))
-        whole_app = self.manifest()
-        whole_app.children[0].attrs["process"] = ":signin"
-        self.assertEqual(1, len(check_sign_in_process(whole_app)))
+            for attrs in ({"process": ":signin"}, {"process": ":other"},
+                          {"multiprocess": "true"}, {"isolatedProcess": "true"}):
+                with self.subTest(kind=kind, attrs=attrs):
+                    self.assertTrue(check_app_processes(self.manifest(kind, **attrs)))
+        tree = self.manifest()
+        tree.children[0].attrs["process"] = ":other"
+        self.assertTrue(check_app_processes(tree))
 
-    def test_a_missing_or_second_page_is_refused(self):
-        self.assertEqual(2, len(check_sign_in_process(Node("manifest"))))
-        self.assertTrue(check_sign_in_process(self.manifest(more=[("activity", {"name": self.PAGE, "process": ":signin", "exported": "false"})])))
+    def test_removed_classes_are_refused(self):
+        for name in ("Lio/rebble/libpebblecommon/connection/devconnection/DevConnectionServer;",
+                     "Lio/ktor/server/Server;", "Lcoredevices/pebble/config/WebSignInActivity;"):
+            with self.subTest(name=name):
+                self.assertTrue(check_classes({name}, set()))
+                self.assertTrue(check_classes(set(), {name}))
 
-    def test_the_manifest_of_a_real_apk_is_read(self):
-        for process, problems in (('android:process=":signin"', 0), ("", 1)):
-            with self.subTest(process), tempfile.TemporaryDirectory() as folder:
-                tree = link(self, folder, "signin", f"""<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="orb.test">
-                    <application><activity android:name="{self.PAGE}" {process} android:exported="false"/>
-                    <service android:name="{self.SERVICE}" android:exported="false"/></application></manifest>""")
-                self.assertEqual(problems, len(check_sign_in_process(tree)))
+    def test_real_manifest_with_a_removed_page_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tree = link(self, folder, "removed", '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="orb.test">
+                <application><activity android:name="coredevices.pebble.config.WebSignInActivity"
+                    android:process=":signin" android:exported="false"/></application></manifest>''')
+        self.assertTrue(check_app_processes(tree))
 
 
 class ComponentClassesTest(unittest.TestCase):
@@ -978,7 +962,7 @@ class EveryPartIsCalledTest(unittest.TestCase):
         rules = ("check_apk.check_repeated_attributes", "check_apk.check_exported_components", "check_apk.check_strict_manifest",
                  "check_apk.check_component_classes", "check_apk.check_memory_protections", "accrescent_rules.check_manifest",
                  "check_apk.check_webview_manifest", "check_apk.check_removed_protocol", "check_apk.check_weather_receiver",
-                 "check_apk.check_sign_in_process")
+                 "check_apk.check_app_processes")
         for broken in (None, *rules):
             with self.subTest(broken), contextlib.ExitStack() as patches:
                 patches.enter_context(mock.patch("check_apk.aapt2", return_value="aapt2"))

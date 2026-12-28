@@ -4,6 +4,7 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import java.io.File
+import java.nio.file.AccessDeniedException
 import java.nio.file.Files
 import java.security.MessageDigest
 import kotlin.test.AfterTest
@@ -21,7 +22,6 @@ class WebPageLeftoversTest {
     private val done = File(dir, "no_backup/done")
 
     @AfterTest fun cleanUp() {
-        dir.walk().onEnter { it.setReadable(true); it.setWritable(true) }.forEach { }
         dir.deleteRecursively()
     }
 
@@ -68,8 +68,13 @@ class WebPageLeftoversTest {
         db.prepare("SELECT id FROM buckets ORDER BY id").use { buildList { while (it.step()) add(it.getLong(0).toInt()) } }
     }
 
-    private fun start(open: (File) -> SQLiteConnection = ::open) =
-        deleteWebPageLeftovers(File(dir, "app_webview"), File(dir, "cache/WebView"), done, open)
+    private fun start(files: WebPageFileAccess = WebPageFileAccess(), open: (File) -> SQLiteConnection = ::open) =
+        deleteWebPageLeftovers(File(dir, "app_webview"), File(dir, "cache/WebView"), done, open, files)
+
+    private fun refusingDeletesIn(folder: File) = WebPageFileAccess(delete = { path ->
+        if (path.parent == folder.toPath()) throw AccessDeniedException(path.toString())
+        Files.deleteIfExists(path)
+    })
 
     @Test fun onlyWhatPagesLeftIsDeleted() {
         fill()
@@ -93,11 +98,11 @@ class WebPageLeftoversTest {
 
     @Test fun aBucketStaysListedUntilItsFolderIsGone() {
         fill()
-        val stuck = File(profile, "WebStorage/5/IndexedDB/indexeddb.leveldb").apply { setWritable(false) }
-        start()
+        val stuck = File(profile, "WebStorage/5/IndexedDB/indexeddb.leveldb")
+        start(refusingDeletesIn(stuck))
         assertFalse(done.exists())
         assertEquals(listOf(3, 5), buckets())
-        stuck.setWritable(true)
+        assertTrue(File(stuck, "000003.log").exists())
         start()
         assertTrue(done.exists())
         assertEquals(listOf(3), buckets())
@@ -106,10 +111,10 @@ class WebPageLeftoversTest {
 
     @Test fun anyFileThatStaysMeansAnotherTry() {
         fill()
-        val stuck = File(profile, "Local Storage/leveldb").apply { setWritable(false) }
-        start()
+        val stuck = File(profile, "Local Storage/leveldb")
+        start(refusingDeletesIn(stuck))
         assertFalse(done.exists())
-        stuck.setWritable(true)
+        assertTrue(File(stuck, "000003.log").exists())
         start()
         assertTrue(done.exists())
         assertFalse(stuck.exists())
@@ -148,10 +153,12 @@ class WebPageLeftoversTest {
         for (name in listOf("app_webview/Profile 1", "cache/WebView/Profile 2", "app_webview")) {
             File(dir, "app_webview/Profile 1/Cookies").apply { parentFile!!.mkdirs(); writeText("page") }
             File(dir, "cache/WebView/Profile 2/x").apply { parentFile!!.mkdirs(); writeText("page") }
-            val stuck = File(dir, name).apply { setWritable(false) }
-            assertFalse(start(), name)
-            stuck.setWritable(true)
+            val stuck = File(dir, name)
+            assertFalse(start(refusingDeletesIn(stuck)), name)
+            assertTrue(stuck.exists(), name)
             assertTrue(start(), name)
+            assertFalse(File(dir, "app_webview/Profile 1").exists(), name)
+            assertFalse(File(dir, "cache/WebView/Profile 2").exists(), name)
         }
     }
 
@@ -185,10 +192,12 @@ class WebPageLeftoversTest {
 
     @Test fun profilesThatCannotBeListedAreReported() {
         fill()
-        val folder = File(dir, "app_webview").apply { setReadable(false) }
-        assertFalse(start())
-        folder.setReadable(true)
+        val folder = File(dir, "app_webview")
+        val cookie = File(folder, "Profile 1/Cookies").apply { parentFile!!.mkdirs(); writeText("page") }
+        assertFalse(start(WebPageFileAccess(list = { if (it == folder) null else it.listFiles() })))
+        assertTrue(cookie.exists())
         assertTrue(start())
+        assertFalse(cookie.exists())
     }
 
     @Test fun nothingOfASignInStaysAndNothingElseGoes() {
@@ -203,12 +212,13 @@ class WebPageLeftoversTest {
         assertTrue(ofOrb.delete())
         assertEquals((scripts + unknown + pages).toSet(), files())
         assertTrue(File(cache, "WebView/Default/HTTP Cache/1_0").exists())
-        // One that stays is reported, and then no page opens.
+        // A leftover is reported and the next cleanup tries again.
         for (name in ofSignIn) File(dir, name).apply { parentFile!!.mkdirs(); writeText("session") }
-        val stuck = File(dir, "app_webview_signin/Default").apply { setWritable(false) }
-        assertFalse(deleteWebSignInLeftovers(dir, cache))
-        stuck.setWritable(true)
+        val stuck = File(dir, "app_webview_signin/Default")
+        assertFalse(deleteWebSignInLeftovers(dir, cache, refusingDeletesIn(stuck)))
+        assertTrue(File(stuck, "Cookies").exists())
         assertTrue(deleteWebSignInLeftovers(dir, cache))
+        assertEquals(emptyList(), dir.walk().filter { "signin" in it.name }.toList())
     }
 
     /** WebView writes it beside the preferences of the app, and backups have those. */
@@ -225,8 +235,9 @@ class WebPageLeftoversTest {
 
     @Test fun orbDoesItBeforeAnythingUsesWebView() {
         val application = File("../composeApp/src/androidMain/kotlin/coredevices/coreapp/MainApplication.kt").readText()
-        assertTrue("override fun onCreate() {\n        super.onCreate()\n        if (coredevices.pebble.config.startedForWebSignIn(this)) return\n" +
-            "        coredevices.util.deleteWebPageLeftovers(this)\n" in application)
+        assertTrue("override fun onCreate() {\n        super.onCreate()\n        Logger.setLogWriters(Logger.config.logWriterList.map { coredevices.coreapp.util.SafeReleaseLogWriter(it) })\n        Logger.setMinSeverity(Severity.Warn)\n" +
+            "        coredevices.util.deleteWebPageLeftovers(this)\n        startKoin {\n" in application)
+        assertFalse("startedForWebSignIn" in application)
         // And with it what a sign-in left whose end Orb didn't see.
         val leftovers = File("src/androidMain/kotlin/coredevices/util/WebPageLeftovers.kt").readText()
         assertTrue("fun deleteWebPageLeftovers(context: Context) {\n    deleteWebSignInLeftovers(context)\n    deleteVisitedSites(context.dataDir)\n" in leftovers)

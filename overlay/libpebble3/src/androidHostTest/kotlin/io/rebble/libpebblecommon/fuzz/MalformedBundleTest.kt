@@ -6,6 +6,7 @@ import io.rebble.libpebblecommon.connection.AppContext
 import io.rebble.libpebblecommon.connection.endpointmanager.AppFetchProvider
 import io.rebble.libpebblecommon.connection.endpointmanager.putbytes.PutBytesSession
 import io.rebble.libpebblecommon.database.dao.LockerEntryRealDao
+import io.rebble.libpebblecommon.database.entity.LockerEntry
 import io.rebble.libpebblecommon.di.ConnectionCoroutineScope
 import io.rebble.libpebblecommon.disk.pbw.PbwApp
 import io.rebble.libpebblecommon.disk.pbw.toLockerEntry
@@ -66,11 +67,27 @@ class MalformedBundleTest {
     private fun locker(table: LockerEntryRealDao): Locker {
         val unsafe = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe").apply { isAccessible = true }.get(null)
         val locker = unsafe.javaClass.getMethod("allocateInstance", Class::class.java).invoke(unsafe, Locker::class.java) as Locker
-        for ((name, value) in listOf("lockerEntryDao" to table, "lockerPBWCache" to cache)) {
+        val settings = com.russhwolf.settings.MapSettings()
+        File(dir, "pbw").listFiles().orEmpty().filter { it.extension == "pbw" }.forEach { file ->
+            val version = file.name.substringAfter('_').removeSuffix(".pbw")
+            settings.putString("orb.accepted_app.$app.$version", java.security.MessageDigest.getInstance("SHA-256")
+                .digest(file.readBytes()).joinToString("") { "%02x".format(it) })
+        }
+        for ((name, value) in listOf("lockerEntryDao" to table, "lockerPBWCache" to cache,
+            "settings" to settings, "updateFiles" to io.rebble.libpebblecommon.locker.AppUpdateFiles(context))) {
             Locker::class.java.getDeclaredField(name).apply { isAccessible = true }.set(locker, value)
         }
         return locker
     }
+
+    private fun table(entry: LockerEntry): LockerEntryRealDao =
+        Proxy.newProxyInstance(javaClass.classLoader, arrayOf(LockerEntryRealDao::class.java)) { _, method, _ ->
+            when {
+                method.name.startsWith("getEntryFlow") -> flowOf(entry)
+                method.name.startsWith("getEntry") -> entry
+                else -> error(method.name)
+            }
+        } as LockerEntryRealDao
 
     private fun stored(version: String) = File(dir, "pbw/${app}_$version.pbw").also { it.parentFile!!.mkdirs() }
 
@@ -95,7 +112,9 @@ class MalformedBundleTest {
         try {
             val fetches = AppFetchService(handler, scope).apply { init() }
             val putBytes = PutBytesService(handler, scope).apply { init() }
-            AppFetchProvider(cache, fetches, PutBytesSession(putBytes), scope, locker(empty())).init(WatchType.CHALK)
+            val installed = LockerEntry(id = app, version = "", title = "Test app", type = "watchapp",
+                developerName = "Test", configurable = false, pbwVersionCode = "0", platforms = emptyList(), sideloaded = true)
+            AppFetchProvider(cache, fetches, PutBytesSession(putBytes), scope, locker(table(installed))).init(WatchType.CHALK)
             repeat(2) {
                 withTimeout(20.seconds) {
                     fetches.receivedMessages.send(AppFetchRequest().apply { uuid.set(app) })
@@ -118,11 +137,7 @@ class MalformedBundleTest {
             }
         }
         val entry = PbwApp(Path(file.path)).toLockerEntry(Instant.fromEpochSeconds(0), orderIndex = 0)
-        val table = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(LockerEntryRealDao::class.java)) { _, method, _ ->
-            check(method.name.startsWith("getEntryFlow")) { method.name }
-            flowOf(entry)
-        } as LockerEntryRealDao
-        val locker = locker(table)
+        val locker = locker(table(entry))
         assertEquals("ok", locker.getAppFile(app, "small.html"))
         assertNull(locker.getAppFile(app, "config.html"))
         assertNull(locker.appConfigPageUrl(app))

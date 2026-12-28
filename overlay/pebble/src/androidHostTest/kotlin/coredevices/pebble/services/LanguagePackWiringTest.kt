@@ -13,10 +13,9 @@ class LanguagePackWiringTest {
     @Test fun aPackFromTheListIsNotedOnceItIsInstalled() {
         val install = repository.substringAfter("suspend fun install(").substringBefore("\n    }\n")
         assertTrue("ProtocolCapsFlag.SupportsMultipleLanguagePacks in watch.watchInfo.capabilities" in install)
-        assertTrue("""
-        watch.installLanguagePack(prepareDownload(pack), pack.displayName(), activate) {
-            origin.installedFromList(watch.identifier, pack, severalPacks)
-        }""" in install)
+        assertTrue("watch.installLanguagePack(prepareDownload(pack), pack.displayName(), activate) {" in install)
+        assertTrue("origin.installedFromList(watch.identifier, pack, severalPacks)" in install)
+        assertTrue("updateConsent.offer(" !in install)
     }
 
     @Test fun theDialogInstallsThroughTheRepository() {
@@ -49,7 +48,7 @@ class LanguagePackWiringTest {
     }
 
     @Test fun theAutomaticUpdateAsksTheRuleAndTheSetting() {
-        assertTrue("LanguagePackUpdates(origin, { coreConfig.value.autoUpdateLanguagePacks }, ::prepareDownload)" in repository)
+        assertTrue("LanguagePackUpdates(origin, { coreConfig.value.autoUpdateLanguagePacks }, ::prepareDownload, updateConsent::offer, updateConsent::installed)" in repository)
         val everyWatch = repository.substringAfter("suspend fun autoUpdate(watches:").substringBefore("\n    }\n")
         val wait = everyWatch.indexOf("coreConfig.flow.first { it.autoUpdateLanguagePacks }")
         assertTrue(wait in 0 until everyWatch.indexOf("autoUpdate(current, watches)"))

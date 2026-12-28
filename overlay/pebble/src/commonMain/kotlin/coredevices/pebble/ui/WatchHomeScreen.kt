@@ -524,6 +524,7 @@ fun WatchHomeScreen(
                             }
                         },
                     )
+                    UpdateConsentButton()
                     Box(Modifier.weight(1f)) {
                         content(topBarParams)
                     }

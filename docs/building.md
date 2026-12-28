@@ -75,7 +75,10 @@ components.
 | What Orb enforces | Checks |
 | --- | --- |
 | Separate settings profiles and cleanup at close and startup | `ConfigStorageWiringTest`, `WebPageLeftoversTest` |
-| Web sign-ins in their own process and cleanup after exit and at startup | `check_apk.py`, `WebSignInProcessTest`, `WebPageLeftoversTest`, `WebSignInProcessDeviceTest` |
+| No developer connection or settings sign-in process | `check_apk.py`, `DeveloperConnectionRemovedTest`, `SettingsSignInRemovedTest` |
+| Phone bond admission and ordinary reconnect after explicit failures | `PhoneConnectionTest`, `PhoneBondTest` |
+| Updates require approval and release logs stay quiet | `LanguageUpdateConsentTest`, `AppUpdateConsentWiringTest`, `ReleaseLoggingTest` |
+| Teal colour roles and text contrast of at least 4.5 to 1 | `test_theme.py` |
 | Explicit internet and location grants for older watchapps | `OrbRevocationTest` |
 | Per-request checks, separate LAN access and closing connections on revocation | `WatchappNetworkGateTest`, `ConfigPageNetworkPolicyTest`, `ConfigPageSocketsTest` |
 | HTTPS and system certificate authorities only for web requests | `check_apk.py`, `test_web_network.py` |
@@ -98,11 +101,10 @@ installs and updates Orb from the last release, taps through its screens,
 connects an emulated watch and runs ordinary and hostile test watchapps.
 The guide lists the checks and what still needs a phone and watch.
 
-Test web sign-ins separately. Build the debug and test APKs as described in
-`tools/signin_process_device_test.sh`. Then run
-`tools/signin_process_device_test.sh SERIAL` on a test device or emulator
-without Orb installed. It opens a sign-in page and checks its process and
-what it leaves behind.
+Confirm that a settings page requesting sign-in shows the unsupported message.
+Check the main screens in light and dark themes. Bluetooth pairing and
+reconnection still need a phone and watch; a socket-based emulated watch does
+not exercise Android's Bluetooth stack.
 
 ## Release APK
 
@@ -116,3 +118,11 @@ Signing needs `opensc` and `yubico-piv-tool`. The script reads the PIN from
 the file named by `ORB_PIN_FILE`, then falls back to the output of
 `ORB_PIN_COMMAND` or a hidden prompt if the preceding option is unset.
 See [building the APK set](accrescent.md#building-the-set) for Accrescent.
+
+Before a release, run `python3 tools/check_release_text.py`. It rejects unresolved
+named placeholders anywhere in the release inputs. The release build runs this
+check before building or signing.
+
+`design/theme.py` uses materialyoucolor 3.0.4 to regenerate `Theme.kt` with
+`python3 design/theme.py --write`. The contrast test needs only Python. With
+materialyoucolor installed it also checks the generated roles against the file.

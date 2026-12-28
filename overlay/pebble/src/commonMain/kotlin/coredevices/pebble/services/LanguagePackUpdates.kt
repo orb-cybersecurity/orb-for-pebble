@@ -5,6 +5,9 @@ import com.russhwolf.settings.Settings
 import io.rebble.libpebblecommon.connection.ConnectedPebble
 import io.rebble.libpebblecommon.connection.PebbleIdentifier
 import io.rebble.libpebblecommon.connection.endpointmanager.LanguagePackInstallState
+import io.rebble.libpebblecommon.updates.PendingUpdate
+import io.rebble.libpebblecommon.updates.UpdateKind
+import io.rebble.libpebblecommon.updates.updateIdentity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
@@ -63,13 +66,15 @@ class LanguagePackOrigin(private val settings: Settings) {
 }
 
 /**
- * The automatic update of language packs, only for packs that Orb installed from its list and while
- * the setting is on. Both are checked again right before anything on the watch changes.
+ * Offers updates only for packs that Orb installed from its list. An answer is needed before
+ * a download, a removal or an install. The origin and setting are checked again after the download.
  */
 internal class LanguagePackUpdates(
     private val origin: LanguagePackOrigin,
     private val enabled: () -> Boolean,
     private val download: suspend (LanguagePack) -> Path,
+    private val authorize: suspend (PendingUpdate, suspend () -> Unit) -> Boolean = { _, _ -> false },
+    private val completed: suspend (PendingUpdate) -> Unit = {},
 ) {
     private val logger = Logger.withTag("LanguagePackUpdates")
     private val attempts = mutableSetOf<String>()
@@ -86,14 +91,21 @@ internal class LanguagePackUpdates(
             if (!current.isAsItConnected()) return
             val installed = current.installedLanguagePack ?: return
             val update = updateFor(watch, available, installed.isoLocal, installed.version) ?: return
-            val path = download(update)
+            val request = languageUpdateRequest(watch, installed.isoLocal, installed.version, update, severalPacks)
+            if (!authorize(request) { this.update(watch, severalPacks, available, connected) }) return
+            if (!attempts.add(request.id)) return
+            val path = downloadFor(request, update)
             val now = connected.first()
             if (now == null || !now.isAsItConnected() || !allowed(watch, installed.isoLocal, installed.version)) {
                 discard(path)
+                attempts.remove(request.id)
                 return
             }
             logger.i { "Updating ${installed.isoLocal} v${installed.version} to v${update.version}" }
-            now.installLanguagePack(path, update.displayName()) { origin.installedFromList(watch, update, severalPacks) }
+            now.installLanguagePack(path, update.displayName()) {
+                origin.installedFromList(watch, update, severalPacks)
+                completed(request)
+            }
             return
         }
         val packs = current.listLanguagePacks()
@@ -101,21 +113,30 @@ internal class LanguagePackUpdates(
             // Two packs that look the same can't be told apart, and one may be from a file.
             if (packs.count { canonicalLocale(it.locale) == canonicalLocale(pack.locale) && it.version == pack.version } > 1) continue
             val update = updateFor(watch, available, pack.locale, pack.version) ?: continue
-            val path = download(update)
-            if (!allowed(watch, pack.locale, pack.version)) {
+            val request = languageUpdateRequest(watch, pack.locale, pack.version, update, severalPacks)
+            if (!authorize(request) { this.update(watch, severalPacks, available, connected) }) continue
+            if (!attempts.add(request.id)) continue
+            val path = downloadFor(request, update)
+            val now = connected.first()
+            if (now == null || !allowed(watch, pack.locale, pack.version) ||
+                now.languagePackInstallState !is LanguagePackInstallState.Idle ||
+                now.listLanguagePacks().none { it == pack }) {
                 discard(path)
+                attempts.remove(request.id)
                 return
             }
             logger.i { "Updating ${pack.locale} v${pack.version} to v${update.version}" }
             // The watch adds a same-locale pack to a new slot.
-            if (!current.removeLanguagePack(pack)) {
+            if (!now.removeLanguagePack(pack)) {
                 logger.w { "Couldn't remove ${pack.locale} to update it" }
                 discard(path)
+                attempts.remove(request.id)
                 continue
             }
             // Does nothing if an install the user started while the old pack went away is still running.
-            current.installLanguagePack(path, update.displayName(), activate = pack.isActive) {
+            now.installLanguagePack(path, update.displayName(), activate = pack.isActive) {
                 origin.installedFromList(watch, update, severalPacks)
+                completed(request)
             }
             val stillConnected = withTimeoutOrNull(5.minutes) {
                 connected.dropWhile { it?.languagePackInstallState is LanguagePackInstallState.Idle }
@@ -129,10 +150,16 @@ internal class LanguagePackUpdates(
     private suspend fun updateFor(watch: PebbleIdentifier, available: List<LanguagePack>, locale: String, version: Int) =
         languagePackUpdate(available, locale, version)
             ?.takeIf { allowed(watch, locale, version) }
-            ?.takeIf { attempts.add("${watch.asString}:${it.id}") }
 
     private suspend fun allowed(watch: PebbleIdentifier, locale: String, version: Int) =
         enabled() && origin.isFromList(watch, locale, version)
+
+    private suspend fun downloadFor(request: PendingUpdate, pack: LanguagePack): Path = try {
+        download(pack)
+    } catch (e: Exception) {
+        attempts.remove(request.id)
+        throw e
+    }
 
     /**
      * A watch for one pack says which one it has only when it connects. After an install in this
@@ -142,4 +169,15 @@ internal class LanguagePackUpdates(
         languagePackInstallState == LanguagePackInstallState.Idle()
 
     private fun discard(path: Path) = SystemFileSystem.delete(path, mustExist = false)
+}
+
+internal fun languageUpdateRequest(watch: PebbleIdentifier, locale: String, version: Int,
+                                   update: LanguagePack, severalPacks: Boolean): PendingUpdate {
+    val target = "language:${watch.asString}:${if (severalPacks) canonicalLocale(locale) else "single"}"
+    return PendingUpdate(
+        id = updateIdentity(target, canonicalLocale(locale), version.toString(), canonicalLocale(update.isoLocal), update.id,
+            update.version.toString(), update.sha256),
+        target = target, name = update.displayName().take(120), version = update.version.toString(),
+        kind = UpdateKind.LanguagePack,
+    )
 }

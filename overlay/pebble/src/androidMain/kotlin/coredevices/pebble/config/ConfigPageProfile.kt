@@ -22,20 +22,8 @@ private fun ProfileStore.deleteEarlier(isEarlier: (String) -> Boolean) =
             .onFailure { logger.w(it) { "Couldn't delete the profile of an earlier visit" } }
     }
 
-private var signedIn = false
-
-/**
- * The profile for web sign-ins. They have a process of their own with its own list of profiles. Before
- * they had one, this profile was in the list of Orb's process, and is taken out there like the others.
- */
-internal const val SIGN_IN_PROFILE = "web-sign-in"
-
-/** The one profile for the web sign-ins of plugins, in their process. Main thread only. */
-internal fun signInProfile(name: String): Profile = ProfileStore.getInstance().run {
-    if (!signedIn) deleteEarlier { it == name }
-    signedIn = true
-    getOrCreateProfile(name)
-}
+/** Remove this profile when upgrading from a version that offered web sign-in. */
+private const val LEGACY_SIGN_IN_PROFILE = "web-sign-in"
 
 /**
  * The WebView profile of a watchapp's settings page.
@@ -79,7 +67,7 @@ internal class ConfigPageProfile private constructor(private val app: Uuid, priv
 
         /** Must be the first call on a new [webView]. */
         fun openFor(webView: WebView, app: Uuid): ConfigPageProfile {
-            ProfileStore.getInstance().deleteEarlier { it.startsWith(PREFIX) && it !in used || it == SIGN_IN_PROFILE }
+            ProfileStore.getInstance().deleteEarlier { it.startsWith(PREFIX) && it !in used || it == LEGACY_SIGN_IN_PROFILE }
             val name = empty.remove(app) ?: (PREFIX + Uuid.random())
             used += name
             WebViewCompat.setProfile(webView, name)

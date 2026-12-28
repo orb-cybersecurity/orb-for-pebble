@@ -2,7 +2,7 @@
 
 <img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Orb for Pebble icon">
 
-A hardened Pebble companion app for [GrapheneOS](https://grapheneos.org). No Google Play services, no Core account, no usage analytics.
+A Pebble companion app for [GrapheneOS](https://grapheneos.org) with runtime privacy and hardening. No Google Play services, no Core account, no usage analytics.
 
 Orb is based on [Core Devices' Pebble app](https://github.com/coredevices/mobileapp) and works with Core's new watches and the original Pebbles.
 
@@ -11,10 +11,12 @@ Orb is based on [Core Devices' Pebble app](https://github.com/coredevices/mobile
 - **No account needed.** Browse, search and install from the Pebble app store without signing in.
 - **Permissions for watchapps.** You control [internet and location access](docs/network.md#watchapp-permissions) for each watchapp, including older ones.
 - **Weather.** On Android 13 or newer, you can [share weather from a phone app](docs/network.md#weather). Weather is off by default.
-- **HTTPS for internet connections.** Orb and its watchapps trust only the system certificates. The optional developer connection on your own network is not encrypted.
+- **HTTPS for internet connections.** Orb and its watchapps trust only the system certificates. There is no developer connection.
 - **Rebble support.** Sign in to use the Rebble store and your locker. Rebble subscribers can also use its dictation.
 - **Firmware updates.** Core watches update from Core's GitHub releases, original Pebbles through Rebble. Orb checks each download before it installs it.
 - **Backups.** Move your watchapps and settings to a new phone with Android's own backup, encrypted on GrapheneOS.
+
+A watchapp or watchface is code. Install only what you trust.
 
 ## Install
 

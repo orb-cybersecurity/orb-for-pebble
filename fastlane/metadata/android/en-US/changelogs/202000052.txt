@@ -1,0 +1,8 @@
+- Removed the developer connection.
+- Removed sign-in to other sites in settings pages.
+- Normal watch reconnects, with Pair again for phone-reported pairing problems.
+- Ask before app and automatic language updates. Keep failed updates available to retry. Manual language choices need no extra question.
+- Quieter release logs.
+- Orb teal colours and clearer calendar text in light and dark themes.
+
+A watchapp or watchface is code. Install only what you trust.

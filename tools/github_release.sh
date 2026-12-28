@@ -19,6 +19,7 @@ source "$ROOT/tools/release_common.sh"
 VERSION=${1:-$(python3 -c 'import apply; print(apply.read_version()[0])')}
 read -r CHECKOUT_VERSION VERSION_CODE < <(python3 -c 'import apply; print(*apply.read_version())')
 [ "$VERSION" = "$CHECKOUT_VERSION" ] || die "requested version $VERSION differs from version.properties ($CHECKOUT_VERSION)"
+python3 tools/check_release_text.py || die "complete the release text before releasing"
 APK=dist/orb-$VERSION.apk
 TXT=dist/orb-$VERSION.txt
 [ -f "$APK" ] && [ -f "$TXT" ] || die "no $APK and $TXT: run tools/release_build.sh first"

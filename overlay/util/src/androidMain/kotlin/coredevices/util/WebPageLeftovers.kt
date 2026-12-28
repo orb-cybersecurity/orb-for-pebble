@@ -16,6 +16,14 @@ import java.nio.file.attribute.BasicFileAttributes
 
 private val logger = Logger.withTag("WebPageLeftovers")
 
+/** Filesystem operations whose failures must leave cleanup eligible for another attempt. */
+internal class WebPageFileAccess(
+    val delete: (Path) -> Boolean = Files::deleteIfExists,
+    val list: (File) -> Array<File>? = { it.listFiles() },
+)
+
+private val systemFiles = WebPageFileAccess()
+
 /**
  * Whether this start of Orb deleted the folders of all profiles. If not, a page could get the data
  * another app's page left, so none may open before a later start has done it.
@@ -39,10 +47,10 @@ fun deleteWebPageLeftovers(context: Context) {
     )
 }
 
-/** What WebView adds to the names of its folders in the sign-in's process. */
+/** The suffix WebView used for the removed sign-in process. */
 const val WEB_SIGN_IN_FOLDER = "signin"
 
-/** What the names of all preferences in the sign-in's process start with. */
+/** The preferences prefix of the removed sign-in process. */
 const val WEB_SIGN_IN_PREFERENCES = "webview_signin_"
 
 /**
@@ -52,8 +60,8 @@ const val WEB_SIGN_IN_PREFERENCES = "webview_signin_"
 private const val VISITED_SITES = "AwOriginVisitLoggerPrefs"
 
 /**
- * Deletes everything a sign-in page left on the disk. WebView in the sign-in's process has folders and
- * preferences of its own and nothing else uses them. Returns whether all is gone.
+ * Deletes everything an earlier version's sign-in page left on the disk. Its folders and
+ * preferences belonged only to that process. Returns whether all is gone.
  */
 fun deleteWebSignInLeftovers(context: Context): Boolean = deleteWebSignInLeftovers(context.dataDir, context.cacheDir)
 
@@ -63,34 +71,39 @@ internal fun deleteVisitedSites(data: File) = runCatching {
 }.onFailure { logger.w(it) { "Couldn't delete WebView's list of visited sites" } }
 
 /** WebView 133 calls them `app_webview_signin` and `cache/webview_signin`, the latter unlike its usual `WebView`. */
-internal fun deleteWebSignInLeftovers(data: File, cache: File): Boolean = runCatching {
-    val left = data.children { it.equals("app_webview_$WEB_SIGN_IN_FOLDER", ignoreCase = true) } +
-        cache.children { it.equals("webview_$WEB_SIGN_IN_FOLDER", ignoreCase = true) } +
-        File(data, "shared_prefs").children { it.startsWith(WEB_SIGN_IN_PREFERENCES) }
-    left.map { it.deleteWithoutFollowingLinks() }.all { it }
+internal fun deleteWebSignInLeftovers(data: File, cache: File, files: WebPageFileAccess = systemFiles): Boolean = runCatching {
+    val left = data.children(files) { it.equals("app_webview_$WEB_SIGN_IN_FOLDER", ignoreCase = true) } +
+        cache.children(files) { it.equals("webview_$WEB_SIGN_IN_FOLDER", ignoreCase = true) } +
+        File(data, "shared_prefs").children(files) { it.startsWith(WEB_SIGN_IN_PREFERENCES) }
+    left.map { it.deleteWithoutFollowingLinks(files) }.all { it }
 }.getOrDefault(false).also { if (!it) logger.w { "Couldn't delete all data of a sign-in" } }
 
 /**
  * [done] marks that the default profile is clean. Without it, the next start tries again. Returns
  * whether all other profiles are gone.
  */
-internal fun deleteWebPageLeftovers(data: File, cache: File, done: File, openQuota: (File) -> SQLiteConnection): Boolean {
-    val profilesDeleted = runCatching { deleteWebPageProfiles(data, cache) }
+internal fun deleteWebPageLeftovers(
+    data: File,
+    cache: File,
+    done: File,
+    openQuota: (File) -> SQLiteConnection,
+    files: WebPageFileAccess = systemFiles,
+): Boolean {
+    val profilesDeleted = runCatching { deleteWebPageProfiles(data, cache, files) }
         .onFailure { logger.w(it) { "Couldn't delete the data of settings pages" } }.getOrDefault(false)
     if (done.exists()) return profilesDeleted
-    runCatching { if (deleteWebPagesFromDefaultProfile(File(data, "Default"), File(cache, "Default"), openQuota)) done.createNewFile() }
+    runCatching { if (deleteWebPagesFromDefaultProfile(File(data, "Default"), File(cache, "Default"), openQuota, files)) done.createNewFile() }
         .onFailure { logger.w(it) { "Couldn't delete the data of earlier settings pages" } }
     return profilesDeleted
 }
 
 /**
- * Deletes the folders of all profiles but the default one. Only settings pages and the sign-in of a
- * plugin run in those, and neither keeps anything there from one visit to the next. Returns whether
- * all are gone.
+ * Deletes the folders of all profiles but the default one. Settings pages use those profiles,
+ * and older releases also used them for sign-in. Returns whether all are gone.
  */
-internal fun deleteWebPageProfiles(data: File, cache: File): Boolean {
-    val left = (data.children { it.startsWith("Profile ") } + cache.children { it.startsWith("Profile ") })
-        .filterNot { it.deleteWithoutFollowingLinks() }
+internal fun deleteWebPageProfiles(data: File, cache: File, files: WebPageFileAccess = systemFiles): Boolean {
+    val left = (data.children(files) { it.startsWith("Profile ") } + cache.children(files) { it.startsWith("Profile ") })
+        .filterNot { it.deleteWithoutFollowingLinks(files) }
     if (left.isNotEmpty()) logger.w { "Couldn't delete all of ${left.map { it.name }}" }
     return left.isEmpty()
 }
@@ -107,33 +120,38 @@ internal fun deleteWebPageProfiles(data: File, cache: File): Boolean {
  * WebView can delete everything, or the data of a site it is given the name of. It has no call to
  * list all sites, and none to spare one origin. Returns whether everything is gone.
  */
-internal fun deleteWebPagesFromDefaultProfile(profile: File, cache: File, openQuota: (File) -> SQLiteConnection): Boolean {
+internal fun deleteWebPagesFromDefaultProfile(
+    profile: File,
+    cache: File,
+    openQuota: (File) -> SQLiteConnection,
+    files: WebPageFileAccess = systemFiles,
+): Boolean {
     val buckets = File(profile, "WebStorage")
     val quota = File(buckets, "QuotaManager")
     for (inside in listOf(profile, buckets, quota, File(profile, "Service Worker"))) inside.requireNoLink()
     val bucketsGone = !quota.isFile || runCatching {
-        openQuota(quota).use { it.deleteWebBuckets { id -> File(buckets, "$id").deleteWithoutFollowingLinks() } }
+        openQuota(quota).use { it.deleteWebBuckets { id -> File(buckets, "$id").deleteWithoutFollowingLinks(files) } }
     }.onFailure { logger.w(it) { "Couldn't read WebView's list of origins" } }.getOrDefault(false)
     val ofWebPages = WEB_ONLY.map { File(profile, it) } + cache +
-        File(profile, "IndexedDB").children { it.startsWith("http") } +
-        File(profile, "databases").children { it.startsWith("http") } +
-        File(profile, "Service Worker/CacheStorage").children { it != FILE_ORIGIN_CACHES }
-    return ofWebPages.fold(bucketsGone) { gone, file -> file.deleteWithoutFollowingLinks() && gone }
+        File(profile, "IndexedDB").children(files) { it.startsWith("http") } +
+        File(profile, "databases").children(files) { it.startsWith("http") } +
+        File(profile, "Service Worker/CacheStorage").children(files) { it != FILE_ORIGIN_CACHES }
+    return ofWebPages.fold(bucketsGone) { gone, file -> file.deleteWithoutFollowingLinks(files) && gone }
 }
 
 private fun File.requireNoLink() {
     if (Files.isSymbolicLink(toPath())) throw IOException("$name is a link")
 }
 
-private fun File.children(matching: (String) -> Boolean): List<File> {
+private fun File.children(files: WebPageFileAccess = systemFiles, matching: (String) -> Boolean): List<File> {
     requireNoLink()
-    return if (!exists()) emptyList() else (listFiles() ?: throw IOException("Can't list $name")).filter { matching(it.name) }
+    return if (!exists()) emptyList() else (files.list(this) ?: throw IOException("Can't list $name")).filter { matching(it.name) }
 }
 
 /** Deletes a link itself and nothing of what it points to, unlike Kotlin's `deleteRecursively`. Returns whether all is gone. */
-private fun File.deleteWithoutFollowingLinks(): Boolean {
+private fun File.deleteWithoutFollowingLinks(files: WebPageFileAccess = systemFiles): Boolean {
     var gone = true
-    fun delete(path: Path) = try { Files.deleteIfExists(path) } catch (_: IOException) { gone = false }
+    fun delete(path: Path) = try { files.delete(path) } catch (_: IOException) { gone = false }
     if (Files.exists(toPath(), LinkOption.NOFOLLOW_LINKS)) {
         Files.walkFileTree(toPath(), object : SimpleFileVisitor<Path>() {
             override fun visitFile(file: Path, attributes: BasicFileAttributes) = FileVisitResult.CONTINUE.also { delete(file) }

@@ -4,8 +4,8 @@
 
 You choose which watchapps can use the internet and your location. Apps built
 before Pebble had permissions get neither until you allow it, even when
-**Ask before apps use permissions** is set to **Never**. Internet access
-does not include access to the local network.
+**Ask before apps use permissions** is set to **Never**. For these older watchapps, Internet access also permits local devices.
+Newer watchapps can request local network access separately.
 
 Orb checks permission for each outgoing HTTP and WebSocket request. XHR and
 `fetch()` also go through Orb's redirect checks. Revoking access closes open connections.
@@ -91,11 +91,8 @@ first start after an upgrade, Orb clears their cookies, web storage and caches.
 It keeps the watchapp scripts' stored data and retries incomplete cleanup at
 later starts.
 
-A web sign-in requested by a settings page opens in its own Android process
-(`:signin`), apart from watchapp scripts, plugins and settings pages. Orb
-clears that process's WebView files and preferences before use, after the
-process ends and at each start of Orb. If Android ends the process while you
-switch apps, start the sign-in again. Signing in to Rebble opens your browser.
+Orb does not support sign-in to other sites in settings pages. A page that
+requests it receives that message. Signing in to Rebble opens your browser.
 
 Legacy save callbacks must come from the main page at the settings page's
 origin. A callback tied to the open configuration request can also return from
@@ -110,8 +107,7 @@ The following rules apply without changing any settings.
 
 - Orb, watchapps and settings pages use HTTPS and trust only system certificate
   authorities. Android blocks plain HTTP and user-installed authorities.
-  The optional LAN developer server is off by default. Its local connection
-  is unencrypted.
+  Orb has no developer server.
 - The watchapp script runner loads browser resources only from Orb's bundled
   assets. The debug option to send PKJS requests through WebView is gone.
   Orb migrates saved choices automatically.
@@ -123,6 +119,8 @@ The following rules apply without changing any settings.
 - The weather receiver stays disabled until you enable weather. Orb limits
   the size of compressed and unpacked data and rejects values outside the
   supported ranges.
+
+Release logs keep warnings and errors.
 
 Orb keeps per-app network usage and plugin actions in its local databases.
 These histories, introduced in 2.0.0, are included in Android backups and
@@ -153,8 +151,8 @@ browser. Additional store feeds and watchapps can use their own HTTPS hosts.
 
 Orb caches the language pack catalog and refreshes it during background sync.
 If a pack installed from Orb's list differs from the catalog version, Orb
-downloads and installs the catalog version while the watch is connected.
-You can disable **Update Language Packs Automatically** in settings.
+shows it and installs it once you confirm. The same applies to watchapps and
+watchfaces. If you decline, the installed version stays.
 Current packs must come from that GitHub repository's releases.
 Archived packs can use any HTTPS host in the catalog, including `binaries.rebble.io`.
 

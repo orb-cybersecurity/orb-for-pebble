@@ -28,7 +28,7 @@ class LanguagePackUpdatesTest {
     private fun updates() = LanguagePackUpdates(origin, { enabled }, {
         whileDownloading()
         Path(File.createTempFile("pack", ".pbl").apply { deleteOnExit(); downloads += this }.path)
-    })
+    }, authorize = { _, _ -> true })
 
     /** A new process, which would try again. The watch confirms an install only after it, if it does at all. */
     private suspend fun update(severalPacks: Boolean = false, vararg available: LanguagePack = arrayOf(german(5))) {

@@ -151,9 +151,9 @@ class BridgeInventoryTest {
             for ((i, hostile) in HOSTILE_CALLS.getValue(function).withIndex()) {
                 refusals.clear()
                 call(objects, function, hostile.args)
-                val mismatches = refusals.filter { "the arguments don't fit" in it }
+                val mismatches = refusals.filter { "Script arguments refused" in it }
                 assertEquals(if (hostile.taken) 0 else 1, mismatches.size, "$function, hostile call ${i + 1}: $refusals")
-                if (!hostile.taken) assertTrue(function in mismatches.single())
+                if (!hostile.taken) assertEquals("Script arguments refused", mismatches.single())
             }
         }
         // The jobs that calls started do fail here, on stand-ins that answer null. BridgeLimitsTest has real ones.
@@ -173,7 +173,7 @@ class BridgeInventoryTest {
         for (function in functions.take(40)) {
             refusals.clear()
             call(objects, function, HOSTILE_CALLS.getValue(function).firstOrNull { it.taken }?.args ?: emptyList())
-            assertTrue(refusals.single().endsWith("the session is over"), "$function: $refusals")
+            assertTrue(refusals.single().endsWith("Script session is over"), "$function: $refusals")
         }
     }
 
@@ -293,7 +293,6 @@ class BridgeInventoryTest {
             override val configMessages = emptyFlow<String>()
             override suspend fun onConfigMessage(json: String): String? = throw StackOverflowError()
         }))
-        bridge.webSignIn = { throw StackOverflowError() }
         bridge.openUrl = { throw StackOverflowError() }
         bridge.fileAccess = object : ConfigPageFileAccess {
             override suspend fun pick(request: coredevices.pebble.config.FilePickRequest) = throw StackOverflowError()

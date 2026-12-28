@@ -29,26 +29,25 @@ class WebViewSettingsTest {
     private val engine = "$js/JsEngine.android.kt"
     private val runner = "$js/WebViewJsRunner.kt"
     private val shared = "$js/WebViewSettings.kt"
-    private val signIn = "pebble/src/androidMain/kotlin/coredevices/pebble/config/WebSignIn.android.kt"
     private val page = "pebble/src/androidMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.android.kt"
     private val screen = "pebble/src/commonMain/kotlin/coredevices/pebble/ui/WatchappSettingsScreen.kt"
 
     private fun count(text: String, pattern: String) = Regex(pattern).findAll(text).count()
 
     @Test fun theSourcesWereFound() {
-        for (file in listOf(engine, runner, shared, signIn, page, screen)) assertTrue(file in sources, file)
+        for (file in listOf(engine, runner, shared, page, screen)) assertTrue(file in sources, file)
         assertTrue("androidApp/src/main/AndroidManifest.xml" in sources)
         assertTrue(sources.size > 500, "only ${sources.size} files")
     }
 
     /** A WebView in a new place fails here until it gets the settings and a line in this list. */
-    @Test fun webViewsAreMadeInFivePlacesOnly() {
+    @Test fun webViewsAreMadeInFourPlacesOnly() {
         // The class's constructor, a subclass, the library's factory, the library's composables, and
         // a reference to one of them, as in AndroidView(factory = ::WebView).
         val makers = "(?:(?:Accompanist|Actual)?WebView|defaultWebViewFactory)"
         val made = """(?<!\w)$makers\(|::$makers\b"""
         assertEquals(
-            mapOf(engine to 1, runner to 1, signIn to 1, page to 1, screen to 1),
+            mapOf(engine to 1, runner to 1, page to 1, screen to 1),
             code.mapValues { count(it.value, made) }.filterValues { it > 0 },
         )
         // Under another name they would not be seen above.
@@ -68,13 +67,6 @@ class WebViewSettingsTest {
     @Test fun eachOfThemGetsOrbsSettingsBeforeAnythingElse() {
         assertTrue("        val view = WebView(appContext.context)\n        view.applyOrbSettings()\n" in code.getValue(engine))
         assertTrue("        webView = WebView(context).also {\n            it.applyOrbSettings()\n" in code.getValue(runner))
-        // The profile has to come first: WebView refuses it once anything else was done with the view.
-        assertTrue(
-            "    private fun createWebView(): WebView = WebView(activity).apply {\n" +
-                "        WebViewCompat.setProfile(this, PROFILE)\n        applyOrbSettings()\n" in code.getValue(signIn),
-        )
-        // The sign-in's pop-ups are made by the same function.
-        assertTrue("                val popup = createWebView()\n" in code.getValue(signIn))
         assertTrue(
             "): NativeWebView = defaultWebViewFactory(params).apply {\n" +
                 "    val profile = coredevices.pebble.config.ConfigPageProfile.openFor(this, uuid)\n" +

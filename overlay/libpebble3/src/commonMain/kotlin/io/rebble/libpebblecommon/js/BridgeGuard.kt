@@ -126,7 +126,11 @@ internal class BridgeGuard(
     private fun refused(owner: String, method: String, why: String): BridgeAnswer.Refused {
         if (told.incrementAndGet() <= MAX_TOLD) {
             val name = if (calls[owner]?.containsKey(method) == true) "$owner.$method" else "an unknown function"
-            logger.w { "Refused a script's call of $name: $why" }
+            when (why) {
+                "the arguments don't fit" -> logger.w { "Script arguments refused" }
+                "the session is over" -> logger.w { "Script session is over" }
+                else -> logger.w { "Script call refused" }
+            }
         }
         return BridgeAnswer.Refused
     }

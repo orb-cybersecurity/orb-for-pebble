@@ -7,8 +7,8 @@ bot adds a build entry for each new release tag.
 
 ## Copying it into a fork of fdroiddata
 
-The local recipe keeps the 2.0.0-orb2 release and the 2.2.0.5-orb1 build.
-Only the former needs `ndk` and `scandelete`. The latter uses the Kotlin decoder.
+The local recipe keeps the earlier releases and adds 2.2.0.5-orb2.
+Only 2.0.0-orb2 needs `ndk` and `scandelete`. Later builds use the Kotlin decoder.
 
 For a new app, fdroiddata wants only the newest release and its full commit
 hash. Once that release is tagged, run this from its checkout with the fork

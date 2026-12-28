@@ -49,7 +49,7 @@ class ConfigUrlLoggingTest {
         val logs = mutableListOf<String>()
         Logger.setLogWriters(object : LogWriter() {
             override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
-                if (tag == "JsRunner") {
+                if (severity >= Severity.Warn) {
                     logs += message
                     assertNull(throwable)
                 }
@@ -58,7 +58,7 @@ class ConfigUrlLoggingTest {
         Logger.setMinSeverity(Severity.Verbose)
         try {
             assertFalse(runner.mayOpen("https://127.1/settings?token=secret#payload"))
-            assertEquals(listOf("Config page refused host=127.1"), logs)
+            assertEquals(listOf("Warning in JsRunner"), logs)
         } finally {
             Logger.setLogWriters(oldWriters)
             Logger.setMinSeverity(oldSeverity)

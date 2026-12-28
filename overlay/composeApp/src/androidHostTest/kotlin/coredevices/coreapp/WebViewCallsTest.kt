@@ -54,7 +54,7 @@ import kotlin.test.assertTrue
  * the code asks for before it loads a page, and what the code does when it is told that the
  * renderer process is gone. It does not show what a WebView on a phone does.
  *
- * The plugin engine and the script runner are built here. The settings page and the sign-in need a
+ * The plugin engine and the script runner are built here. The settings page needs a
  * screen: WebViewSettingsTest and WebViewRendererGoneTest read their sources.
  */
 class WebViewCallsTest {

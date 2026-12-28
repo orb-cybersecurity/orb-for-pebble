@@ -23,7 +23,7 @@ sees the phone's IP address, as with any request.
 | Host | When | What Orb sends |
 |---|---|---|
 | `github.com`, `release-assets.githubusercontent.com` | At the first start and every 6 hours, for the list of language packs | Nothing about the phone or the watch |
-| The host that the list names, GitHub for current packs | 3 minutes after a watch connects, if a pack installed from the list has another version. The setting "Update Language Packs Automatically" turns it off | The address of the pack, which names the language |
+| The host that the list names, GitHub for current packs | After you approve an update to a pack installed from the list | The address of the pack, which names the language |
 | `api.github.com`, `github.com`, `release-assets.githubusercontent.com` | When a Core watch connects and every 6 hours, for firmware | The list request has no detail of the watch. The download names the board, such as `obelix_pvt` |
 | `cohorts.rebble.io` (Rebble) | The same for an older Pebble | The board, such as `silk` |
 | `appstore-api.repebble.com` (Core) | Every 6 hours if apps from this store are installed | The store IDs of these apps |

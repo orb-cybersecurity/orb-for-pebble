@@ -67,8 +67,6 @@ HTTPS and redirects apply as they do outside.
 - GrapheneOS with its memory tagging and its own WebView, and phones with ARM processors.
 - The app stores beyond opening their pages, the sign-in to Rebble, and the weather apps themselves.
   A small app that sends what they send stands in for them.
-- A web sign-in that a settings page asks for. It has a test of its own for an emulator or a test device,
-  `tools/signin_process_device_test.sh SERIAL`, with the debug build.
 
 ## Last run
 

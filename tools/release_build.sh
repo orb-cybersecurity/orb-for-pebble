@@ -25,6 +25,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 # Only a clean checkout of the release tag is built: what ships is exactly what was pushed.
 cd "$ROOT"
+python3 tools/check_release_text.py || die "complete the release text before releasing"
 [ -z "$(git status --porcelain --untracked-files=all)" ] || die "working tree is not clean"
 [ -z "$(git ls-files --others -- overlay)" ] || die "untracked or ignored files in overlay/"
 VERSION=$(python3 -c 'import apply; print(apply.read_version()[0])')

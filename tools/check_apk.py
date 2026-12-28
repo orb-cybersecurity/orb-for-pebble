@@ -18,6 +18,8 @@ aapt2 is taken from $AAPT2, else from the newest build-tools in $ANDROID_HOME (d
 ~/Android/Sdk).
 """
 
+from __future__ import annotations
+
 import os
 import json
 import re
@@ -31,6 +33,10 @@ from typing import NamedTuple
 import accrescent_rules
 
 FORBIDDEN_CLASSES = {
+    "Lio/rebble/libpebblecommon/connection/devconnection/": "removed developer connection",
+    "Lio/ktor/server/": "removed web server",
+    "Lcoredevices/pebble/config/WebSignIn": "removed settings sign-in",
+
     "Lio/rebble/libpebblecommon/pebblekit/classic/": "removed companion API",
     "Lcom/google/firebase/": "Firebase SDK",
     "Lcom/google/android/gms/": "Google Play services",
@@ -781,38 +787,18 @@ def check_weather_receiver(manifest: Node) -> list[str]:
     return problems
 
 
-SIGN_IN_PAGE = "coredevices.pebble.config.WebSignInActivity"
-SIGN_IN_SERVICE = "coredevices.pebble.config.WebSignInService"
-SIGN_IN_PROCESS = ":signin"
-
-
-def check_sign_in_process(manifest: Node) -> list[str]:
-    """The sign-in page has a process of its own, and nothing else runs outside the app's main process.
-
-    Without the process, one renderer of WebView can draw the sign-in and run watchapp scripts. Any
-    other component in a second process would find that Orb has not started there, or start it twice.
-    A service with isolatedProcess has a process of its own without naming one.
-    """
+def check_app_processes(manifest: Node) -> list[str]:
+    """Orb has no settings sign-in component or secondary application process."""
     problems = []
-    kinds = ("activity", "service", "receiver", "provider")
-    components = [node for kind in kinds for node in manifest.find(kind)]
-    for name, process in ((SIGN_IN_PAGE, SIGN_IN_PROCESS), (SIGN_IN_SERVICE, None)):
-        found = [node for node in components if node.attrs.get("name") == name]
-        if len(found) != 1:
-            problems.append(f"{len(found)} components called {name} in the manifest")
-        for node in found:
-            if node.attrs.get("process") != process:
-                problems.append(f"{name} runs in {node.attrs.get('process') or 'the main process'}, "
-                                f"not in {process or 'the main process'}")
-            if node.attrs.get("exported") != "false":
-                problems.append(f"{name} can be opened by other apps")
-    for node in [*manifest.find("application"), *components]:
-        if node.attrs.get("name") in (SIGN_IN_PAGE, SIGN_IN_SERVICE):
-            continue
-        if "process" in node.attrs or any(node.attrs.get(flag, "false") != "false" for flag in ("multiprocess", "isolatedProcess")):
-            problems.append(f"{node.tag} {node.attrs.get('name')} runs in a process of its own")
-    problems += [f"{node.attrs.get('name')} opens the sign-in page" for node in manifest.find("activity-alias")
-                 if node.attrs.get("targetActivity") == SIGN_IN_PAGE]
+    kinds = ("application", "activity", "activity-alias", "service", "receiver", "provider")
+    for kind in kinds:
+        for node in manifest.find(kind):
+            name = node.attrs.get("name", "")
+            if "WebSignIn" in name or "WebSignIn" in node.attrs.get("targetActivity", ""):
+                problems.append(f"removed settings sign-in component {name}")
+            if "process" in node.attrs or any(node.attrs.get(flag, "false") != "false"
+                                              for flag in ("multiprocess", "isolatedProcess")):
+                problems.append(f"{kind} {name} runs in a process of its own")
     return problems
 
 
@@ -984,7 +970,7 @@ def check_manifest(apk: str, defined: set[str]) -> list[str]:
     problems += check_exported_components(manifest, application, resource_names)
     problems += check_strict_manifest(manifest, application)
     problems += check_weather_receiver(manifest)
-    problems += check_sign_in_process(manifest)
+    problems += check_app_processes(manifest)
     problems += check_component_classes(manifest, defined, string_resources(resource_dump))
     problems += check_memory_protections(manifest)
     problems += accrescent_rules.check_manifest(manifest)

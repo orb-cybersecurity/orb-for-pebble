@@ -54,12 +54,16 @@ When Android versions differ, support for GrapheneOS comes first.
   [weather from a phone app](network.md#weather).
   Backups include place names and coordinates rounded to one decimal place.
   After a restore, turn weather on again.
-- **Language pack updates.** Core updates packs to the catalog version even
-  when installed from a file and has no switch for this. Orb updates only packs
-  installed from its list. Installing a file stops updates for that watch.
-  **Update Language Packs Automatically** is on by default. You can turn it off.
-  A watch reports only the language and version. See
-  [how Orb identifies packs](no-account.md#never-needed-an-account).
+- **Updates.** Orb asks before watchapp and watchface updates and automatic
+  language pack updates. A language pack you choose by hand needs no extra
+  question. Watchapp identity is its UUID; file names and version labels need
+  not match the store. Orb remembers each accepted file's SHA-256 and asks
+  again if a reload changes it. Failed updates remain available to retry.
+- **Watch connections.** Orb starts a session only while the phone lists the
+  watch as paired. When Android reports a pairing problem, Orb shows
+  **Pair again** and keeps trying to connect.
+- **Developer connection and settings sign-in.** Both have been removed.
+- **Release logs.** Orb records warnings and errors.
 - **Firmware updates.** Core's update server requires an account, so Orb reads
   Core's public GitHub releases. Original Pebbles still update through Rebble.
 - **PebbleKit 2 companions.** Access to watch data and app control requires a
@@ -97,3 +101,17 @@ English in all eight.
 Like Core's app, Orb shows a permanent notification while a watch is connected
 or connecting. Android needs it to keep the connection in the background.
 You can turn off that notification channel in Android's settings.
+
+## Settings sign-in compatibility
+
+Orb no longer supports `Pebble.webSignIn`. The current upstream settings pages
+for [Apple Notes](https://github.com/coredevices/pebble-apps/blob/main/apple-notes/pbw/config.html)
+and [Google Tasks & Keep](https://github.com/coredevices/pebble-apps/blob/main/google-tasks-keep/src/config.html)
+call this API, so their new sign-in and sign-in renewal are affected.
+[Google Home](https://github.com/coredevices/pebble-apps/blob/main/googlehome/pbw/package.json)
+declares the same capability; its call site has not been checked.
+These are source checks, not tests with installed watchapps.
+
+Rebble account login still opens the browser. A settings page that accepts an
+access token directly, as [Home Assistant](https://github.com/coredevices/pebble-apps/blob/main/homeassistant/README.md)
+does, does not use this sign-in feature.

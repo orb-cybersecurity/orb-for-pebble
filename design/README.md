@@ -22,17 +22,16 @@ preview above). Edit the script, not the generated files, and run
 `python3 design/make_icon.py`. `icon_candidates.py` and `render.sh` produced the directions
 considered for the first icon (`candidates.png`), a black sphere that this mark replaces.
 
-## Colour, type and theme (reference)
+## Colour, type and theme
 
-GrapheneOS publishes a short branding note
-([GrapheneOS/branding-extra](https://github.com/GrapheneOS/branding-extra)):
+Orb's source colour is teal `#0D8070`. `design/theme.py` generates all light and
+dark Material 3 roles from it, without colour overrides from another project.
+The output is in `overlay/util/src/commonMain/kotlin/theme/Theme.kt`.
 
-- Generally based on Material Design 3.
-- Source colour `#0053a3`, with a Material 3 theme generated from it.
-- Roboto where possible, Noto as fallback; Bold preferred over Regular for headings.
-
-The in-app theme uses these: `design/theme.py` generates the Material 3 colour roles from
-`#0053a3`, and its output is used in the overlay's `Theme.kt`.
+Use materialyoucolor 3.0.4 and run `python3 design/theme.py --write` to update the
+roles. `python3 tools/test_theme.py` checks every role and on-role text pair,
+including surface containers, fixed colours, black mode and onboarding. Text
+contrast must be at least 4.5 to 1. The icon is independent of the theme.
 
 ## Tools
 

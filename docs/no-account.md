@@ -103,10 +103,8 @@ the project there is usually the way to reach them.
 
 **CloudPebble and pebble-tool over the internet.** Core relays developer
 connections to the watch through `cloudpebble-proxy.repebble.com`, using your
-Core account. Orb never connects to it. Turn on "Use LAN developer connection" in
-settings and connect pebble-tool on the same network instead. It is off by
-default, and any device on that network can then reach the watch. Turning it off
-stops an active developer connection and closes the LAN server.
+Core account. Orb has no developer connection, either through that service or
+on the local network. Install a watchapp file through Orb instead.
 
 ## Different source
 
@@ -169,11 +167,11 @@ phone. Each download must match the catalog's size and SHA-256. The catalog has
 no separate signature; see [the network list](network.md)
 for its hosts and trust limits.
 
-Both update packs by themselves, about three minutes after a watch connects. Orb has a
-switch for it, "Update Language Packs Automatically", which is on by default. These are
-the rules:
+Orb checks for updates after a watch connects and asks before installing
+each automatic update. Choosing a pack by hand is already approval. The
+installed pack stays in place until you accept an automatic update.
 
-- Orb installs the catalog's current pack for a language whenever its version differs from
+- Orb offers the catalog's current pack for a language whenever its version differs from
   the one on the watch. The new number can be lower, because archived packs were numbered
   separately. An archived pack is never installed by itself.
 - A watch reports the language and version of a pack, not where it came from. Orb therefore
