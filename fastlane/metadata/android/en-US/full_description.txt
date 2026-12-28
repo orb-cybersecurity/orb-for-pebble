@@ -39,4 +39,6 @@
 
 <p>Android can install Orb next to the original Pebble app, Cobble, Gadgetbridge, Core's app or microPebble. Orb won't connect to a watch while one is installed unless "Ignore other Pebble apps" is on. Uninstall them first. Enabling that setting can make BLE connections unreliable and is not recommended.</p>
 
+<p>The pictures show Orb Face, a watchface by Orb. It is not part of this app.</p>
+
 <p>Orb for Pebble is not affiliated with or endorsed by Core Devices. Pebble is a trademark of Core Devices LLC; the name is used only to say which watches the app works with.</p>
