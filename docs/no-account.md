@@ -161,7 +161,7 @@ release on GitHub. Core's guide is still at `help.repebble.com` in a browser.
 **Language packs.** No account is needed. Core's 2.0.0 app and Orb fetch the catalog
 from the `coredevices/pebbleos-translations` releases on GitHub and cache it on the
 phone. Each download must match the catalog's size and SHA-256. The catalog has
-no separate signature; see [README's network list](../README.md#network-and-privacy)
+no separate signature; see [the network list](network.md)
 for its hosts and trust limits.
 
 Updating from 1.18.0.1-orb2 keeps stores, locker ownership and watch data.
